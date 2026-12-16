@@ -186,8 +186,27 @@ tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:7
 footer{padding:32px 0 56px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
 </style>
 <style>
+.links svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){
+ .top{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+ .links{position:fixed;left:0;right:0;bottom:0;z-index:40;justify-content:space-around;gap:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:var(--top);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-top:1px solid var(--line);overflow:visible}
+ .links a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;padding:6px 4px;min-width:60px;min-height:44px;color:var(--mute)}
+ .links a::after{display:none}.links a.on{color:var(--teal)}.links svg{display:block}
+ body{padding-bottom:84px}
+}
+.prog{height:3px;border-radius:3px;background:var(--card2);overflow:hidden;margin:-4px 0 10px;opacity:0;transition:opacity .5s}
+.prog.on{opacity:1}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:3px;transition:width .35s cubic-bezier(.2,.7,.1,1)}
+.view>section:first-child{padding-top:clamp(36px,5vw,64px)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.1,1)}
+.vtx .view.on,.vtx .ptab.on{animation:none}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+select,input[type=number],input[type=text],textarea{transition:border-color .2s,box-shadow .2s}
+select:focus,input[type=number]:focus,input[type=text]:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--tealA)}
+.stage canvas{transition:opacity .3s}
+</style>
+<style>
 html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.view,.ptab{display:none}.view.on,.ptab.on{display:block;animation:vin .5s cubic-bezier(.2,.7,.1,1) both}
+.view,.ptab{display:none}.view.on,.ptab.on{display:block;animation:vin .5s cubic-bezier(.2,.7,.1,1) backwards}
 @keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .view>section:first-child,.ptab>section:first-child{border-top:0}
 .labhead{padding-bottom:8px}
@@ -210,7 +229,7 @@ tbody tr{transition:background .15s}
 </style>
 <div class="top"><div class="wrap">
   <a class="brand" href="#overview"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0071e3"/><circle cx="14.5" cy="15" r="7.2" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M18.5 19.5l6.5-6.5M20.5 13h4.5v4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>EasyQuant</a>
-  <nav class="links scroll" aria-label="Views" id="tabs"><a href="#overview" data-v="overview">Overview</a><a href="#portfolio" data-v="portfolio">Portfolio</a><a href="#risk" data-v="risk">Risk check</a><a href="#lab" data-v="lab">Lab</a><a href="#learn" data-v="learn">Learn</a></nav>
+  <nav class="links scroll" aria-label="Views" id="tabs"><a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/></svg><span>Overview</span></a><a href="#portfolio" data-v="portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg><span>Portfolio</span></a><a href="#risk" data-v="risk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Risk check</span></a><a href="#lab" data-v="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 006.2 21h11.6a2 2 0 001.7-2.5L14 9V3"/></svg><span>Lab</span></a><a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg><span>Learn</span></a></nav>
   <label class="switch" title="Plain-English help"><input type="checkbox" id="beg" checked> Beginner</label>
 </div></div>
 <div id="pop" role="tooltip" hidden></div>
@@ -255,7 +274,7 @@ tbody tr{transition:background .15s}
       </div>
     </details>
   </form>
-  <div class="stage">
+  <div class="stage"><div class="prog" id="prog"><i id="progbar"></i></div>
     <div class="readout" id="readout"></div>
     <div class="chartbox">
       <canvas id="eq" aria-label="Growth of $1 for each model against buy and hold"></canvas>
@@ -277,30 +296,112 @@ tbody tr{transition:background .15s}
   <div class="plain" id="plainOut"></div>
   <p class="small mute" style="margin-top:14px">This is research on past data, not advice. Past results don’t promise future ones.</p>
 </section></div>
-<div class="view" id="v-portfolio" data-v="portfolio"><section class="wrap" id="portfolio">
-  <h2>$100,000 on autopilot</h2>
-  <p class="lede">Fake money, real prices. The autopilot keeps half in SPY, buys what the news and trends favor, and sells losers. Every trade shows its reason.</p>
-  <div class="ctl">
-    <label style="grid-column:1/-1">Watchlist (SPY is always the core)<input type="text" id="puni" value="NKE, ADDYY, RBLX, WFC, NVDA, AAPL"></label>
-    <details class="hp"><summary>Autopilot rules</summary><div class="hpg"><label>Core in SPY (%)<input type="number" id="pcore" min="0" max="95" step="5" value="50"></label>
-    <label>Max per pick (%)<input type="number" id="pmax" min="1" max="50" step="1" value="10"></label>
-    <label>Stop-loss (%)<button class="q" type="button" data-g="stop">?</button><input type="number" id="pstop" min="1" max="90" step="1" value="10"></label>
-    <label>Skip changes under (%)<input type="number" id="pband" min="0" max="20" step="1" value="2"></label>
-    <label>Auto-run every (min)<input type="number" id="pevery" min="15" max="240" step="15" value="60"></label></div></details>
-    <div class="row" style="grid-column:1/-1"><button class="btn blue" id="pstart" type="button" hidden>Start with $100,000</button><span id="pnew" hidden></span><button class="btn blue" id="prun" type="button">Run autopilot now</button><button class="btn" id="pauto" type="button">Auto-run while open</button><button class="btn" id="preset" type="button">Reset to $100,000</button></div>
-    <p class="small mute" id="pmsg" style="grid-column:1/-1;margin:0"></p>
+<div class="view" id="v-portfolio" data-v="portfolio"><style>
+#pf .acct{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;margin-bottom:14px}
+#pf .acct h2{margin:0}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--goldA);color:var(--gold);vertical-align:middle;margin-left:8px;letter-spacing:0}
+.sumbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sumbar>div{padding:16px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -1px -1px 0}
+.sumbar .k{font-size:13px;color:var(--mute);display:flex;align-items:center;gap:2px}
+.sumbar b{display:block;font-size:clamp(20px,2vw,26px);font-weight:600;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.sumbar small{font-size:13.5px;font-weight:500}
+.ptabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 0;overflow-x:auto;scrollbar-width:none}
+.ptabs button{border:0;background:none;color:var(--ink2);font-size:15px;font-weight:500;padding:12px 14px;min-height:44px;cursor:pointer;position:relative;white-space:nowrap;transition:color .2s}
+.ptabs button::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--teal);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+.ptabs button.on{color:var(--ink)}.ptabs button.on::after{transform:scaleX(1)}
+.pp{display:none;padding-top:18px}.pp.on{display:block;animation:vin .4s cubic-bezier(.2,.7,.1,1) backwards}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+@media(max-width:980px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+.ptable{width:100%;font-size:14px}.ptable th{font-size:12.5px}.ptable td,.ptable th{padding:12px 8px;white-space:nowrap}
+.ptable tfoot td{font-weight:600;border-bottom:0}
+.ptable .sym b{font-size:15px}.ptable .sym span{display:block;font-size:12px;color:var(--mute);white-space:normal;max-width:16em}
+.mini{min-height:32px;padding:0 12px;font-size:13px}
+.ticket{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;position:sticky;top:76px}
+.ticket h3{margin-bottom:12px}
+.ticket .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.tog{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border:1px solid var(--rule2);border-radius:12px;padding:3px;margin-bottom:10px}
+.tog button{border:0;background:none;color:var(--ink2);min-height:38px;border-radius:9px;font-weight:600;font-size:15px;cursor:pointer;transition:background .2s,color .2s}
+.tog button.on.buy{background:var(--green);color:#000}.tog button.on.sell{background:var(--claret);color:#fff}
+.quote{display:flex;justify-content:space-between;align-items:baseline;background:var(--card2);border-radius:12px;padding:10px 12px;margin:4px 0 10px;font-variant-numeric:tabular-nums;min-height:46px}
+.quote b{font-size:20px}.quote span{font-size:13px;color:var(--mute)}
+.preview{background:var(--card2);border-radius:12px;padding:12px;margin:10px 0;font-size:14px;display:grid;gap:4px}
+.preview div{display:flex;justify-content:space-between}
+.ticket .btn{width:100%}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--rule2);border-radius:18px}
+#pc{height:clamp(220px,28vw,320px)}
+.alloc{display:grid;gap:8px;margin-top:8px}.alloc div{display:grid;grid-template-columns:5em 1fr 3.5em;gap:10px;align-items:center;font-size:14px}
+.alloc i{display:block;height:10px;border-radius:6px;background:var(--teal);transition:width .6s cubic-bezier(.2,.7,.1,1)}
+.alloc span:last-child{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+</style>
+<style>
+.pgrid{grid-template-columns:minmax(0,1fr)!important}
+.ticket{position:fixed!important;top:0!important;right:0;bottom:0;width:min(400px,100vw);z-index:60;border-radius:22px 0 0 22px!important;overflow:auto;transform:translateX(105%);visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.1,1),visibility 0s .38s;box-shadow:-30px 0 80px -30px rgba(0,0,0,.7);padding:22px!important}
+.ticket.open{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.1,1)}
+.thead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.thead h3{margin:0}
+.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--rule2);background:transparent;color:var(--ink2);cursor:pointer;font-size:14px;transition:background .2s}.x:hover{background:var(--card2)}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}.scrim.on{opacity:1;pointer-events:auto}
+@media(max-width:700px){.ticket{top:auto!important;left:0;width:100%;max-height:90vh;border-radius:22px 22px 0 0!important;transform:translateY(105%);padding-bottom:calc(22px + env(safe-area-inset-bottom))!important}}
+.ptable td.sym{white-space:normal}
+</style>
+<style>
+.brand{margin-right:auto}.ptabs button,.seg button,.links a{flex:none}
+@media(max-width:700px){
+ .sumbar{grid-template-columns:1fr 1fr}.sumbar>div:last-child:nth-child(odd){grid-column:1/-1}
+ .stack thead{display:none}.stack tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;padding:14px 4px;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:8px;border:0;padding:2px 0;text-align:right;white-space:normal}
+ .stack td::before{content:attr(data-l);color:var(--mute)!important;font-weight:400!important;font-size:12.5px;text-align:left}
+ .stack td:empty,.stack td[data-l=""]::before{display:none}
+ .stack td.sym,.stack td:first-child{grid-column:1/-1;justify-content:flex-start;text-align:left}.stack td.sym::before,.stack td:first-child::before{display:none}
+ .stack td:last-child:has(button){grid-column:1/-1}.stack td:last-child .btn{width:100%}
+ .stack tfoot tr{display:flex;justify-content:space-between;padding:8px 4px}.stack tfoot td{padding:0;border:0}.stack tfoot td:empty{display:none}
+ .stack tbody tr td[colspan]{grid-column:1/-1;justify-content:center}
+}
+</style>
+<section class="wrap" id="pf">
+  <div class="acct"><div><h2>Paper account<span class="badge">Practice money</span></h2><p class="mute" style="margin:4px 0 0">Real prices, fake money. Trade it yourself like on E*TRADE, or let the autopilot trade it.</p></div>
+    <div class="row"><span class="small mute" id="pupd"></span><button class="btn" id="prefresh" type="button">↻ Refresh quotes</button><button class="btn blue" id="topen" type="button">Trade</button></div></div>
+  <div class="empty" id="pnew" hidden><p style="margin:0 auto 14px">Start a practice account with $100,000 of fake money. Nothing here touches a real account.</p><button class="btn blue" id="pstart" type="button">Open practice account</button></div>
+  <div id="pbody" hidden>
+  <div class="sumbar" id="psum"></div>
+  <div class="ptabs" role="tablist" id="ptabs"><button class="on" data-t="pos" type="button">Positions</button><button data-t="ord" type="button">Orders</button><button data-t="txn" type="button">Transactions</button><button data-t="perf" type="button">Performance</button><button data-t="auto" type="button">Autopilot</button></div>
+  <div class="pp on" data-t="pos"><div class="pgrid">
+    <div class="scroll"><table class="ptable stack" id="phold"><thead><tr><th>Symbol</th><th>Last price $</th><th>Change %</th><th>Qty #</th><th>Price paid $<button class="q" type="button" data-g="paid">?</button></th><th>Day’s gain $<button class="q" type="button" data-g="daygain">?</button></th><th>Total gain $<button class="q" type="button" data-g="totgain">?</button></th><th>Total gain %</th><th>Value $</th><th></th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <aside class="ticket" id="ticket" aria-label="Trade ticket">
+      <div class="thead"><h3>Trade</h3><button class="x" id="tclose" type="button" aria-label="Close">✕</button></div>
+      <div class="tog"><button type="button" class="buy on" id="tbuy">Buy</button><button type="button" class="sell" id="tsell">Sell</button></div>
+      <label>Symbol<input type="text" id="osym" placeholder="e.g. AAPL" autocomplete="off" style="text-transform:uppercase"></label>
+      <div class="quote" id="oquote"><span>Enter a symbol to get a quote</span></div>
+      <div class="row2"><label>Quantity<input type="number" id="oqty" min="1" step="1" value="10"></label><label>Price type<button class="q" type="button" data-g="market">?</button><select id="otype"><option value="mkt">Market</option><option value="lmt">Limit</option></select></label></div>
+      <div class="row2"><label id="olimL" hidden>Limit price $<input type="number" id="olim" min="0.01" step="0.01"></label><label>Duration<select id="odur"><option value="day">Day</option><option value="gtc">Good ’til canceled</option></select></label></div>
+      <div class="preview" id="oprev" hidden></div>
+      <button class="btn" id="opreview" type="button">Preview order</button>
+      <button class="btn blue" id="oplace" type="button" hidden style="margin-top:8px">Place order</button>
+      <p class="small mute" id="omsg" style="margin:10px 0 0"></p>
+    </aside>
+  </div></div><div class="scrim" id="scrim"></div>
+  <div class="pp" data-t="ord"><div class="scroll"><table class="ptable stack" id="pord"><thead><tr><th>Placed</th><th>Symbol</th><th>Action</th><th>Qty</th><th>Type</th><th>Status</th><th>Filled at</th><th></th></tr></thead><tbody></tbody></table></div></div>
+  <div class="pp" data-t="txn"><div class="scroll"><table class="ptable stack" id="ptxn"><thead><tr><th>Date</th><th>Type</th><th>Symbol</th><th>Qty</th><th>Price $</th><th>Amount $</th><th>Note</th></tr></thead><tbody></tbody></table></div></div>
+  <div class="pp" data-t="perf"><div class="two"><div><canvas id="pc" aria-label="Account value against the same money in the S&P 500"></canvas><p class="small mute" id="pcn"></p></div><div><h3>Where the money is</h3><div class="alloc" id="palloc"></div></div></div></div>
+  <div class="pp" data-t="auto">
+    <p class="lede" style="margin-top:0">Let the autopilot trade for you. Each run, Claude checks prices and news for your watchlist. A fixed rule then keeps a core in SPY, buys what looks strong, sells what looks weak or hits the stop-loss, and logs a reason for every trade.</p>
+    <div class="ctl" style="margin-top:0">
+      <label style="grid-column:1/-1">Watchlist (SPY is always included)<input type="text" id="puni" value="NKE, ADDYY, RBLX, WFC, NVDA, AAPL"></label>
+      <label>Core in SPY (%)<input type="number" id="pcore" min="0" max="95" step="5" value="50"></label>
+      <label>Max per stock (%)<input type="number" id="pmax" min="1" max="50" step="1" value="10"></label>
+      <label>Stop-loss (%)<button class="q" type="button" data-g="stop">?</button><input type="number" id="pstop" min="1" max="90" step="1" value="10"></label>
+      <label>Skip changes under (%)<input type="number" id="pband" min="0" max="20" step="1" value="2"></label>
+      <label>Auto-run every (min)<input type="number" id="pevery" min="15" max="240" step="15" value="60"></label>
+      <div class="row" style="grid-column:1/-1"><button class="btn blue" id="prun" type="button">Run autopilot now</button><button class="btn" id="pauto" type="button">Auto-run while open</button><button class="btn" id="preset" type="button">Reset account</button></div>
+    </div>
   </div>
-  <div class="stats" id="pstats" style="margin-top:20px"></div>
-  <canvas id="pc" style="margin-top:16px" aria-label="Paper portfolio value against the same money in SPY"></canvas>
-  <div class="two" style="margin-top:20px">
-    <div class="scroll"><h3>Holdings</h3><table id="phold"><thead><tr><th>Ticker</th><th>Shares</th><th>Avg cost</th><th>Last</th><th>Value</th><th>Gain</th><th>Weight</th></tr></thead><tbody></tbody></table></div>
-    <div><h3>Fake trades</h3><div class="log" id="ptr"></div></div>
   </div>
-  <p class="small mute" style="margin-top:14px">Prices come from a web search, so they can be delayed or occasionally wrong. The autopilot skips any price that jumps more than 40% from the last one it saw. It's only stored for you, the page owner. It never touches a real account.</p>
-</section></div>
+  <p class="small mute" id="pmsg" style="margin-top:14px"></p>
+  <p class="small mute">Quotes come from a web search, so they can be delayed or occasionally wrong. Commissions are $0, with a small 0.05% cost for the spread. Only you can see this account.</p>
+</section>
+</div>
 <div class="view" id="v-risk" data-v="risk"><section class="wrap" id="risk">
   <h2>Risk check: is it worth it?</h2>
-  <p class="lede">Is it worth the risk? The math sorts any stock or trade into one of four boxes.</p>
+  <p class="lede">The math sorts any stock or trade into one of four boxes: good, maybe, OK or no.</p>
   <div class="two" style="margin-top:20px">
     <div class="panel">
       <h3>Where does it sit?</h3>
@@ -689,7 +790,7 @@ const RCOL=k=>{const all=[css('--teal'),'#5aa7a0',css('--gold'),'#d0703c',css('-
 function getSeries(){const v=$('tk').value;return S.uploads[v]||S.data.tickers[v]}
 function opts(){const n=id=>+$(id).value;return{tw:n('tw'),rs:n('rs'),hz:n('hz'),ty:n('ty'),dep:n('hdep'),leaf:n('hleaf'),rf:n('hrf'),k:n('hk'),C:+$('hc').value,ab:n('hab'),rl:+$('hrl').value,ll:+$('hll').value,hh:n('hh'),ep:n('hep'),es:+$('hes').value,rm:$('rm').value,rk:n('rk'),re:+$('re').value,rn:n('rn'),groups:Object.keys(GROUPS).filter(g=>$('g_'+g).checked)}}
 async function run(){
-  const btn=$('run');btn.disabled=true;const o=opts(),ser=getSeries();
+  const btn=$('run');btn.disabled=true;$('prog').classList.add('on');$('progbar').style.width='0%';const o=opts(),ser=getSeries();
   const{ret,rows:all}=buildFeatures(ser);const n=ser.c.length;
   const cover=g=>{const ix=FEATS.map((f,i)=>f[2]===g?i:-1).filter(i=>i>=0);return all.filter(r=>ix.every(i=>isFinite(r.a[i]))).length/all.length};
   const dropped=[];const groups=o.groups.filter(g=>{if((g==='mkt'||g==='fear')&&cover(g)<.97){dropped.push(GROUPS[g]);return false}return true});
@@ -703,7 +804,7 @@ async function run(){
   const out={};MODELS.forEach(m=>out[m.id]={m,p:[],sc:[],pred:[],trAcc:[],trErr:[],trMean:[],last:null});
   const reg={lab:[],ok:[],k:0,scatter:null};const metaS=[],metaY=[],metaI=[];let stackFolds=0;
   for(let fi=0;fi<folds.length;fi++){const F=folds[fi];
-    $('status').textContent=`Retrain ${fi+1} of ${folds.length} · training ${ser.d[rows[F.ts].t]} to ${ser.d[rows[F.te-1].t]}, testing to ${ser.d[rows[F.e-1].t]}`;await tick();
+    $('progbar').style.width=((fi+1)/folds.length*100)+'%';$('status').textContent=`Retrain ${fi+1} of ${folds.length} · training ${ser.d[rows[F.ts].t]} to ${ser.d[rows[F.te-1].t]}, testing to ${ser.d[rows[F.e-1].t]}`;await tick();
     const tr=rows.slice(F.ts,F.te),te=rows.slice(F.s,F.e),z=stdz(tr.map(r=>r.f)),X=tr.map(r=>z(r.f)),Xt=te.map(r=>z(r.f));
     const yc=tr.map(r=>r.y>0?1:0),yr=tr.map(r=>r.y*100),R=rng(1000+fi);
     const rz=stdz(tr.map(r=>[r.a[FI.v20],r.a[FI.r20]])),P=tr.map(r=>rz([r.a[FI.v20],r.a[FI.r20]])),Pt=te.map(r=>rz([r.a[FI.v20],r.a[FI.r20]]));
@@ -735,7 +836,7 @@ async function run(){
   const evs=EVENTS.filter(e=>e.tk===$('tk').value).map(evScore);
   S.res={o,ser,test,folds,rows,fNames,dropped,out,reg,s0,stackFolds,evs,lastZ:null};
   const zl=stdz(rows.slice(Math.max(0,rows.length-756)).map(r=>r.f));S.res.lastZ=zl(rows[rows.length-1].f);
-  S.justRan=1;score();btn.disabled=false;
+  S.justRan=1;score();btn.disabled=false;$('progbar').style.width='100%';setTimeout(()=>$('prog').classList.remove('on'),700);
   $('status').textContent=`${folds.length} retrains · ${test.length} test days (${ser.d[test[0].t]} to ${ser.d[test[test.length-1].t]}) · ${idx.length} factors`+(dropped.length?` · ${dropped.join(' and ')} off: dates don’t overlap`:'');
 }
 function sim(pos,test,cost){let eq=1,pk=1,mdd=0,prev=0,tr=0,rs=[];const E=[1],D=[0];
@@ -777,7 +878,7 @@ function scoreRender(){const R=S.res;if(!R)return;const rows=R.table,bh=rows[0],
   $('sbv').innerHTML=`${esc(sel.name)} is <span class="${beat?'up':'dn'}">${beat?'beating':'trailing'} the market by ${Math.abs(sel.edge*100).toFixed(1)} points a year</span>`;
   $('sbs').textContent=`Over ${yrs} years of ${tk}, $10,000 would have ended ${per10>=0?'$'+Math.round(per10).toLocaleString()+' ahead of':'$'+Math.round(-per10).toLocaleString()+' behind'} just holding. ${ms.filter(r=>r.edge>0).length} of ${ms.length} models beat the market here.`;
   const vsTxt=rank===1?`Leads ${next.name} by ${(Math.abs(sel.cagr-next.cagr)*100).toFixed(1)} pts/yr`:`Trails ${top.name} by ${((top.cagr-sel.cagr)*100).toFixed(1)} pts/yr`;
-  $('sbn').innerHTML=[[`#${rank} of ${ms.length}`,'Rank among models'],[pts2(sel.edge).replace(' pts/yr',''),'Points a year vs market'],[(sel.sharpe-bh.sharpe>=0?'+':'−')+Math.abs(sel.sharpe-bh.sharpe).toFixed(2),'Sharpe vs market'],[(sel.mdd>=bh.mdd?'+':'−')+Math.abs((sel.mdd-bh.mdd)*100).toFixed(1)+' pts','Worst drop vs market (+ is milder)'],[vsTxt.split(' by ')[1],vsTxt.split(' by ')[0]]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('sbn').innerHTML=[[`#${rank} of ${ms.length}`,'Rank among models'],[pts2(sel.edge).replace(' pts/yr',''),'Points a year vs market'],[(per10>=0?'+$':'−$')+Math.abs(Math.round(per10)).toLocaleString(),'vs market on $10,000']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   const mx=Math.max(.01,...ms.map(r=>Math.abs(r.edge)));
   $('edge').innerHTML=`<div class="axis"><span></span><span><span>−${(mx*100).toFixed(1)}</span><span>market</span><span>+${(mx*100).toFixed(1)}</span></span><span></span></div>`+rk.filter((r,i)=>S.edgeAll||i<5||r.id===S.sel).map(r=>{const f=Math.abs(r.edge)/mx*50,c=r.edge>=0?'--green':'--claret';
     return`<button type="button" class="er${r.id===S.sel?' on':''}" data-id="${r.id}"><span class="nm">${esc(r.name)}</span><span class="t"><i style="${r.edge>=0?`left:50%;width:${f}%`:`right:50%;width:${f}%`};background:var(${c});opacity:${r.id===S.sel?1:.55}"></i></span><span class="v" style="color:var(${c})">${(r.edge>=0?'+':'−')+Math.abs(r.edge*100).toFixed(1)}</span></button>`}).join('')+(rk.length>5?`<button type="button" class="btn sm" id="edgeMore" style="justify-self:start;margin-top:8px">${S.edgeAll?'Show top 5':'Show all '+rk.length+' models'}</button>`:'')}
@@ -1034,6 +1135,10 @@ const G={cagr:['CAGR','Compound annual growth rate: the steady yearly return tha
  regime:['Regime','The market’s mood (calm, normal, stressed), found here by clustering volatility and returns.'],
  paper:['Paper trading','Practice trades with pretend money at real prices. Power E*TRADE has it built in.'],
  bps:['Basis points (bps)','1 bp = 0.01%. A 5 bps cost on a $1,000 trade is 50 cents: the spread and slippage you pay each time you buy or sell.'],
+ paid:['Price paid','Your average cost per share, including every buy.'],
+ daygain:['Day’s gain','How much your positions moved today: shares × (latest price − yesterday’s close).'],
+ totgain:['Total gain','How much you’re up or down overall. In the positions table it’s per stock: current value − what you paid.'],
+ cashpp:['Cash purchasing power','Cash you can spend on new buys right now, minus money held for open buy orders.'],
  edge:['vs market','How much better or worse a model did each year than simply buying and holding the stock, in percentage points. +2.0 means it earned 2 points more per year.'],
  ev:['Expected value','The average result if you made the same trade many times. Positive means the math is on your side; it says nothing about any single trade.']};
 $('gloss').innerHTML=Object.values(G).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,v])=>`<div><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('');
@@ -1105,75 +1210,131 @@ function mcDraw(t){const M=S.mc;if(!M)return;const[g,w,h]=setupCanvas($('mc')),L
   M.paths.forEach(p=>{const col=p.out===1?css('--green'):p.out===-1?css('--claret'):css('--mute');g.strokeStyle=alpha(col,.45);g.beginPath();const n=Math.min(p.tr.length-1,upto);for(let d=0;d<=n;d++)d?g.lineTo(X(d),Y(clamp(p.tr[d],lo,hi))):g.moveTo(X(0),Y(0));g.stroke()});
   g.fillStyle=css('--mute');g.textAlign='left';g.fillText(`Day ${upto} of ${M.D} · 90 of 2,000 simulated paths shown`,L+4,h-6)}
 
-/* ---------- paper portfolio (autopilot) ---------- */
-const PF={db:null,state:null,hold:{},trades:[],hist:[],busy:false,timer:null,reset:0};
+/* ---------- paper account (E*TRADE-style) ---------- */
+const PF={db:null,state:null,hold:{},trades:[],orders:[],hist:[],busy:false,timer:null,reset:0,side:'buy',qc:{}};
+const FEE=5/1e4;
 const usd=v=>(v<0?'−$':'$')+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
-const usd2=v=>'$'+(+v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const usd2=v=>(v<0?'−':'')+Math.abs(+v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const sg2=v=>(v>=0?'+':'−')+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const gcls=v=>v>0?'pos':v<0?'neg':'';
 function pfMsg(t){$('pmsg').textContent=t}
 function pfSettings(){return{core:clamp(+$('pcore').value/100,0,.95),maxPos:clamp(+$('pmax').value/100,.01,.5),stop:clamp(+$('pstop').value/100,.01,.9),band:clamp(+$('pband').value/100,0,.2),cashMin:.05}}
 function pfUniverse(){return[...new Set(['SPY',...$('puni').value.split(',').map(s=>s.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'')).filter(Boolean)])].slice(0,9)}
+function pfShow(has){$('pnew').hidden=has;$('pbody').hidden=!has;$('prefresh').hidden=!has}
+function tween(el,to,fmt){if(!el)return;const from=parseFloat(el.dataset.v);el.dataset.v=to;if(reduce||!isFinite(from)||from===to){el.textContent=fmt(to);return}const t0=performance.now(),d=600;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 async function pfInit(){let db=null;try{const cu=window.claude&&window.claude.use;db=cu?await cu('db'):null}catch(e){db=null}
-  if(!db){pfMsg('Saving isn’t available in this view, so the paper portfolio is off here. Open the page on claude.ai, signed in as its owner.');$('pstart').disabled=true;$('prun').disabled=true;return}
-  PF.db=db;pfMsg('Loading your paper portfolio…');const to=setTimeout(()=>pfMsg('Can’t reach saved data yet. It will load when the connection returns.'),10000);
+  if(!db){pfShow(false);$('pstart').disabled=true;pfMsg('The practice account saves to your claude.ai account, so it only works in the claude.ai version of this page.');return}
+  PF.db=db;pfMsg('Loading your practice account…');const to=setTimeout(()=>pfMsg('Can’t reach saved data yet. It will load when the connection returns.'),10000);
   try{const s=await db.doc('portfolio/state').get();clearTimeout(to);
-    if(!s.exists){if(s.metadata&&s.metadata.fromCache){pfMsg('Couldn’t confirm whether a portfolio exists yet. Try again in a moment.');return}$('pstart').hidden=false;pfMsg('No portfolio yet. Start one with $100,000 in fake money.');pfRender();return}
-    PF.state={...s.data()};if(PF.state.universe)$('puni').value=PF.state.universe.filter(t=>t!=='SPY').join(', ');const st=PF.state.settings||{};if(st.core!=null){$('pcore').value=Math.round(st.core*100);$('pmax').value=Math.round(st.maxPos*100);$('pstop').value=Math.round(st.stop*100);$('pband').value=Math.round(st.band*100)}
-    const[h,t,hi]=await Promise.all([db.collection('portfolio/state/holdings').get(),db.collection('portfolio/state/trades').orderBy('t','desc').limit(60).get(),db.collection('portfolio/state/history').limit(1000).get()]);
-    PF.hold={};h.docs.forEach(d=>{const v=d.data();if(v&&v.shares>0)PF.hold[d.id]={...v}});PF.trades=t.docs.map(d=>({...d.data()}));PF.hist=hi.docs.map(d=>({...d.data()})).sort((a,b)=>a.date<b.date?-1:1);
-    $('pstart').hidden=true;pfMsg(PF.state.last_run?`Last autopilot run: ${new Date(PF.state.last_run).toLocaleString()}`:'Ready. Run the autopilot to make its first trades.');pfRender()}
-  catch(e){clearTimeout(to);pfMsg(e&&e.code==='not_granted'?'Saving isn’t allowed in this view.':'Couldn’t load the portfolio: '+((e&&e.message)||'error'))}}
-async function pfStart(){if(!PF.db)return;const st={cash:100000,start_cash:100000,started:new Date().toISOString(),spy_start:null,spy_last:null,last_run:null,settings:pfSettings(),universe:pfUniverse()};
-  try{await PF.db.doc('portfolio/state').set(st);PF.state=st;PF.hold={};PF.trades=[];PF.hist=[];$('pstart').hidden=true;pfMsg('Portfolio started with $100,000. Run the autopilot to invest it.');pfRender()}catch(e){pfMsg('Couldn’t save: '+((e&&e.message)||'error'))}}
-async function pfReset(){if(!PF.db||!PF.state)return;if(!PF.reset){PF.reset=1;$('preset').textContent='Click again to erase everything';setTimeout(()=>{PF.reset=0;$('preset').textContent='Reset to $100,000'},4000);return}PF.reset=0;$('preset').textContent='Reset to $100,000';pfMsg('Resetting…');
-  try{for(const k of Object.keys(PF.hold))await PF.db.doc('portfolio/state/holdings/'+k).delete();const t=await PF.db.collection('portfolio/state/trades').limit(1000).get();for(const d of t.docs)await PF.db.doc('portfolio/state/trades/'+d.id).delete();const h=await PF.db.collection('portfolio/state/history').limit(1000).get();for(const d of h.docs)await PF.db.doc('portfolio/state/history/'+d.id).delete();await pfStart()}catch(e){pfMsg('Reset stopped: '+((e&&e.message)||'error'))}}
-function pfValue(px){let v=PF.state.cash;for(const[k,h]of Object.entries(PF.hold))v+=h.shares*((px&&px[k])||h.last||h.avg_cost);return v}
-function pfPlan(quotes,set){const px={},info={};quotes.forEach(q=>{px[q.ticker]=q.price;info[q.ticker]=q});const total=pfValue(px),tgt={},why={};
-  const picks=quotes.filter(q=>q.ticker!=='SPY');let raw={},sum=0;
+    if(!s.exists){if(s.metadata&&s.metadata.fromCache){pfMsg('Couldn’t confirm whether an account exists yet. Try again in a moment.');return}pfShow(false);pfMsg('');return}
+    PF.state={...s.data()};const st=PF.state.settings||{};if(PF.state.universe)$('puni').value=PF.state.universe.filter(t=>t!=='SPY').join(', ');if(st.core!=null){$('pcore').value=Math.round(st.core*100);$('pmax').value=Math.round(st.maxPos*100);$('pstop').value=Math.round(st.stop*100);$('pband').value=Math.round(st.band*100)}
+    const[h,t,o,hi]=await Promise.all([db.collection('portfolio/state/holdings').get(),db.collection('portfolio/state/trades').orderBy('t','desc').limit(100).get(),db.collection('portfolio/state/orders').orderBy('t','desc').limit(60).get(),db.collection('portfolio/state/history').limit(1000).get()]);
+    PF.hold={};h.docs.forEach(d=>{const v=d.data();if(v&&v.shares>0)PF.hold[d.id]={...v}});PF.trades=t.docs.map(d=>({...d.data()}));PF.orders=o.docs.map(d=>({id:d.id,...d.data()}));PF.hist=hi.docs.map(d=>({...d.data()})).sort((a,b)=>a.date<b.date?-1:1);
+    await pfExpire();pfShow(true);pfMsg('');pfRender()}
+  catch(e){clearTimeout(to);pfMsg('Couldn’t load the account: '+((e&&e.message)||'error'))}}
+async function pfExpire(){const today=new Date().toLocaleDateString();for(const o of PF.orders)if(o.status==='open'&&o.dur==='day'&&new Date(o.t).toLocaleDateString()!==today){o.status='expired';await PF.db.doc('portfolio/state/orders/'+o.id).update({status:'expired'})}}
+async function pfStart(){if(!PF.db)return;const st={cash:100000,start_cash:100000,started:new Date().toISOString(),spy_start:null,spy_last:null,last_run:null,last_quote:null,settings:pfSettings(),universe:pfUniverse()};
+  try{await PF.db.doc('portfolio/state').set(st);PF.state=st;PF.hold={};PF.trades=[];PF.orders=[];PF.hist=[];pfShow(true);pfMsg('Account open with $100,000. Type a symbol in the Trade box to buy, or open the Autopilot tab.');pfRender();pfRefresh()}catch(e){pfMsg('Couldn’t save: '+((e&&e.message)||'error'))}}
+async function pfReset(){if(!PF.db||!PF.state)return;if(!PF.reset){PF.reset=1;$('preset').textContent='Click again to erase everything';setTimeout(()=>{PF.reset=0;$('preset').textContent='Reset account'},4000);return}PF.reset=0;$('preset').textContent='Reset account';pfMsg('Resetting…');pfAuto(false);
+  try{for(const c of['holdings','trades','orders','history']){const r=await PF.db.collection('portfolio/state/'+c).limit(1000).get();for(const d of r.docs)await PF.db.doc(`portfolio/state/${c}/${d.id}`).delete()}await pfStart()}catch(e){pfMsg('Reset stopped: '+((e&&e.message)||'error'))}}
+const pfNav=()=>{if(!PF.state)return 0;let v=PF.state.cash;for(const h of Object.values(PF.hold))v+=h.shares*(h.last||h.avg_cost);return v};
+async function pfQuotes(tks,withStance){const r=await askJSON(`You are the quote feed for a practice (fake money) trading account. Now: ${new Date().toISOString()}. For each U.S. ticker: ${tks.join(', ')}, find the latest available price from a reliable financial source (during market hours the latest trade; otherwise the last close) and the previous close.${withStance?` For every ticker except SPY, also judge the near-term outlook from the last few weeks of company news, sales and earnings, consumer and culture trends, public perception and price momentum: stance -2 (strongly negative) to +2 (strongly positive), confidence 0-1. Be skeptical: use 0 when evidence is mixed or thin.`:''}
+Return ONLY JSON: {"as_of":"ISO time","market_open":false,"quotes":[{"ticker":"","name":"short company name","price":0,"prev_close":0,"price_time":"ISO or date"${withStance?',"stance":0,"confidence":0,"reason":"one short sentence","source_url":""':''}}]}`,true);
+  const out={},bad=[];for(const q of(r&&r.quotes)||[]){const t=String(q.ticker||'').toUpperCase(),p=+q.price;if(!tks.includes(t)||!(p>0))continue;const ref=(PF.hold[t]&&PF.hold[t].last)||(PF.qc[t]&&PF.qc[t].price);if(ref&&Math.abs(p/ref-1)>.4){bad.push(t);continue}
+    out[t]={...q,ticker:t,price:p,prev:+q.prev_close>0?+q.prev_close:p,at:Date.now()};PF.qc[t]=out[t]}
+  return{q:out,bad,open:r&&r.market_open}}
+async function pfFill(sym,side,qty,price,reason,name){const val=qty*price,fee=val*FEE;let h=PF.hold[sym];
+  if(side==='BUY'){if(val+fee>PF.state.cash+1e-6)throw new Error('Not enough cash for that order.');PF.state.cash-=val+fee;h=h||{ticker:sym,shares:0,avg_cost:price,name:name||'',entry:new Date().toISOString()};h.avg_cost=(h.avg_cost*h.shares+val)/(h.shares+qty);h.shares+=qty}
+  else{if(!h||h.shares<qty)throw new Error('You can only sell shares you own.');PF.state.cash+=val-fee;h.shares-=qty}
+  h.last=price;if(!h.prev)h.prev=price;if(name)h.name=name;PF.hold[sym]=h;
+  const tr={t:new Date().toISOString(),ticker:sym,side,shares:qty,price,value:val,fee,reason:String(reason||'').slice(0,240)};await PF.db.collection('portfolio/state/trades').add(tr);PF.trades.unshift(tr);
+  if(h.shares>0)await PF.db.doc('portfolio/state/holdings/'+sym).set(h);else{await PF.db.doc('portfolio/state/holdings/'+sym).delete();delete PF.hold[sym]}return tr}
+async function pfApply(Q){const now=new Date().toISOString();
+  for(const[t,q]of Object.entries(Q)){const h=PF.hold[t];if(h){h.last=q.price;h.prev=q.prev;if(q.name)h.name=q.name;if(q.stance!=null){h.stance=q.stance;h.reason=q.reason||'';h.src=q.source_url||''}await PF.db.doc('portfolio/state/holdings/'+t).set(h)}}
+  for(const o of PF.orders.filter(o=>o.status==='open')){const q=Q[o.ticker];if(!q)continue;const ok=o.side==='BUY'?q.price<=o.limit:q.price>=o.limit;if(!ok)continue;
+    try{await pfFill(o.ticker,o.side,o.qty,q.price,`Limit order filled (limit $${usd2(o.limit)})`,q.name);o.status='filled';o.fill=q.price;await PF.db.doc('portfolio/state/orders/'+o.id).update({status:'filled',fill:q.price,filled:now})}catch(e){o.status='rejected';o.note=e.message;await PF.db.doc('portfolio/state/orders/'+o.id).update({status:'rejected',note:e.message})}}
+  if(Q.SPY){if(!PF.state.spy_start)PF.state.spy_start=Q.SPY.price;PF.state.spy_last=Q.SPY.price}PF.state.last_quote=now;await PF.db.doc('portfolio/state').set(PF.state);
+  if(PF.state.spy_start){const day=now.slice(0,10),row={date:day,value:pfNav(),spy:PF.state.start_cash*PF.state.spy_last/PF.state.spy_start};await PF.db.doc('portfolio/state/history/'+day).set(row);PF.hist=PF.hist.filter(x=>x.date!==day).concat(row).sort((a,b)=>a.date<b.date?-1:1)}}
+async function pfRefresh(){if(!PF.db||!PF.state||PF.busy)return;if(!S.sample){pfMsg('Claude isn’t available in this view, so quotes can’t be fetched.');return}PF.busy=true;$('prefresh').disabled=true;$('prefresh').textContent='Refreshing…';
+  try{const tks=[...new Set(['SPY',...Object.keys(PF.hold),...PF.orders.filter(o=>o.status==='open').map(o=>o.ticker)])];const{q,bad}=await pfQuotes(tks,false);await pfApply(q);pfMsg(bad.length?`Skipped ${bad.join(', ')}: the price looked wrong.`:'');pfRender()}
+  catch(e){pfMsg(errMsg(e))}finally{PF.busy=false;$('prefresh').disabled=false;$('prefresh').textContent='↻ Refresh quotes'}}
+/* order ticket */
+function tSide(s){PF.side=s;$('tbuy').classList.toggle('on',s==='buy');$('tsell').classList.toggle('on',s==='sell');$('oplace').hidden=true;$('oprev').hidden=true;$('oplace').textContent=s==='buy'?'Place buy order':'Place sell order'}
+function quoteBox(sym){const q=PF.qc[sym];if(!q){$('oquote').innerHTML=sym?'<span>Press Preview to get a quote</span>':'<span>Enter a symbol to get a quote</span>';return}
+  const ch=q.price-q.prev,cp=q.prev?ch/q.prev:0;$('oquote').innerHTML=`<div><b>$${usd2(q.price)}</b> <span class="${gcls(ch)}">${sg2(ch)} (${(cp*100).toFixed(2)}%)</span><span style="display:block">${esc(q.name||sym)}</span></div><span>${esc(new Date(q.at).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}))}</span>`}
+async function ensureQuote(sym){const q=PF.qc[sym];if(q&&Date.now()-q.at<10*60000)return q;$('oquote').innerHTML='<span>Getting a quote…</span>';const r=await pfQuotes([...new Set([sym,'SPY'])],false);if(r.q.SPY&&PF.state){PF.state.spy_last=r.q.SPY.price;if(!PF.state.spy_start)PF.state.spy_start=r.q.SPY.price}if(!r.q[sym])throw new Error(`Couldn’t find a quote for ${sym}. Check the symbol.`);return r.q[sym]}
+function ticketVals(){const sym=$('osym').value.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,''),qty=Math.floor(+$('oqty').value),type=$('otype').value,lim=+$('olim').value,dur=$('odur').value;return{sym,qty,type,lim,dur}}
+async function tPreview(){if(!PF.state)return;const v=ticketVals();$('omsg').textContent='';if(!v.sym){$('omsg').textContent='Enter a symbol.';return}if(!(v.qty>0)){$('omsg').textContent='Quantity must be at least 1 share.';return}if(v.type==='lmt'&&!(v.lim>0)){$('omsg').textContent='Enter a limit price.';return}
+  if(PF.side==='sell'&&(!PF.hold[v.sym]||PF.hold[v.sym].shares<v.qty)){$('omsg').textContent=`You own ${PF.hold[v.sym]?PF.hold[v.sym].shares:0} shares of ${v.sym}. Practice accounts can’t sell short.`;return}
+  $('opreview').disabled=true;try{const q=await ensureQuote(v.sym);quoteBox(v.sym);const px=v.type==='lmt'?(PF.side==='buy'?Math.min(v.lim,q.price):Math.max(v.lim,q.price)):q.price,prin=px*v.qty,fee=prin*FEE,tot=PF.side==='buy'?prin+fee:prin-fee,cash=PF.state.cash+(PF.side==='buy'?-tot:tot);
+    const fillsNow=v.type==='mkt'||(PF.side==='buy'?q.price<=v.lim:q.price>=v.lim);
+    if(PF.side==='buy'&&tot>PF.state.cash){$('omsg').textContent=`That costs about $${usd2(tot)}, but you have $${usd2(PF.state.cash)} in cash.`;return}
+    $('oprev').innerHTML=[['Action',`${PF.side==='buy'?'Buy':'Sell'} ${v.qty} ${esc(v.sym)}`],['Price type',v.type==='mkt'?'Market':`Limit $${usd2(v.lim)} · ${v.dur==='day'?'Day':'GTC'}`],['Est. price',`$${usd2(px)}`],['Principal',`$${usd2(prin)}`],['Commission','$0.00'],['Spread cost (est.)',`$${usd2(fee)}`],[PF.side==='buy'?'Est. total cost':'Est. proceeds',`<b>$${usd2(tot)}</b>`],['Cash after',`$${usd2(cash)}`]].map(([a,b])=>`<div><span class="mute">${a}</span><span>${b}</span></div>`).join('')+(fillsNow?'':`<div class="small mute" style="display:block">The limit isn’t reached at the current price, so this order will wait and fill when a later quote refresh reaches it.</div>`);
+    $('oprev').hidden=false;$('oplace').hidden=false;S.ticket={...v,side:PF.side}}catch(e){$('omsg').textContent=errMsg(e)}finally{$('opreview').disabled=false}}
+async function tPlace(){const v=S.ticket;if(!v||!PF.state)return;$('oplace').disabled=true;const q=PF.qc[v.sym],side=v.side==='buy'?'BUY':'SELL',now=new Date().toISOString();
+  try{const fills=v.type==='mkt'||(side==='BUY'?q.price<=v.lim:q.price>=v.lim);const od={t:now,ticker:v.sym,side,qty:v.qty,type:v.type,limit:v.type==='lmt'?v.lim:null,dur:v.dur,status:fills?'filled':'open',fill:null};
+    if(fills){await pfFill(v.sym,side,v.qty,q.price,v.type==='mkt'?'Market order (you)':'Limit order (you)',q.name);od.fill=q.price}
+    const ref=await PF.db.collection('portfolio/state/orders').add(od);PF.orders.unshift({id:ref.id,...od});await PF.db.doc('portfolio/state').set(PF.state);
+    $('omsg').textContent=fills?`Filled: ${side==='BUY'?'bought':'sold'} ${v.qty} ${v.sym} at $${usd2(q.price)}.`:`Order placed. It’s open until the price reaches $${usd2(v.lim)}.`;$('oprev').hidden=true;$('oplace').hidden=true;S.ticket=null;pfRender()}
+  catch(e){$('omsg').textContent=errMsg(e)}finally{$('oplace').disabled=false}}
+async function pfCancel(id){const o=PF.orders.find(x=>x.id===id);if(!o||o.status!=='open')return;o.status='cancelled';await PF.db.doc('portfolio/state/orders/'+id).update({status:'cancelled'});pfRender()}
+/* autopilot */
+function pfPlan(Q,set){const total=pfNav(),tgt={},why={},picks=Object.values(Q).filter(q=>q.ticker!=='SPY');let raw={},sum=0;
   for(const q of picks){const h=PF.hold[q.ticker],s=clamp(+q.stance||0,-2,2),c=clamp(+q.confidence||.5,0,1);
-    if(h&&q.price<=h.avg_cost*(1-set.stop)){tgt[q.ticker]=0;why[q.ticker]=`Stop-loss: down ${pct(1-q.price/h.avg_cost,0)} from cost`;continue}
-    if(s<=-1){tgt[q.ticker]=0;why[q.ticker]=`Bearish (${s}): ${q.reason||''}`;continue}
-    raw[q.ticker]=Math.max(0,s)*c;sum+=raw[q.ticker]}
+    if(h&&q.price<=h.avg_cost*(1-set.stop)){tgt[q.ticker]=0;why[q.ticker]=`Stop-loss: down ${pct(1-q.price/h.avg_cost,0)} from what you paid`;continue}
+    if(s<=-1){tgt[q.ticker]=0;why[q.ticker]=`Bearish (${s}): ${q.reason||''}`;continue}raw[q.ticker]=Math.max(0,s)*c;sum+=raw[q.ticker]}
   const room=Math.max(0,1-set.core-set.cashMin);let used=0;
-  for(const[k,r]of Object.entries(raw)){const w=sum?Math.min(set.maxPos,room*r/sum):0;tgt[k]=w;used+=w;if(!why[k])why[k]=w>0?`Bullish (${info[k].stance}, confidence ${(+info[k].confidence).toFixed(2)}): ${info[k].reason||''}`:`Neutral: ${info[k].reason||'no edge'}`}
-  tgt.SPY=Math.max(0,1-set.cashMin-used);why.SPY=`Index core (${pct(set.core,0)} base) plus money not placed in picks`;
-  const orders=[];for(const[k,w]of Object.entries(tgt)){const p=px[k];if(!(p>0))continue;const cur=(PF.hold[k]?PF.hold[k].shares:0)*p/total;if(Math.abs(w-cur)<set.band&&!(w===0&&cur>0))continue;
-    const sh=Math.floor((w-cur)*total/p);if(sh!==0)orders.push({ticker:k,shares:sh,price:p,reason:why[k]})}
-  for(const k of Object.keys(PF.hold))if(!(k in tgt)&&px[k]==null){}
-  orders.sort((a,b)=>a.shares-b.shares);return{orders,total,px}}
+  for(const[k,r]of Object.entries(raw)){const w=sum?Math.min(set.maxPos,room*r/sum):0;tgt[k]=w;used+=w;why[k]=w>0?`Bullish (${Q[k].stance}, confidence ${(+Q[k].confidence).toFixed(2)}): ${Q[k].reason||''}`:`Neutral: ${Q[k].reason||'no edge'}`}
+  tgt.SPY=Math.max(0,1-set.cashMin-used);why.SPY='Index core plus money not placed in picks';
+  const orders=[];for(const[k,w]of Object.entries(tgt)){const p=Q[k]&&Q[k].price;if(!(p>0))continue;const cur=(PF.hold[k]?PF.hold[k].shares:0)*p/total;if(Math.abs(w-cur)<set.band&&!(w===0&&cur>0))continue;const sh=Math.floor((w-cur)*total/p);if(sh)orders.push({ticker:k,shares:sh,price:p,reason:why[k]})}
+  return orders.sort((a,b)=>a.shares-b.shares)}
 async function pfRun(){if(!PF.db||!PF.state||PF.busy)return;if(!S.sample){pfMsg('Claude isn’t available in this view, so the autopilot can’t get prices.');return}
-  PF.busy=true;$('prun').disabled=true;const set=pfSettings(),uni=[...new Set([...pfUniverse(),...Object.keys(PF.hold)])];pfMsg(`Getting prices and news for ${uni.join(', ')}… (about a minute)`);
-  try{const r=await askJSON(`You are the data feed for a paper-trading (fake money) research tool. Today is ${new Date().toISOString()}. For each ticker: ${uni.join(', ')}, find the latest available U.S. stock price from a reliable financial source (if markets are closed, the last close). For every ticker except SPY, also judge the near-term outlook from the last few weeks of company news, sales/earnings trend, consumer and culture trends, public perception and price momentum, as stance -2 (strongly negative) to +2 (strongly positive) with confidence 0-1. Be skeptical: use 0 when evidence is mixed or thin.
-Return ONLY JSON: {"as_of":"ISO time","market_open":false,"quotes":[{"ticker":"","price":0,"price_time":"ISO or date","change_1d_pct":0,"change_1m_pct":0,"stance":0,"confidence":0,"reason":"one short sentence","source_url":""}]}`,true);
-    const quotes=(r&&r.quotes||[]).map(q=>({...q,ticker:String(q.ticker||'').toUpperCase(),price:+q.price})).filter(q=>uni.includes(q.ticker)&&q.price>0);
-    const bad=[];const ok=quotes.filter(q=>{const h=PF.hold[q.ticker],ref=h?h.last:null;if(ref&&Math.abs(q.price/ref-1)>.4){bad.push(q.ticker);return false}return true});
-    if(!ok.find(q=>q.ticker==='SPY'))throw new Error('No usable SPY price came back, so nothing was traded. Try again.');
-    const set2=set,{orders,px}=pfPlan(ok,set2),now=new Date().toISOString(),fee=5/1e4;const done=[];
-    for(const o of orders){let sh=o.shares;if(sh<0){const h=PF.hold[o.ticker];sh=-Math.min(-sh,h?h.shares:0);if(!sh)continue}
-      else{const maxSh=Math.floor(PF.state.cash/(o.price*(1+fee)));sh=Math.min(sh,maxSh);if(sh<=0)continue}
-      const val=sh*o.price,cost=Math.abs(val)*fee;PF.state.cash-=val+cost;const h=PF.hold[o.ticker]||{ticker:o.ticker,shares:0,avg_cost:o.price,entry:now};
-      if(sh>0){h.avg_cost=(h.avg_cost*h.shares+val)/(h.shares+sh)}h.shares+=sh;h.last=o.price;h.last_time=now;PF.hold[o.ticker]=h;
-      const tr={t:now,ticker:o.ticker,side:sh>0?'BUY':'SELL',shares:Math.abs(sh),price:o.price,value:Math.abs(val),fee:cost,reason:String(o.reason||'').slice(0,240)};done.push(tr);
-      await PF.db.collection('portfolio/state/trades').add(tr);
-      if(h.shares>0)await PF.db.doc('portfolio/state/holdings/'+o.ticker).set(h);else{await PF.db.doc('portfolio/state/holdings/'+o.ticker).delete();delete PF.hold[o.ticker]}}
-    for(const q of ok){const h=PF.hold[q.ticker];if(h&&!done.find(d=>d.ticker===q.ticker)){h.last=q.price;h.last_time=now;h.stance=q.stance;h.reason=q.reason;h.src=q.source_url;await PF.db.doc('portfolio/state/holdings/'+q.ticker).set(h)}else if(h){h.stance=q.stance;h.reason=q.reason;h.src=q.source_url}}
-    const spy=ok.find(q=>q.ticker==='SPY').price;if(!PF.state.spy_start)PF.state.spy_start=spy;PF.state.spy_last=spy;PF.state.last_run=now;PF.state.settings=set;PF.state.universe=pfUniverse();PF.state.last_quotes=ok.map(q=>({ticker:q.ticker,price:q.price,stance:q.stance??null,reason:q.reason||'',src:q.source_url||'',time:q.price_time||''}));
-    await PF.db.doc('portfolio/state').set(PF.state);
-    const val=pfValue(px),day=now.slice(0,10),hrow={date:day,value:val,spy:PF.state.start_cash*spy/PF.state.spy_start};await PF.db.doc('portfolio/state/history/'+day).set(hrow);
-    PF.hist=PF.hist.filter(x=>x.date!==day).concat(hrow).sort((a,b)=>a.date<b.date?-1:1);PF.trades=done.reverse().concat(PF.trades).slice(0,60);
-    pfMsg(`Autopilot ran ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}: ${done.length} fake trade${done.length===1?'':'s'}${bad.length?` · skipped ${bad.join(', ')} (price looked wrong)`:''}${r.market_open===false?' · market closed, filled at last price':''}.`);pfRender()}
+  PF.busy=true;$('prun').disabled=true;const set=pfSettings(),uni=[...new Set([...pfUniverse(),...Object.keys(PF.hold)])];pfMsg(`Autopilot: checking prices and news for ${uni.join(', ')}… (about a minute)`);
+  try{const{q,bad,open}=await pfQuotes(uni,true);if(!q.SPY)throw new Error('No usable SPY price came back, so nothing was traded. Try again.');await pfApply(q);
+    const orders=pfPlan(q,set),now=new Date().toISOString();let n=0;
+    for(const o of orders){let sh=o.shares;if(sh<0){sh=Math.min(-sh,PF.hold[o.ticker]?PF.hold[o.ticker].shares:0);if(!sh)continue;await pfFill(o.ticker,'SELL',sh,o.price,'Autopilot · '+o.reason,q[o.ticker].name)}else{sh=Math.min(sh,Math.floor(PF.state.cash/(o.price*(1+FEE))));if(sh<=0)continue;await pfFill(o.ticker,'BUY',sh,o.price,'Autopilot · '+o.reason,q[o.ticker].name)}
+      const od={t:now,ticker:o.ticker,side:o.shares<0?'SELL':'BUY',qty:sh,type:'mkt',limit:null,dur:'day',status:'filled',fill:o.price,by:'autopilot'};const ref=await PF.db.collection('portfolio/state/orders').add(od);PF.orders.unshift({id:ref.id,...od});n++}
+    PF.state.last_run=now;PF.state.settings=set;PF.state.universe=pfUniverse();await PF.db.doc('portfolio/state').set(PF.state);await pfApply({});
+    pfMsg(`Autopilot ran at ${new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}: ${n} trade${n===1?'':'s'}${bad.length?` · skipped ${bad.join(', ')} (price looked wrong)`:''}${open===false?' · market closed, filled at the last price':''}. See Transactions for the reasons.`);pfRender()}
   catch(e){pfMsg(errMsg(e));if(PF.timer)pfAuto(false)}finally{PF.busy=false;$('prun').disabled=false}}
 function pfAuto(on){clearInterval(PF.timer);PF.timer=null;if(on){PF.timer=setInterval(pfRun,Math.max(15,+$('pevery').value)*60000);$('pauto').textContent='Stop auto-run'}else $('pauto').textContent='Auto-run while open'}
-function pfRender(){const st=PF.state;if(!st){$('pstats').innerHTML='';$('phold').tBodies[0].innerHTML='';$('ptr').innerHTML='';return}
-  const val=pfValue(),pl=val-st.start_cash,spyV=st.spy_start?st.start_cash*st.spy_last/st.spy_start:st.start_cash,edge=val-spyV;
-  $('pstats').innerHTML=[[usd(val),'Portfolio value'],[(pl>=0?'+':'')+usd(pl)+` (${pct(pl/st.start_cash)})`,'Gain or loss'],[usd(spyV),'Same $100k in SPY'],[(edge>=0?'+':'')+usd(edge),edge>=0?'Ahead of the market':'Behind the market'],[usd(st.cash),'Cash']].map(([b,s],i)=>`<div><b style="${i===3?`color:var(${edge>=0?'--green':'--claret'})`:i===1?`color:var(${pl>=0?'--green':'--claret'})`:''}">${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
-  const rows=Object.values(PF.hold).sort((a,b)=>b.shares*b.last-a.shares*a.last);
-  $('phold').tBodies[0].innerHTML=rows.length?rows.map(h=>{const v=h.shares*h.last,p=h.last/h.avg_cost-1,u=safeUrl(h.src);return`<tr><td><b>${esc(h.ticker)}</b><span class="fam">${h.stance!=null?'Stance '+esc(h.stance)+' · ':''}${esc(h.reason||'')}${u?` <a href="${esc(u)}">source</a>`:''}</span></td><td>${h.shares}</td><td>${usd2(h.avg_cost)}</td><td>${usd2(h.last)}</td><td>${usd(v)}</td><td class="${p>=0?'pos':'neg'}">${pct(p)}</td><td>${pct(v/val,0)}</td></tr>`}).join(''):`<tr><td colspan="7" class="mute">No holdings yet.</td></tr>`;
-  $('ptr').innerHTML=PF.trades.slice(0,30).map(t=>`<div class="item"><div><span class="tag ${t.side==='SELL'?'red':''}">${esc(t.side)}</span><b>${esc(t.ticker)}</b> · ${t.shares} @ ${usd2(t.price)} = ${usd(t.value)} <span class="small mute">${esc(new Date(t.t).toLocaleString())}</span></div><div class="small mute">${esc(t.reason)}</div></div>`).join('')||'<p class="mute small">No fake trades yet.</p>';
-  const H=PF.hist;const[g,w,h]=setupCanvas($('pc'));if(H.length<2){g.fillStyle=css('--mute');g.font='14px Inter,sans-serif';g.textAlign='center';g.fillText(H.length?'One day of history so far. The chart fills in as the autopilot runs on more days.':'The chart starts after the first autopilot run.',w/2,h/2);return}
-  const N=H.length-1;plot($('pc'),[{E:H.map(x=>x.spy/st.start_cash),col:css('--claret'),lw:2,dot:true},{E:H.map(x=>x.value/st.start_cash),col:css('--teal'),lw:2.6,fill:true,dot:true}],N,{title:'Paper portfolio vs SPY, growth of $1'})}
+/* render */
+function labelCells(id){const t=$(id);if(!t)return;const hs=[...t.tHead.rows[0].cells].map(c=>c.childNodes[0]?c.childNodes[0].textContent.trim():'');[...t.tBodies[0].rows].forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=c.colSpan>1?'':(hs[i]||'');i+=c.colSpan})})}
+function pfRender(){const st=PF.state;if(!st)return;const rows=Object.values(PF.hold).sort((a,b)=>b.shares*b.last-a.shares*a.last);
+  const nav=pfNav(),day=rows.reduce((a,h)=>a+h.shares*(h.last-(h.prev||h.last)),0),tot=nav-st.start_cash,spyV=st.spy_start?st.start_cash*st.spy_last/st.spy_start:null,edge=spyV==null?null:nav-spyV,openBuy=PF.orders.filter(o=>o.status==='open'&&o.side==='BUY').reduce((a,o)=>a+o.qty*o.limit*(1+FEE),0);
+  $('pupd').textContent=st.last_quote?'Quotes as of '+new Date(st.last_quote).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}):'';
+  if(!$('psum').children.length)$('psum').innerHTML=[['nav','Net account value',''],['day','Day’s gain','daygain'],['tot','Total gain','totgain'],['cash','Cash purchasing power','cashpp'],['edge','vs. S&P 500','edge']].map(([id,k,g])=>`<div><span class="k">${k}${g?`<button class="q" type="button" data-g="${g}">?</button>`:''}</span><b id="sum_${id}">–</b><small id="sub_${id}"></small></div>`).join('');
+  const f$=v=>usd(v),f2=v=>(v<0?'−$':'+$')+Math.abs(v).toLocaleString(undefined,{maximumFractionDigits:0});
+  tween($('sum_nav'),nav,f$);tween($('sum_day'),day,f2);$('sum_day').className=gcls(day);$('sub_day').textContent=nav?((day/(nav-day||1))*100).toFixed(2)+'%':'';$('sub_day').className=gcls(day);
+  tween($('sum_tot'),tot,f2);$('sum_tot').className=gcls(tot);$('sub_tot').textContent=(tot/st.start_cash*100).toFixed(2)+'% since you started';$('sub_tot').className=gcls(tot);
+  tween($('sum_cash'),Math.max(0,st.cash-openBuy),f$);$('sub_cash').textContent=openBuy?`$${usd2(openBuy)} held for open orders`:'';
+  if(edge==null){$('sum_edge').textContent='–';$('sub_edge').textContent='Refresh quotes to start tracking'}else{tween($('sum_edge'),edge,f2);$('sum_edge').className=gcls(edge);$('sub_edge').textContent=edge>=0?'Ahead of the market':'Behind the market';$('sub_edge').className=gcls(edge)}
+  $('phold').tBodies[0].innerHTML=rows.length?rows.map(h=>{const v=h.shares*h.last,ch=h.last-(h.prev||h.last),cp=h.prev?ch/h.prev:0,dg=h.shares*ch,tg=v-h.shares*h.avg_cost,tp=h.last/h.avg_cost-1,u=safeUrl(h.src);
+    return`<tr><td class="sym"><b>${esc(h.ticker)}</b><span>${esc(h.name||'')}${h.stance!=null?` · stance ${esc(h.stance)}`:''}${u?` · <a href="${esc(u)}">news</a>`:''}</span></td><td>${usd2(h.last)}</td><td class="${gcls(ch)}">${(cp*100).toFixed(2)}%</td><td>${h.shares}</td><td>${usd2(h.avg_cost)}</td><td class="${gcls(dg)}">${sg2(dg)}</td><td class="${gcls(tg)}">${sg2(tg)}</td><td class="${gcls(tp)}">${(tp*100).toFixed(2)}%</td><td>${usd2(v)}</td><td><button class="btn mini" type="button" data-trade="${esc(h.ticker)}">Trade</button></td></tr>`}).join(''):`<tr><td colspan="10" class="mute" style="text-align:center;padding:28px">No positions yet. Use the Trade box to buy your first stock, or let the Autopilot do it.</td></tr>`;
+  const tv=rows.reduce((a,h)=>a+h.shares*h.last,0),tgAll=rows.reduce((a,h)=>a+h.shares*(h.last-h.avg_cost),0);
+  $('phold').tFoot.innerHTML=`<tr><td>Cash</td><td colspan="7"></td><td>${usd2(st.cash)}</td><td></td></tr><tr><td>Total</td><td colspan="4"></td><td class="${gcls(day)}">${sg2(day)}</td><td class="${gcls(tgAll)}">${sg2(tgAll)}</td><td></td><td>${usd2(tv+st.cash)}</td><td></td></tr>`;
+  const stat={open:'Open',filled:'Executed',cancelled:'Cancelled',expired:'Expired',rejected:'Rejected'};
+  $('pord').tBodies[0].innerHTML=PF.orders.length?PF.orders.map(o=>`<tr><td>${esc(new Date(o.t).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}</td><td><b>${esc(o.ticker)}</b></td><td class="${o.side==='BUY'?'pos':'neg'}">${o.side==='BUY'?'Buy':'Sell'}</td><td>${o.qty}</td><td>${o.type==='mkt'?'Market':'Limit $'+usd2(o.limit)}${o.by?' · autopilot':''}</td><td>${stat[o.status]||esc(o.status)}</td><td>${o.fill?'$'+usd2(o.fill):'–'}</td><td>${o.status==='open'?`<button class="btn mini" type="button" data-cancel="${esc(o.id)}">Cancel</button>`:''}</td></tr>`).join(''):`<tr><td colspan="8" class="mute" style="text-align:center;padding:28px">No orders yet.</td></tr>`;
+  $('ptxn').tBodies[0].innerHTML=PF.trades.length?PF.trades.slice(0,100).map(t=>`<tr><td>${esc(new Date(t.t).toLocaleDateString())}</td><td class="${t.side==='BUY'?'pos':'neg'}">${t.side==='BUY'?'Bought':'Sold'}</td><td><b>${esc(t.ticker)}</b></td><td>${t.shares}</td><td>${usd2(t.price)}</td><td>${t.side==='BUY'?'−':''}${usd2(t.value)}</td><td class="mute" style="white-space:normal;min-width:14em">${esc(t.reason)}</td></tr>`).join(''):`<tr><td colspan="7" class="mute" style="text-align:center;padding:28px">No transactions yet.</td></tr>`;
+  ['phold','pord','ptxn'].forEach(labelCells);
+  const al=[['Cash',st.cash],...rows.map(h=>[h.ticker,h.shares*h.last])];$('palloc').innerHTML=al.map(([k,v])=>`<div><span>${esc(k)}</span><span><i style="width:${(v/nav*100).toFixed(1)}%;${k==='Cash'?'background:var(--mute)':''}"></i></span><span>${pct(v/nav,0)}</span></div>`).join('');
+  const H=PF.hist;if(!$('pc').offsetWidth)return;if(H.length<2){const[g,w,h]=setupCanvas($('pc'));g.fillStyle=css('--mute');g.font='14px Inter,sans-serif';g.textAlign='center';g.fillText('The chart fills in as you refresh quotes on different days.',w/2,h/2);$('pcn').textContent='';return}
+  plot($('pc'),[{E:H.map(x=>x.spy/st.start_cash),col:css('--claret'),lw:2,dot:true},{E:H.map(x=>x.value/st.start_cash),col:css('--teal'),lw:2.6,fill:true,dot:true}],H.length-1,{title:'Your account vs the same money in SPY'});$('pcn').textContent=`Blue: your account. Red: $${st.start_cash.toLocaleString()} left in SPY. ${H.length} days of history.`}
 
 /* ---------- events ---------- */
 $('pstart').addEventListener('click',pfStart);$('prun').addEventListener('click',pfRun);$('preset').addEventListener('click',pfReset);$('pauto').addEventListener('click',()=>pfAuto(!PF.timer));
+$('prefresh').addEventListener('click',pfRefresh);$('tbuy').addEventListener('click',()=>tSide('buy'));$('tsell').addEventListener('click',()=>tSide('sell'));
+$('otype').addEventListener('change',()=>{$('olimL').hidden=$('otype').value!=='lmt';$('oprev').hidden=true;$('oplace').hidden=true});
+['osym','oqty','olim','odur'].forEach(id=>$(id).addEventListener('input',()=>{$('oprev').hidden=true;$('oplace').hidden=true;if(id==='osym')quoteBox($('osym').value.trim().toUpperCase())}));
+$('opreview').addEventListener('click',tPreview);$('oplace').addEventListener('click',tPlace);
+$('osym').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tPreview()}});
+document.body.appendChild($('ticket'));document.body.appendChild($('scrim'));
+function tOpen(sym,side){if(sym!=null){$('osym').value=sym;quoteBox(sym)}if(side)tSide(side);$('ticket').classList.add('open');$('scrim').classList.add('on');setTimeout(()=>($('osym').value?$('oqty'):$('osym')).focus(),200)}
+function tClose(){$('ticket').classList.remove('open');$('scrim').classList.remove('on')}
+$('topen').addEventListener('click',()=>tOpen(null,null));$('tclose').addEventListener('click',tClose);$('scrim').addEventListener('click',tClose);addEventListener('keydown',e=>{if(e.key==='Escape')tClose()});
+$('phold').addEventListener('click',e=>{const b=e.target.closest('[data-trade]');if(!b)return;const t=b.dataset.trade;$('oqty').value=PF.hold[t]?PF.hold[t].shares:1;tOpen(t,'sell')});
+$('pord').addEventListener('click',e=>{const b=e.target.closest('[data-cancel]');if(b)pfCancel(b.dataset.cancel)});
+$('ptabs').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b)return;document.querySelectorAll('#ptabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pp').forEach(x=>x.classList.toggle('on',x.dataset.t===b.dataset.t));requestAnimationFrame(()=>pfRender())});
 
 $('edge').addEventListener('click',e=>{if(e.target.id==='edgeMore'){S.edgeAll=!S.edgeAll;scoreRender();return}const b=e.target.closest('.er');if(b&&S.res){S.sel=b.dataset.id;table();scoreRender();detail();animate(1,S.res.test.length,40)}});
 $('play').addEventListener('click',()=>{if(S.res)replay()});
@@ -1212,8 +1373,9 @@ const VIEWS=['overview','portfolio','risk','lab','learn'];
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
 function revealScan(){if(!io||reduce)return;document.querySelectorAll('.view.on .card:not(.rv),.view.on .pc:not(.rv),.view.on .panel:not(.rv),.view.on .step:not(.rv),.view.on .gl>div:not(.rv),.view.on .rules>div:not(.rv)').forEach(el=>{if(el.closest('.ptab:not(.on)'))return;el.classList.add('rv');io.observe(el)})}
 function afterShow(){requestAnimationFrame(()=>{redraw();if(PF.state)pfRender();revealScan()})}
-function showView(v,keepScroll){if(!VIEWS.includes(v))v='overview';document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.dataset.v===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(!keepScroll)window.scrollTo({top:0,behavior:'auto'});afterShow()}
-function showTab(p){document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('on',el.dataset.p===p));document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));afterShow()}
+function vt(fn){if(document.startViewTransition&&!reduce){const r=document.documentElement;r.classList.add('vtx');const t=document.startViewTransition(fn);t.finished.finally(()=>r.classList.remove('vtx'))}else fn()}
+function showView(v,keepScroll){if(!VIEWS.includes(v))v='overview';const cur=document.querySelector('.view.on');const go=()=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.dataset.v===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(!keepScroll)window.scrollTo({top:0,behavior:'auto'})};if(cur&&cur.dataset.v!==v)vt(go);else go();afterShow()}
+function showTab(p){vt(()=>{document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('on',el.dataset.p===p));document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))});afterShow()}
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h||VIEWS.includes(h)){showView(h||'overview');return}const el=document.getElementById(h);if(!el)return;const v=el.closest('.view'),pt=el.closest('.ptab');if(v)showView(v.dataset.v,true);if(pt)showTab(pt.dataset.p);setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)}
 addEventListener('hashchange',route);
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.p)});
