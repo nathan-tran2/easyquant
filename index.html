@@ -25,7 +25,6 @@ canvas{display:block;width:100%}
 </style>
 </head>
 <body class="beg">
-
 <style>
 .top{background:var(--top);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line);z-index:30}
 @media(min-width:900px){.top{position:sticky;top:0}}
@@ -44,15 +43,7 @@ canvas{display:block;width:100%}
 .beg .q{display:inline-flex;align-items:center;justify-content:center}.q:hover{color:var(--ink);border-color:var(--ink)}
 .bx{display:none}.beg .bx{display:block}
 #pop{position:absolute;z-index:50;max-width:320px;background:var(--card2);border:1px solid var(--rule2);border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.45;box-shadow:0 24px 60px -28px rgba(0,0,0,.7)}
-</style>
-<div class="top"><div class="wrap">
-  <a class="brand" href="#hero"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0071e3"/><circle cx="14.5" cy="15" r="7.2" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M18.5 19.5l6.5-6.5M20.5 13h4.5v4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>EasyQuant</a>
-  <nav class="links scroll" aria-label="Sections"><a href="#scorebox">Scoreboard</a><a href="#plain">Verdict</a><a href="#portfolio">Portfolio</a><a href="#risk">Risk check</a><a href="#board">Models</a><a href="#master">Master</a><a href="#news">News</a><a href="#desk">Watch</a><a href="#scout">Trends</a><a href="#funds">Index funds</a><a href="#learn">Learn</a></nav>
-  <label class="switch" title="Plain-English help"><input type="checkbox" id="beg" checked> Beginner</label>
-</div></div>
-<div id="pop" role="tooltip" hidden></div>
-
-<style>
+</style><style>
 #hero{border-top:0;padding-top:clamp(40px,6vw,72px);text-align:center;background:radial-gradient(60% 50% at 50% 62%,rgba(41,151,255,.16),transparent 70%)}
 .eyebrow{font-size:clamp(17px,1.5vw,21px);font-weight:600;color:var(--mute)}
 #hero h1{font-weight:700;font-size:clamp(52px,8.5vw,108px);letter-spacing:-.045em;line-height:1;margin:6px 0 0}
@@ -74,8 +65,7 @@ canvas{display:block;width:100%}
 .fig span{font-size:14px;color:var(--mute)}
 .fig.bh b{color:var(--claret)}.fig.best b{color:var(--teal)}
 #status{font-size:14px;color:var(--mute);min-height:22px;margin:10px 0 0}
-</style>
-<style>
+</style><style>
 .scorebox{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2.4vw,28px);text-align:left}
 .sbhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:flex-end}
 .scorebox .k{font-size:14px;color:var(--mute);font-weight:500}
@@ -94,32 +84,7 @@ canvas{display:block;width:100%}
 .er.mkt .nm{color:var(--claret);font-weight:600}
 .edge .axis{display:grid;grid-template-columns:minmax(0,12em) 1fr 5.2em;gap:10px;font-size:12px;color:var(--mute);padding:0 6px}.edge .axis span:nth-child(2){display:flex;justify-content:space-between}
 @media(max-width:600px){.er,.edge .axis{grid-template-columns:7.5em 1fr 4.6em}}
-</style>
-<section class="wrap" id="hero">
-  <div class="eyebrow">EasyQuant</div>
-  <h1>Quant is easy.</h1>
-  <p id="headline">Loading price history…</p>
-  <p class="lede" id="dek">Twelve models and a master model learn from the past, then trade years they’ve never seen. Every result is after trading costs.</p>
-  <div class="stage">
-    <div class="readout" id="readout"></div>
-    <div class="chartbox">
-      <canvas id="eq" aria-label="Growth of $1 for each model against buy and hold"></canvas>
-      <canvas id="dd" aria-label="Drawdown from peak"></canvas>
-      <div class="tip" id="tip"></div>
-    </div>
-    <div class="player"><button class="btn sm blue" id="play" type="button">▶ Replay</button><input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Scrub through time"><label class="small mute">Speed <select id="speed" style="min-height:36px;width:auto;padding:4px 8px"><option value="4">Slow</option><option value="10" selected>Normal</option><option value="25">Fast</option></select></label></div>
-    <div class="legend" id="legend"></div>
-    <p id="status" role="status"></p>
-  </div>
-  <div class="figs" id="figs"></div>
-  <div class="scorebox" id="scorebox">
-    <div class="sbhead"><div><div class="k">Scoreboard</div><div class="sbv" id="sbv"></div><p class="mute" id="sbs" style="margin:6px 0 0"></p></div><div class="sbnums" id="sbn"></div></div>
-    <div class="edge" id="edge"></div>
-    <p class="small mute bx" style="margin:10px 0 0">Each bar is a model's yearly return minus just holding the stock (the market line in the middle). Right of the line means it beat the market by that many percentage points a year. Click a bar to pick that model.</p>
-  </div>
-</section>
-
-<style>
+</style><style>
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;margin-top:8px}
 .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .step b{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--btn);color:#fff;align-items:center;justify-content:center;font-size:15px;margin-bottom:10px}
@@ -136,22 +101,133 @@ details.hp{grid-column:1/-1}.hpg{display:grid;grid-template-columns:repeat(auto-
 .groups{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
 .chk{display:flex;gap:8px;align-items:center;font-weight:500;color:var(--ink);font-size:15px;min-height:40px}
 .chk input{width:20px;height:20px;accent-color:var(--teal)}
+</style><style>
+.plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:8px}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.pc .k{font-size:14px;color:var(--mute);font-weight:500}.pc .v{font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:6px 0 8px}
+.pc p{margin:0;color:var(--ink2);font-size:15.5px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--tealA);color:var(--teal)}
+.chip.red{background:var(--claretA);color:var(--claret)}.chip.gold{background:var(--goldA);color:var(--gold)}.chip.green{background:var(--greenA);color:var(--green)}
+</style><style>
+#quad{height:clamp(300px,36vw,400px)}#mc{height:240px}
+.verdict{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em}
+.verdict .dot{width:14px;height:14px;border-radius:50%;flex:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:10px}
+.stats div b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.stats div span{font-size:13px;color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 14px;margin:12px 0}
+.ladder{position:relative;height:46px;margin:22px 0 34px;border-radius:10px;background:linear-gradient(90deg,var(--claretA),transparent 45%,transparent 55%,var(--greenA))}
+.ladder i{position:absolute;top:6px;bottom:6px;width:3px;border-radius:2px}.ladder span{position:absolute;top:-2px;font-size:12px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
+</style><style>#pc{height:clamp(220px,28vw,300px)}#phold td .fam{max-width:36em}</style><style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
+#tbl th{cursor:pointer}#tbl tbody tr,#etbl tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
+tr.sel td{background:var(--card2);box-shadow:inset 0 -2px 0 var(--teal)}tr.sel td:first-child{box-shadow:inset 3px -2px 0 var(--teal)}
+tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:700}
+.pos{color:var(--green);font-weight:600}.neg{color:var(--claret)}
+.fam{font-size:12.5px;color:var(--mute);display:block;font-weight:400}
+.gap{font-size:12.5px;color:var(--mute)}
+</style><style>
+.bars{display:grid;gap:6px;font-size:13.5px}
+.bar{display:grid;grid-template-columns:11em 1fr 4.5em;align-items:center;gap:8px}
+.bar .t{position:relative;height:14px}
+.bar .t i{position:absolute;top:0;bottom:0;border-radius:4px}
+.bar .t::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--rule2)}
+.bar .t.nomid::before{display:none}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);padding:12px 16px;border-radius:12px;font-size:15px;max-width:none}
+.note.warn{border-left-color:var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
+.card h3{font-size:18px;margin-bottom:6px}.card p{color:var(--ink2);font-size:15px}
+.card .big{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.card ul{margin:6px 0 0;padding-left:1.1em;font-size:14.5px;color:var(--ink2)}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--tealA);color:var(--teal);margin-right:6px}
+.tag.red{background:var(--claretA);color:var(--claret)}.tag.gold{background:var(--goldA);color:var(--gold)}
+</style><style>
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;max-width:380px;font-size:14px;text-align:center}
+.cm div{padding:12px 6px;border-radius:10px}.cm .h{color:var(--mute);font-size:13px;padding:6px}
+.cm .tp,.cm .tn{background:var(--greenA)}.cm .fp,.cm .fn{background:var(--claretA)}
+.cm b{display:block;font-size:22px}
+.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
+.mets div b{display:block;font-size:22px;font-weight:600}.mets div span{font-size:13px;color:var(--mute)}
+#roc,#sc{height:280px;max-width:420px}
+</style><style>
+#rp{height:clamp(220px,30vw,320px)}
+.rchips{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
+.rchips i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.rctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:12px 0}.rctl label{width:auto;min-width:150px}
+</style><style>
+#evc{height:clamp(240px,32vw,340px)}#evx{height:70px}
+.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;margin:12px 0}
+</style><style>
+.log{display:grid;gap:10px;margin-top:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
+.item .hd{font-weight:600}.item .act{font-weight:700;color:var(--teal)}.item .act.red{color:var(--claret)}
+</style><style>#fc{height:clamp(240px,32vw,340px)}</style><style>
+.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;margin-top:12px}
+.gl div{border-top:1px solid var(--line);padding-top:10px}.gl b{display:block;font-size:15.5px}.gl span{font-size:14.5px;color:var(--ink2)}
+</style><style>
+.wf{display:grid;gap:6px;margin:14px 0 8px;font-size:12.5px}
+.wf .row{display:grid;grid-template-columns:4.2em 1fr;align-items:center;gap:8px}
+.wf .track{position:relative;height:16px;background:var(--card2);border-radius:6px}
+.wf .track i{position:absolute;top:0;bottom:0;border-radius:6px}
+.wf .tr{background:var(--teal)}.wf .pg{background:var(--gold)}.wf .te{background:var(--claret)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 28px;margin-top:16px}
+.rules div{border-top:1px solid var(--rule2);padding-top:10px}
+.rules h3{font-size:17px;margin-bottom:4px}.rules p{margin:0;font-size:15px;color:var(--ink2)}
+</style><style>
+.drop{border:1.5px dashed var(--rule2);border-radius:18px;padding:20px;display:grid;gap:10px;background:var(--card)}
+.drop.on{border-color:var(--teal)}
+.feat{columns:2 260px;font-size:14.5px;padding-left:1.1em;color:var(--ink2)}
+footer{padding:32px 0 56px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
 </style>
-<section class="wrap" id="start">
-  <h2>Start here</h2>
-  <div class="steps">
-    <div class="step"><b>1</b><h3>Pick a stock or fund</h3><p>SPY is the whole S&amp;P 500 in one ETF. That's the safest place to start. Single stocks swing harder.</p></div>
-    <div class="step"><b>2</b><h3>Read the verdict</h3><p>The plain-English box below says whether any model actually beat just holding, and what the master model leans toward.</p></div>
-    <div class="step"><b>3</b><h3>Check the risk</h3><p>Before any real trade, run it through the risk check. It tells you whether the reward is worth it and how many shares keep your loss small.</p></div>
-  </div>
-  <form class="ctl" id="ctl">
+<style>
+html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.view,.ptab{display:none}.view.on,.ptab.on{display:block;animation:vin .5s cubic-bezier(.2,.7,.1,1) both}
+@keyframes vin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.view>section:first-child,.ptab>section:first-child{border-top:0}
+.labhead{padding-bottom:8px}
+.ptab>section:first-child{padding-top:24px}
+.links a{position:relative;transition:color .2s}.links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;border-radius:2px;background:var(--ink);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.7,.1,1)}
+.links a.on{color:var(--ink)}.links a.on::after{transform:scaleX(1)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-top:10px;max-width:100%}
+.seg button{border:0;background:transparent;color:var(--ink2);font-size:14.5px;font-weight:500;padding:0 16px;min-height:38px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.seg button:hover{color:var(--ink)}.seg button.on{background:var(--ink);color:var(--bg)}
+.quick{display:flex;flex-wrap:wrap;justify-content:center;align-items:end;gap:12px;margin:26px auto 0;max-width:760px;text-align:left}
+.quick>label{flex:1 1 180px}.quick .btn{min-height:44px}
+.quick details{flex-basis:100%;text-align:left}
+.btn,.er,.seg button{transition:background .2s,border-color .2s,color .2s,transform .15s}.btn:active,.seg button:active{transform:scale(.97)}
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s cubic-bezier(.2,.7,.1,1),transform .7s cubic-bezier(.2,.7,.1,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+.card,.pc,.panel,.step,.scorebox,.stage,.item{transition:border-color .25s,transform .25s}
+.card:hover,.pc:hover{border-color:var(--rule2)}
+tbody tr{transition:background .15s}
+.stats div b,.sbnums div b,.readout b{transition:color .3s}
+</style>
+<div class="top"><div class="wrap">
+  <a class="brand" href="#overview"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0071e3"/><circle cx="14.5" cy="15" r="7.2" stroke="#fff" stroke-width="2.6" fill="none"/><path d="M18.5 19.5l6.5-6.5M20.5 13h4.5v4.5" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>EasyQuant</a>
+  <nav class="links scroll" aria-label="Views" id="tabs"><a href="#overview" data-v="overview">Overview</a><a href="#portfolio" data-v="portfolio">Portfolio</a><a href="#risk" data-v="risk">Risk check</a><a href="#lab" data-v="lab">Lab</a><a href="#learn" data-v="learn">Learn</a></nav>
+  <label class="switch" title="Plain-English help"><input type="checkbox" id="beg" checked> Beginner</label>
+</div></div>
+<div id="pop" role="tooltip" hidden></div>
+<main>
+<div class="view on" id="v-overview" data-v="overview"><section class="wrap" id="hero">
+  <div class="eyebrow">EasyQuant</div>
+  <h1>Quant is easy.</h1>
+  <p id="headline">Loading price history…</p>
+  <p class="lede" id="dek">Pick a stock. Twelve models and a master model learn from the past, then trade years they’ve never seen.</p>
+  <form class="quick" id="ctl">
     <label>Stock or fund<select id="tk"></select></label>
-    <label>Test starting in<select id="ty"></select></label>
-    <label>Positions<select id="ls"><option value="lo" selected>Buy or sit in cash</option><option value="ls">Buy or bet against (short)</option></select></label>
-    <label>Cost per trade (bps)<button class="q" type="button" data-g="bps">?</button><input type="number" id="cost" min="0" max="100" step="1" value="5"></label>
+    <label>Starting in<select id="ty"></select></label>
     <button class="btn blue" id="run" type="submit">Run backtest</button>
     <details class="hp"><summary>Advanced settings</summary>
       <div class="hpg">
+        <label>Positions<select id="ls"><option value="lo" selected>Buy or sit in cash</option><option value="ls">Buy or bet against (short)</option></select></label>
+        <label>Cost per trade (bps)<button class="q" type="button" data-g="bps">?</button><input type="number" id="cost" min="0" max="100" step="1" value="5"></label>
         <label>Training window<button class="q" type="button" data-g="walk">?</button><select id="tw"><option value="504">2 years</option><option value="756" selected>3 years</option><option value="1260">5 years</option><option value="0">Expanding (all past)</option></select></label>
         <label>Retrain every<select id="rs"><option value="21">Month</option><option value="63" selected>Quarter</option><option value="126">Half year</option><option value="252">Year</option></select></label>
         <label>Predict<select id="hz"><option value="1" selected>Next day</option><option value="5">Next 5 days</option><option value="20">Next 20 days</option></select></label>
@@ -179,44 +255,38 @@ details.hp{grid-column:1/-1}.hpg{display:grid;grid-template-columns:repeat(auto-
       </div>
     </details>
   </form>
-</section>
-
-<style>
-.plain{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:8px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
-.pc .k{font-size:14px;color:var(--mute);font-weight:500}.pc .v{font-size:clamp(26px,2.6vw,34px);font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:6px 0 8px}
-.pc p{margin:0;color:var(--ink2);font-size:15.5px}
-.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--tealA);color:var(--teal)}
-.chip.red{background:var(--claretA);color:var(--claret)}.chip.gold{background:var(--goldA);color:var(--gold)}.chip.green{background:var(--greenA);color:var(--green)}
-</style>
-<section class="wrap" id="plain">
+  <div class="stage">
+    <div class="readout" id="readout"></div>
+    <div class="chartbox">
+      <canvas id="eq" aria-label="Growth of $1 for each model against buy and hold"></canvas>
+      <canvas id="dd" aria-label="Drawdown from peak"></canvas>
+      <div class="tip" id="tip"></div>
+    </div>
+    <div class="player"><button class="btn sm blue" id="play" type="button">▶ Replay</button><input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Scrub through time"><label class="small mute">Speed <select id="speed" style="min-height:36px;width:auto;padding:4px 8px"><option value="4">Slow</option><option value="10" selected>Normal</option><option value="25">Fast</option></select></label></div>
+    <div class="legend" id="legend"></div>
+    <p id="status" role="status"></p>
+  </div>
+  <div class="figs" id="figs" hidden></div>
+  <div class="scorebox" id="scorebox">
+    <div class="sbhead"><div><div class="k">Scoreboard</div><div class="sbv" id="sbv"></div><p class="mute" id="sbs" style="margin:6px 0 0"></p></div><div class="sbnums" id="sbn"></div></div>
+    <div class="edge" id="edge"></div>
+    <p class="small mute bx" style="margin:10px 0 0">Each bar is a model's yearly return minus just holding the stock (the market line in the middle). Right of the line means it beat the market by that many percentage points a year. Click a bar to pick that model.</p>
+  </div>
+</section><section class="wrap" id="plain">
   <h2>The verdict, in plain English</h2>
   <div class="plain" id="plainOut"></div>
   <p class="small mute" style="margin-top:14px">This is research on past data, not advice. Past results don’t promise future ones.</p>
-</section>
-
-<style>
-#quad{height:clamp(300px,36vw,400px)}#mc{height:240px}
-.verdict{display:flex;align-items:center;gap:12px;margin:12px 0;font-size:clamp(20px,2vw,24px);font-weight:700;letter-spacing:-.02em}
-.verdict .dot{width:14px;height:14px;border-radius:50%;flex:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:10px}
-.stats div b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.stats div span{font-size:13px;color:var(--mute)}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 14px;margin:12px 0}
-.ladder{position:relative;height:46px;margin:22px 0 34px;border-radius:10px;background:linear-gradient(90deg,var(--claretA),transparent 45%,transparent 55%,var(--greenA))}
-.ladder i{position:absolute;top:6px;bottom:6px;width:3px;border-radius:2px}.ladder span{position:absolute;top:-2px;font-size:12px;font-weight:600;transform:translateX(-50%);white-space:nowrap}
-</style>
-<style>#pc{height:clamp(220px,28vw,300px)}#phold td .fam{max-width:36em}</style>
-<section class="wrap" id="portfolio">
-  <h2>Paper portfolio: $100,000 on autopilot</h2>
-  <p class="lede">Fake money, real prices. Each time the autopilot runs, Claude looks up the latest prices and news for your watchlist. A fixed rule then makes the fake trades: half the money stays in SPY as a core, bullish picks get up to 10% each, bearish ones and anything that falls 10% below its cost get sold, and small changes are skipped. Every trade is logged with its reason and scored against the same $100,000 in SPY.</p>
+</section></div>
+<div class="view" id="v-portfolio" data-v="portfolio"><section class="wrap" id="portfolio">
+  <h2>$100,000 on autopilot</h2>
+  <p class="lede">Fake money, real prices. The autopilot keeps half in SPY, buys what the news and trends favor, and sells losers. Every trade shows its reason.</p>
   <div class="ctl">
-    <label style="grid-column:span 2">Watchlist (SPY is always the core)<input type="text" id="puni" value="NKE, ADDYY, RBLX, WFC, NVDA, AAPL"></label>
-    <label>Core in SPY (%)<input type="number" id="pcore" min="0" max="95" step="5" value="50"></label>
+    <label style="grid-column:1/-1">Watchlist (SPY is always the core)<input type="text" id="puni" value="NKE, ADDYY, RBLX, WFC, NVDA, AAPL"></label>
+    <details class="hp"><summary>Autopilot rules</summary><div class="hpg"><label>Core in SPY (%)<input type="number" id="pcore" min="0" max="95" step="5" value="50"></label>
     <label>Max per pick (%)<input type="number" id="pmax" min="1" max="50" step="1" value="10"></label>
     <label>Stop-loss (%)<button class="q" type="button" data-g="stop">?</button><input type="number" id="pstop" min="1" max="90" step="1" value="10"></label>
     <label>Skip changes under (%)<input type="number" id="pband" min="0" max="20" step="1" value="2"></label>
-    <label>Auto-run every (min)<input type="number" id="pevery" min="15" max="240" step="15" value="60"></label>
+    <label>Auto-run every (min)<input type="number" id="pevery" min="15" max="240" step="15" value="60"></label></div></details>
     <div class="row" style="grid-column:1/-1"><button class="btn blue" id="pstart" type="button" hidden>Start with $100,000</button><span id="pnew" hidden></span><button class="btn blue" id="prun" type="button">Run autopilot now</button><button class="btn" id="pauto" type="button">Auto-run while open</button><button class="btn" id="preset" type="button">Reset to $100,000</button></div>
     <p class="small mute" id="pmsg" style="grid-column:1/-1;margin:0"></p>
   </div>
@@ -227,10 +297,10 @@ details.hp{grid-column:1/-1}.hpg{display:grid;grid-template-columns:repeat(auto-
     <div><h3>Fake trades</h3><div class="log" id="ptr"></div></div>
   </div>
   <p class="small mute" style="margin-top:14px">Prices come from a web search, so they can be delayed or occasionally wrong. The autopilot skips any price that jumps more than 40% from the last one it saw. It's only stored for you, the page owner. It never touches a real account.</p>
-</section>
-<section class="wrap" id="risk">
+</section></div>
+<div class="view" id="v-risk" data-v="risk"><section class="wrap" id="risk">
   <h2>Risk check: is it worth it?</h2>
-  <p class="lede">Every bet sits somewhere on two axes: how much it swings (risk) and how much you expect to make (reward). The math sorts it into four boxes. High risk, high reward might be worth it. High risk, low reward: no. Low risk, low reward: fine. Low risk, high reward: good, and rare, so double-check it.</p>
+  <p class="lede">Is it worth the risk? The math sorts any stock or trade into one of four boxes.</p>
   <div class="two" style="margin-top:20px">
     <div class="panel">
       <h3>Where does it sit?</h3>
@@ -238,8 +308,8 @@ details.hp{grid-column:1/-1}.hpg{display:grid;grid-template-columns:repeat(auto-
         <label>Stock or fund<select id="ra"></select></label>
         <label>Look back<select id="rly"><option value="1">1 year</option><option value="3">3 years</option><option value="5" selected>5 years</option><option value="10">10 years</option></select></label>
         <label>Your expected return (%/yr)<input type="number" id="rex" step="0.5" placeholder="from history"></label>
-        <label>"High risk" above (vol %)<button class="q" type="button" data-g="vol">?</button><input type="number" id="rhv" min="5" max="80" step="1" value="25"></label>
-        <label>"Good reward" above (%/yr)<input type="number" id="rgr" min="-10" max="40" step="0.5" value="8"></label>
+        </div><details><summary>Change the thresholds</summary><div class="grid3"><label>"High risk" above (vol %)<button class="q" type="button" data-g="vol">?</button><input type="number" id="rhv" min="5" max="80" step="1" value="25"></label>
+        <label>"Good reward" above (%/yr)<input type="number" id="rgr" min="-10" max="40" step="0.5" value="8"></label></div></details><div>
       </div>
       <canvas id="quad" aria-label="Risk and reward quadrant"></canvas>
       <div class="verdict" id="qv"></div>
@@ -266,50 +336,40 @@ details.hp{grid-column:1/-1}.hpg{display:grid;grid-template-columns:repeat(auto-
       <p class="small mute bx">The page simulates 2,000 possible price paths with the volatility and drift above (a random walk) and counts how many hit your target before your stop. Real prices can also jump overnight, past your stop. The shares number keeps your loss at the stop to the risk % you chose.</p>
     </div>
   </div>
-</section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px}
-table{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
-th,td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
-th:first-child,td:first-child{text-align:left}
-th{font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap}
-#tbl th{cursor:pointer}#tbl tbody tr,#etbl tbody tr{cursor:pointer}tbody tr:hover{background:var(--card)}
-tr.sel td{background:var(--card2);box-shadow:inset 0 -2px 0 var(--teal)}tr.sel td:first-child{box-shadow:inset 3px -2px 0 var(--teal)}
-tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:700}
-.pos{color:var(--green);font-weight:600}.neg{color:var(--claret)}
-.fam{font-size:12.5px;color:var(--mute);display:block;font-weight:400}
-.gap{font-size:12.5px;color:var(--mute)}
-</style>
-<section class="wrap" id="board">
+</section></div>
+<div class="view" id="v-lab" data-v="lab"><section class="wrap labhead"><h2>The lab</h2><p class="lede">Everything under the hood. Pick a topic.</p><div class="seg" id="seg"><button type="button" data-p="models" class=on>Models</button><button type="button" data-p="master">Master AI</button><button type="button" data-p="regimes">Regimes</button><button type="button" data-p="news">News</button><button type="button" data-p="trends">Trends</button><button type="button" data-p="funds">Index funds</button><button type="button" data-p="data">Your data</button></div></section>
+<div class="ptab on" data-p="models"><section class="wrap" id="board">
   <h2>Every model, scored</h2>
-  <p class="mute small">Click a row to show it in the chart at the top and in the detail panel. Click a header to sort.</p>
+  <p class="mute small">Click a row to select a model (the Overview chart follows). Click a header to sort.</p>
   <div class="scroll"><table id="tbl"><thead><tr>
     <th data-k="name">Model</th><th data-k="edge">vs market<button class="q" type="button" data-g="edge">?</button></th><th data-k="cagr">CAGR<button class="q" type="button" data-g="cagr">?</button></th><th data-k="sharpe">Sharpe<button class="q" type="button" data-g="sharpe">?</button></th><th data-k="mdd">Max drawdown<button class="q" type="button" data-g="mdd">?</button></th><th data-k="exp">Time in market</th><th data-k="trades">Trades</th><th data-k="acc">Accuracy</th><th data-k="auc">AUC<button class="q" type="button" data-g="auc">?</button></th><th data-k="gap">Train → test<button class="q" type="button" data-g="gap">?</button></th>
   </tr></thead><tbody></tbody></table></div>
-</section>
-
-<style>
-.bars{display:grid;gap:6px;font-size:13.5px}
-.bar{display:grid;grid-template-columns:11em 1fr 4.5em;align-items:center;gap:8px}
-.bar .t{position:relative;height:14px}
-.bar .t i{position:absolute;top:0;bottom:0;border-radius:4px}
-.bar .t::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;border-left:1px solid var(--rule2)}
-.bar .t.nomid::before{display:none}
-.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
-.note{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--teal);padding:12px 16px;border-radius:12px;font-size:15px;max-width:none}
-.note.warn{border-left-color:var(--gold)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:16px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.card h3{font-size:18px;margin-bottom:6px}.card p{color:var(--ink2);font-size:15px}
-.card .big{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1}
-.card ul{margin:6px 0 0;padding-left:1.1em;font-size:14.5px;color:var(--ink2)}
-.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--tealA);color:var(--teal);margin-right:6px}
-.tag.red{background:var(--claretA);color:var(--claret)}.tag.gold{background:var(--goldA);color:var(--gold)}
-</style>
-<section class="wrap" id="master">
+</section><section class="wrap" id="detail">
+  <h2 id="dtitle">Model detail</h2>
+  <p id="dsub" class="mute"></p>
+  <div class="two">
+    <div><h3>How the calls landed</h3><div id="cm"></div><div class="mets" id="mets"></div><p class="note small" id="dnote"></p></div>
+    <div><h3 id="rocH">ROC curve</h3><canvas id="roc" aria-label="ROC curve of the selected model"></canvas><p class="small mute">AUC ranks every test day by the model’s score and asks how often an up day scored above a down day. The dashed line is a coin flip (0.5).</p></div>
+  </div>
+  <h3 style="margin-top:22px" id="coefH">What it leaned on (last retrain)</h3>
+  <div class="bars" id="coef"></div>
+  <p class="small mute" id="coefN"></p>
+</section><section class="wrap" id="honest">
+  <h2>How the backtest stays honest</h2>
+  <p>A backtest is only worth something if the model never sees the future. Here's the schedule for this run. Blue is training data. Yellow is the gap thrown away so answers can't leak. Red is the stretch the models trade blind.</p>
+  <div class="wf" id="wf"></div>
+  <div class="rules">
+    <div><h3>No shuffling</h3><p>Rows stay in time order. A random split would let a model learn from 2009 and then "predict" 2008.</p></div>
+    <div><h3>Scale with training stats only</h3><p>Each retrain scales factors with its own training data, never the full history.</p></div>
+    <div><h3>Purge overlapping labels</h3><p>When predicting 5 or 20 days ahead, the last training answers would peek into the test period, so those days get dropped.</p></div>
+    <div><h3>The master learns from the past only</h3><p>It trains on base-model calls from earlier test periods. It falls back to an equal-weight vote until it has 6 months of history.</p></div>
+    <div><h3>Baselines first</h3><p>Buy-and-hold is the bar to clear. A simple 20-day momentum rule with no ML is in the table too.</p></div>
+    <div><h3>AIs know the ending</h3><p>Claude has read about these years, so its calls on old dates leak the future. That's why the stacked master is what gets backtested.</p></div>
+  </div>
+</section></div>
+<div class="ptab" data-p="master"><section class="wrap" id="master">
   <h2>The master model</h2>
-  <p>Two layers sit on top of the twelve models. The <b>stacked master</b> learns how much to trust each model, using only their past calls on data they hadn't seen. The <b>AI analyst</b> (Claude) reads everything (model votes, track records, factors, regime, news and trend grades) and makes a final call. You can paste a second AI's answer to the same prompt, and the page combines them.</p>
+  <p class="lede">The stacked master learns which models to trust. The AI analyst reads everything and makes the final call. You can paste a second AI’s answer to compare.</p>
   <div class="two">
     <div class="panel"><h3>Whom the master trusts</h3><div class="bars" id="sw"></div><p class="small mute" id="swn"></p></div>
     <div class="panel">
@@ -327,36 +387,8 @@ tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:7
   </div>
   <p class="note" id="panel" hidden style="margin-top:16px"></p>
   <div class="cards" id="verdicts"></div>
-</section>
-
-<style>
-.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:4px;max-width:380px;font-size:14px;text-align:center}
-.cm div{padding:12px 6px;border-radius:10px}.cm .h{color:var(--mute);font-size:13px;padding:6px}
-.cm .tp,.cm .tn{background:var(--greenA)}.cm .fp,.cm .fn{background:var(--claretA)}
-.cm b{display:block;font-size:22px}
-.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:14px 0}
-.mets div b{display:block;font-size:22px;font-weight:600}.mets div span{font-size:13px;color:var(--mute)}
-#roc,#sc{height:280px;max-width:420px}
-</style>
-<section class="wrap" id="detail">
-  <h2 id="dtitle">Model detail</h2>
-  <p id="dsub" class="mute"></p>
-  <div class="two">
-    <div><h3>How the calls landed</h3><div id="cm"></div><div class="mets" id="mets"></div><p class="note small" id="dnote"></p></div>
-    <div><h3 id="rocH">ROC curve</h3><canvas id="roc" aria-label="ROC curve of the selected model"></canvas><p class="small mute">AUC ranks every test day by the model’s score and asks how often an up day scored above a down day. The dashed line is a coin flip (0.5).</p></div>
-  </div>
-  <h3 style="margin-top:22px" id="coefH">What it leaned on (last retrain)</h3>
-  <div class="bars" id="coef"></div>
-  <p class="small mute" id="coefN"></p>
-</section>
-
-<style>
-#rp{height:clamp(220px,30vw,320px)}
-.rchips{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:8px 0}
-.rchips i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.rctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:end;margin:12px 0}.rctl label{width:auto;min-width:150px}
-</style>
-<section class="wrap" id="regimes">
+</section></div>
+<div class="ptab" data-p="regimes"><section class="wrap" id="regimes">
   <h2 id="rh">Market regimes</h2>
   <p>Each retrain also groups the training days by 20-day volatility and 20-day return. That's the market's mood: calm, normal or stressed. Test days get the nearest group's label.<button class="q" type="button" data-g="regime">?</button></p>
   <div class="rctl">
@@ -372,15 +404,10 @@ tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:7
     <div class="scroll"><table id="rtbl"><thead><tr><th>Regime</th><th>Test days</th><th>Return / yr</th><th>Volatility / yr</th><th>Up days</th></tr></thead><tbody></tbody></table><p class="small mute" id="rnote"></p></div>
     <div><canvas id="sc" aria-label="Training days by volatility and return colored by cluster"></canvas><p class="small mute">Last retrain's training days. Crosses are k-means centers.</p></div>
   </div>
-</section>
-
-<style>
-#evc{height:clamp(240px,32vw,340px)}#evx{height:70px}
-.sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 18px;margin:12px 0}
-</style>
-<section class="wrap" id="news">
+</section></div>
+<div class="ptab" data-p="news"><section class="wrap" id="news">
   <h2>News: sell some, not all</h2>
-  <p>Each headline gets three numbers: <b>sentiment</b> (−1 to +1), <b>severity</b> (0 to 1, from a blip to a threat to the company's survival) and <b>half-life</b> (days until half the effect fades). Small news trims a little. Big news trims a lot. The <b>adaptive</b> rule also reacts each day using only what's known that day. It cuts deeper when volatility is high or the price keeps falling, and buys back faster when the stock recovers.</p>
+  <p class="lede">Small news trims a little, big news trims a lot, and the adaptive rule reacts day by day. Tested on real events.</p>
   <div class="sl">
     <label>Aggressiveness <output id="aggv">1.0</output><input type="range" id="agg" min="0.25" max="2" step="0.05" value="1"></label>
     <label>Max trim <output id="mxv">80%</output><input type="range" id="mx" min="0.2" max="1" step="0.05" value="0.8"></label>
@@ -414,16 +441,9 @@ tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:7
     <div class="card"><h3>Lucent, 2000–2002</h3><p class="small">Lucent lent billions to telecom startups so they could buy its gear. When those startups went bust, the loans and the sales went with them, and the SEC found revenue booked too early.</p></div>
     <div class="card"><h3>Meta, 2018 and 2022</h3><p class="small">Cambridge Analytica (2018) was data harvested by an outside app, and the stock fell about 7% (see the table above). The bigger drop came in February 2022: −26% on its first-ever decline in daily users.</p></div>
   </div>
-</section>
-
-<style>
-.log{display:grid;gap:10px;margin-top:14px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px}
-.item .hd{font-weight:600}.item .act{font-weight:700;color:var(--teal)}.item .act.red{color:var(--claret)}
-</style>
-<section class="wrap" id="desk">
+</section><section class="wrap" id="desk">
   <h2>Watch the news</h2>
-  <p>Claude searches the web for fresh news on your watchlist and scores each item. It flags whether the news came out before the open, during the session, after hours or on a weekend. Anything after the close becomes a plan for the 9:30 ET open. Watch mode repeats the check while this page stays open. It never places trades.</p>
+  <p class="lede">Claude checks fresh news on your watchlist and turns after-hours news into a plan for the 9:30 open. It never trades.</p>
   <div class="ctl">
     <label style="grid-column:span 2">Watchlist (tickers or names)<input type="text" id="wl" value="NKE, ADDYY, RBLX, WFC"></label>
     <label>Check every<select id="wi"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">60 minutes</option></select></label>
@@ -434,33 +454,18 @@ tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:7
   <p class="note warn small" style="margin-top:16px">Selling at the open rarely gets you ahead of everyone. After-hours trading reprices a stock before 9:30, so the open already reflects most of the news. In the NVDA case above, about 28 of roughly 31 points were gone by the open. What a plan like this helps with is position size: not panic-selling everything on small news, and not ignoring big news.</p>
   <div id="dsum" class="cards"></div>
   <div class="log" id="dlog"></div>
-</section>
-
-<section class="wrap" id="scout">
+</section></div>
+<div class="ptab" data-p="trends"><section class="wrap" id="scout">
   <h2>Trends: sales, culture, perception, politics, insiders</h2>
-  <p>Prices are only part of the story. The scout has Claude search the web for one company at a time and grade nine areas from −2 to +2, each with a source:</p>
-  <ul>
-    <li><b>Sales</b></li>
-    <li><b>Culture trends</b>: TikTok, fashion, games, toys</li>
-    <li><b>Product reception</b></li>
-    <li><b>Public perception</b>: the tone of comments, videos and reviews</li>
-    <li><b>Audience</b>: who buys, and how the brand polls across political groups</li>
-    <li><b>Insiders</b>: executive filings and congressional trades</li>
-    <li><b>Regulation</b></li>
-    <li><b>Expansion</b></li>
-    <li><b>Competition</b></li>
-  </ul>
-  <p>Each area is weighted by relevance × impact × confidence, so a loud but minor story counts less than a quiet one that matters.</p>
+  <p class="lede">Claude grades a company on sales, culture trends, perception, audience, insiders, regulation, expansion and competition, each with a source and weighted by how much it matters.</p>
   <p class="note warn small">Political lean comes only from aggregate polls and surveys, never personal records. Individual DMV registrations are protected by federal law (the Driver's Privacy Protection Act). Congressional trade disclosures can arrive up to 45 days late.</p>
   <div class="ctl">
     <label style="grid-column:1/-1">Companies (up to 3, comma separated)<input type="text" id="stk" value="NKE, ADDYY"></label>
     <div class="row" style="grid-column:1/-1"><button class="btn blue" id="sgo" type="button">Scout with Claude</button><span class="small mute" id="smsg"></span></div>
   </div>
   <div class="cards" id="sout"></div>
-</section>
-
-<style>#fc{height:clamp(240px,32vw,340px)}</style>
-<section class="wrap" id="funds">
+</section></div>
+<div class="ptab" data-p="funds"><section class="wrap" id="funds">
   <h2 id="fh">Index funds vs active funds</h2>
   <div class="cards" style="margin-top:0">
     <div class="card"><h3>Index fund<button class="q" type="button" data-g="index">?</button></h3><p class="small">Owns everything in an index, like the S&amp;P 500's 500 companies. No stock picking, tiny fees. Can be a mutual fund or an ETF.</p></div>
@@ -481,58 +486,8 @@ tr.bh td{color:var(--claret);font-weight:600}tr.mst td:first-child{font-weight:7
   <canvas id="fc" style="margin-top:16px" aria-label="Index fund versus active fund growth"></canvas>
   <div class="legend"><span><i style="background:var(--teal)"></i>Index fund</span><span><i style="background:var(--claret)"></i>Active fund (same returns, higher fee)</span><span><i style="background:var(--mute)"></i>Money you put in</span></div>
   <p class="small mute">Fees here are examples; check a real fund's fact sheet. Months after September 2026 reuse the last reported dividend. Data: Shiller via datasets/s-and-p-500.</p>
-</section>
-
-<style>
-.gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px 28px;margin-top:12px}
-.gl div{border-top:1px solid var(--line);padding-top:10px}.gl b{display:block;font-size:15.5px}.gl span{font-size:14.5px;color:var(--ink2)}
-</style>
-<section class="wrap" id="learn">
-  <h2>New to trading? Using this with E*TRADE</h2>
-  <p class="lede">This page doesn't connect to your brokerage or place trades. Here's how its pieces line up with what you'll see on E*TRADE.</p>
-  <div class="cards">
-    <div class="card"><h3>1. Practice with fake money first</h3><p>Power E*TRADE (web and app) has <b>paper trading</b>: real prices, pretend money. Run any idea from this page there for a few weeks before using real dollars.</p></div>
-    <div class="card"><h3>2. Know your order types</h3><ul><li><b>Market:</b> buys now at whatever the price is.</li><li><b>Limit:</b> only at your price or better. Might not fill.</li><li><b>Stop:</b> sells once the price falls to your level. It can fill lower after a gap.</li><li><b>Stop-limit:</b> like a stop, but won't sell below your limit. Might not sell at all.</li></ul></div>
-    <div class="card"><h3>3. Size it with the risk check</h3><p>Put your buy, target and stop into the risk check. The <b>shares</b> number keeps your loss at the stop to about 1% of your account. Enter that share count on the order ticket.</p></div>
-    <div class="card"><h3>4. A common beginner setup</h3><p>Many beginners keep most of their money in a broad, low-fee index fund and use a small slice to learn with individual stocks. The index-fund section shows why fees matter.</p></div>
-    <div class="card"><h3>5. Taxes and timing</h3><p>Gains on shares held a year or less are short-term and taxed as regular income. Gains on shares held longer usually get a lower rate. Frequent trading adds up.</p></div>
-    <div class="card"><h3>6. Before every trade</h3><ul><li>What does the verdict say?</li><li>Which risk box is it in?</li><li>Any fresh news on the watch list?</li><li>Shares sized from the risk check?</li><li>Stop-loss set, and the reason written down?</li></ul></div>
-  </div>
-  <h3 style="margin-top:30px">Glossary</h3>
-  <div class="gl" id="gloss"></div>
-</section>
-
-<style>
-.wf{display:grid;gap:6px;margin:14px 0 8px;font-size:12.5px}
-.wf .row{display:grid;grid-template-columns:4.2em 1fr;align-items:center;gap:8px}
-.wf .track{position:relative;height:16px;background:var(--card2);border-radius:6px}
-.wf .track i{position:absolute;top:0;bottom:0;border-radius:6px}
-.wf .tr{background:var(--teal)}.wf .pg{background:var(--gold)}.wf .te{background:var(--claret)}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px 28px;margin-top:16px}
-.rules div{border-top:1px solid var(--rule2);padding-top:10px}
-.rules h3{font-size:17px;margin-bottom:4px}.rules p{margin:0;font-size:15px;color:var(--ink2)}
-</style>
-<section class="wrap" id="honest">
-  <h2>How the backtest stays honest</h2>
-  <p>A backtest is only worth something if the model never sees the future. Here's the schedule for this run. Blue is training data. Yellow is the gap thrown away so answers can't leak. Red is the stretch the models trade blind.</p>
-  <div class="wf" id="wf"></div>
-  <div class="rules">
-    <div><h3>No shuffling</h3><p>Rows stay in time order. A random split would let a model learn from 2009 and then "predict" 2008.</p></div>
-    <div><h3>Scale with training stats only</h3><p>Each retrain scales factors with its own training data, never the full history.</p></div>
-    <div><h3>Purge overlapping labels</h3><p>When predicting 5 or 20 days ahead, the last training answers would peek into the test period, so those days get dropped.</p></div>
-    <div><h3>The master learns from the past only</h3><p>It trains on base-model calls from earlier test periods. It falls back to an equal-weight vote until it has 6 months of history.</p></div>
-    <div><h3>Baselines first</h3><p>Buy-and-hold is the bar to clear. A simple 20-day momentum rule with no ML is in the table too.</p></div>
-    <div><h3>AIs know the ending</h3><p>Claude has read about these years, so its calls on old dates leak the future. That's why the stacked master is what gets backtested.</p></div>
-  </div>
-</section>
-
-<style>
-.drop{border:1.5px dashed var(--rule2);border-radius:18px;padding:20px;display:grid;gap:10px;background:var(--card)}
-.drop.on{border-color:var(--teal)}
-.feat{columns:2 260px;font-size:14.5px;padding-left:1.1em;color:var(--ink2)}
-footer{padding:32px 0 56px;font-size:13.5px;color:var(--mute);border-top:1px solid var(--line)}
-</style>
-<section class="wrap" id="data">
+</section></div>
+<div class="ptab" data-p="data"><section class="wrap" id="data">
   <h2>Bring your own ticker</h2>
   <div class="two">
     <div>
@@ -546,8 +501,22 @@ footer{padding:32px 0 56px;font-size:13.5px;color:var(--mute);border-top:1px sol
   </div>
   <h3 style="margin-top:22px">Factors each model sees</h3>
   <ul class="feat" id="feats"></ul>
-</section>
-
+</section></div></div>
+<div class="view" id="v-learn" data-v="learn"><section class="wrap" id="learn">
+  <h2>New to trading? Using this with E*TRADE</h2>
+  <p class="lede">This page doesn't connect to your brokerage or place trades. Here's how its pieces line up with what you'll see on E*TRADE.</p>
+  <div class="cards">
+    <div class="card"><h3>1. Practice with fake money first</h3><p>Power E*TRADE (web and app) has <b>paper trading</b>: real prices, pretend money. Run any idea from this page there for a few weeks before using real dollars.</p></div>
+    <div class="card"><h3>2. Know your order types</h3><ul><li><b>Market:</b> buys now at whatever the price is.</li><li><b>Limit:</b> only at your price or better. Might not fill.</li><li><b>Stop:</b> sells once the price falls to your level. It can fill lower after a gap.</li><li><b>Stop-limit:</b> like a stop, but won't sell below your limit. Might not sell at all.</li></ul></div>
+    <div class="card"><h3>3. Size it with the risk check</h3><p>Put your buy, target and stop into the risk check. The <b>shares</b> number keeps your loss at the stop to about 1% of your account. Enter that share count on the order ticket.</p></div>
+    <div class="card"><h3>4. A common beginner setup</h3><p>Many beginners keep most of their money in a broad, low-fee index fund and use a small slice to learn with individual stocks. The index-fund section shows why fees matter.</p></div>
+    <div class="card"><h3>5. Taxes and timing</h3><p>Gains on shares held a year or less are short-term and taxed as regular income. Gains on shares held longer usually get a lower rate. Frequent trading adds up.</p></div>
+    <div class="card"><h3>6. Before every trade</h3><ul><li>What does the verdict say?</li><li>Which risk box is it in?</li><li>Any fresh news on the watch list?</li><li>Shares sized from the risk check?</li><li>Stop-loss set, and the reason written down?</li></ul></div>
+  </div>
+  <h3 style="margin-top:30px">Glossary</h3>
+  <div class="gl" id="gloss"></div>
+</section></div>
+</main>
 <footer><div class="wrap">
   <p>Bundled data: daily adjusted closes for SPY 1993–2019 and 20 stocks through April 2018 (PyPortfolioOpt test data); ORCL, NVDA, YHOO 1995–2014 with opens (backtrader); GOOG opens 2004–2013 (backtesting.py); MSFT and C 2004–2014 (ffn); VIX (datasets/finance-vix); monthly S&amp;P 500 since 1871 (datasets/s-and-p-500). Library authors picked these stocks and most survived, so buy-and-hold looks strong.</p>
   <p>EasyQuant is a research and learning tool by Nathan Tran. It places no trades, and nothing here is investment advice. Backtests overstate real results, and AI scores can be wrong.</p>
@@ -810,8 +779,8 @@ function scoreRender(){const R=S.res;if(!R)return;const rows=R.table,bh=rows[0],
   const vsTxt=rank===1?`Leads ${next.name} by ${(Math.abs(sel.cagr-next.cagr)*100).toFixed(1)} pts/yr`:`Trails ${top.name} by ${((top.cagr-sel.cagr)*100).toFixed(1)} pts/yr`;
   $('sbn').innerHTML=[[`#${rank} of ${ms.length}`,'Rank among models'],[pts2(sel.edge).replace(' pts/yr',''),'Points a year vs market'],[(sel.sharpe-bh.sharpe>=0?'+':'−')+Math.abs(sel.sharpe-bh.sharpe).toFixed(2),'Sharpe vs market'],[(sel.mdd>=bh.mdd?'+':'−')+Math.abs((sel.mdd-bh.mdd)*100).toFixed(1)+' pts','Worst drop vs market (+ is milder)'],[vsTxt.split(' by ')[1],vsTxt.split(' by ')[0]]].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
   const mx=Math.max(.01,...ms.map(r=>Math.abs(r.edge)));
-  $('edge').innerHTML=`<div class="axis"><span></span><span><span>−${(mx*100).toFixed(1)}</span><span>market</span><span>+${(mx*100).toFixed(1)}</span></span><span></span></div>`+rk.map(r=>{const f=Math.abs(r.edge)/mx*50,c=r.edge>=0?'--green':'--claret';
-    return`<button type="button" class="er${r.id===S.sel?' on':''}" data-id="${r.id}"><span class="nm">${esc(r.name)}</span><span class="t"><i style="${r.edge>=0?`left:50%;width:${f}%`:`right:50%;width:${f}%`};background:var(${c});opacity:${r.id===S.sel?1:.55}"></i></span><span class="v" style="color:var(${c})">${(r.edge>=0?'+':'−')+Math.abs(r.edge*100).toFixed(1)}</span></button>`}).join('')}
+  $('edge').innerHTML=`<div class="axis"><span></span><span><span>−${(mx*100).toFixed(1)}</span><span>market</span><span>+${(mx*100).toFixed(1)}</span></span><span></span></div>`+rk.filter((r,i)=>S.edgeAll||i<5||r.id===S.sel).map(r=>{const f=Math.abs(r.edge)/mx*50,c=r.edge>=0?'--green':'--claret';
+    return`<button type="button" class="er${r.id===S.sel?' on':''}" data-id="${r.id}"><span class="nm">${esc(r.name)}</span><span class="t"><i style="${r.edge>=0?`left:50%;width:${f}%`:`right:50%;width:${f}%`};background:var(${c});opacity:${r.id===S.sel?1:.55}"></i></span><span class="v" style="color:var(${c})">${(r.edge>=0?'+':'−')+Math.abs(r.edge*100).toFixed(1)}</span></button>`}).join('')+(rk.length>5?`<button type="button" class="btn sm" id="edgeMore" style="justify-self:start;margin-top:8px">${S.edgeAll?'Show top 5':'Show all '+rk.length+' models'}</button>`:'')}
 function table(){const R=S.res;let rows=[...R.table];const{k,dir}=S.sort;const bhs=rows.filter(r=>r.bh);rows=rows.filter(r=>!r.bh);
   if(k)rows.sort((a,b)=>{const x=k==='gap'?a.gapv:a[k],y=k==='gap'?b.gapv:b[k];return typeof x==='string'?dir*x.localeCompare(y):dir*((isFinite(y)?y:-9)-(isFinite(x)?x:-9))});
   rows=bhs.concat(rows);const bh=R.table[0];
@@ -1084,6 +1053,7 @@ function plainRender(){const R=S.res,rows=R.table,bh=rows[0],ms=rows.filter(r=>!
    ['What the master leans toward',lean[0],lean[1],`On the last day of data (${R.ser.d[R.test[N-1].t]}) it put the chance of an up day at ${(p*100).toFixed(0)}%. ${isFinite(st.auc)&&st.auc<.53?`Its AUC is ${st.auc.toFixed(2)}, close to a coin flip, so this is a weak signal.`:'Check its AUC and drawdown before trusting it.'}`],
    [`How risky is ${tk}?`,cls.label,cls.chip,`Over the last 5 years of data it swung about ${pct(A.vol,0)} a year and fell as much as ${pct(-A.mdd,0)} from a peak. On a bad day (1 in 20) a $1,000 position could lose about $${Math.round(A.var*1000)}.`],
    ['Bottom line',beat?'Promising, not proven':'Holding beat trading',beat?'gold':'',beat?`One test period can be luck. Check the winner's drawdown, its number of trades and its train → test gap, then paper-trade it before using real money.`:`For most people, owning a low-fee index fund beat every model here. Use the models to understand risk, not to time the market.`]];
+  cards[0][3]+=' '+cards[3][3];cards.length=3;
   $('plainOut').innerHTML=cards.map(([k,v,c,t])=>`<div class="pc"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div>${c!==undefined?`<span class="chip ${c}" style="margin-bottom:10px">${esc({green:'good sign',red:'caution',gold:'mixed','':'neutral',teal:'steady'}[c]||'')}</span>`:''}<p style="margin-top:8px">${esc(t)}</p></div>`).join('')}
 
 /* ---------- risk calculator ---------- */
@@ -1205,7 +1175,7 @@ function pfRender(){const st=PF.state;if(!st){$('pstats').innerHTML='';$('phold'
 /* ---------- events ---------- */
 $('pstart').addEventListener('click',pfStart);$('prun').addEventListener('click',pfRun);$('preset').addEventListener('click',pfReset);$('pauto').addEventListener('click',()=>pfAuto(!PF.timer));
 
-$('edge').addEventListener('click',e=>{const b=e.target.closest('.er');if(b&&S.res){S.sel=b.dataset.id;table();scoreRender();detail();animate(1,S.res.test.length,40)}});
+$('edge').addEventListener('click',e=>{if(e.target.id==='edgeMore'){S.edgeAll=!S.edgeAll;scoreRender();return}const b=e.target.closest('.er');if(b&&S.res){S.sel=b.dataset.id;table();scoreRender();detail();animate(1,S.res.test.length,40)}});
 $('play').addEventListener('click',()=>{if(S.res)replay()});
 $('scrub').addEventListener('input',()=>{if(!S.res)return;stopAnim();const N=S.res.test.length;S.upto=Math.max(1,Math.round(+$('scrub').value/1000*N));drawEq(S.upto);if(S.upto>=N)S.upto=null});
 $('ra').addEventListener('change',()=>{S.raManual=1;riskRender()});['rly','rex','rhv','rgr'].forEach(id=>$(id).addEventListener('input',()=>{riskRender();if(S.res)plainRender()}));
@@ -1236,6 +1206,18 @@ const ro=new ResizeObserver(()=>{if(S.res){drawEq();detail();regimes()}if(S.data
 const redraw=()=>{if(S.res){table();scoreRender();detail();regimes();drawEq()}if(S.data){newsRender();fundsRender();riskRender();tradeRender(true)}};
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw);
 new MutationObserver(redraw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+/* ---------- views + transitions ---------- */
+const VIEWS=['overview','portfolio','risk','lab','learn'];
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -6% 0px'}):null;
+function revealScan(){if(!io||reduce)return;document.querySelectorAll('.view.on .card:not(.rv),.view.on .pc:not(.rv),.view.on .panel:not(.rv),.view.on .step:not(.rv),.view.on .gl>div:not(.rv),.view.on .rules>div:not(.rv)').forEach(el=>{if(el.closest('.ptab:not(.on)'))return;el.classList.add('rv');io.observe(el)})}
+function afterShow(){requestAnimationFrame(()=>{redraw();if(PF.state)pfRender();revealScan()})}
+function showView(v,keepScroll){if(!VIEWS.includes(v))v='overview';document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.dataset.v===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(!keepScroll)window.scrollTo({top:0,behavior:'auto'});afterShow()}
+function showTab(p){document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('on',el.dataset.p===p));document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));afterShow()}
+function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h||VIEWS.includes(h)){showView(h||'overview');return}const el=document.getElementById(h);if(!el)return;const v=el.closest('.view'),pt=el.closest('.ptab');if(v)showView(v.dataset.v,true);if(pt)showTab(pt.dataset.p);setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)}
+addEventListener('hashchange',route);
+$('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.p)});
+route();
 initAI();pfInit();
 (async()=>{try{$('status').textContent='Loading price history…';const r=await fetch('data.json');S.data=await r.json();
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
