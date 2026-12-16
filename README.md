@@ -1,6 +1,6 @@
-# EasyQuant
+# Alphaline
 
-**Quant is easy.** An ML trading research lab that runs entirely in the browser.
+**Can AI beat the market?** An ML trading research lab that runs entirely in the browser.
 
 **Live site:** https://nathan-tran2.github.io/easyquant/
 
