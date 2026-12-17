@@ -12,16 +12,15 @@
   - Linear, Ridge and Lasso regression
 - **Master model.** A stacked meta-learner learns how much to trust each base model from their past out-of-sample predictions only.
 - **Scoreboard.** Shows whether each model beats buy-and-hold, by how many points a year, and whether the gap is statistically real (p-value).
-- **Every market (25 stocks plus SPY, from 2005 or the earliest year with enough history):**
+- **Every market, now 79 stocks and funds through Dec 2026** (crash shield + volatility brake, the default):
 
-| "When unsure" setting | Master beat holding | Real wins | Real losses | Median gap |
-|---|---|---|---|---|
-| Sit in cash | 4 of 25 | 0 | 3 | −5.2 pts/yr |
-| Stay invested | 6 of 25 | 0 | 3 | −1.5 pts/yr |
-| Crash shield | 7 of 25 | 0 | 0 | −0.1 pts/yr (mean +0.2) |
-| **Crash shield + volatility brake (default)** | **11 of 25** | 0 | **0** | −0.3 pts/yr (mean +0.5) |
+- Beat buy-and-hold on return: 25 of 79 (median gap −0.4 pts/yr)
+- Better Sharpe ratio: 54 of 79
+- Smaller worst drop: 75 of 79 (median −45% vs −59% for holding)
+- Statistically real wins: 0. Real losses: 7 (Tesla, Broadcom, Pfizer, Best Buy, XLC, and two cash-like funds by under 1 pt/yr)
+- Average AUC: 0.50, a coin flip
 
-Crash shield only sells when the master predicts a drop **and** the price is below its 200-day average. I tried three versions of the shield on these same markets and kept the best one, so treat its numbers as slightly optimistic.
+It's a risk reducer, not a return booster. The original 25-stock run (to 2018) is in the git history.
 
 **Volatility brake.** Each position is scaled by (the stock's normal volatility ÷ its current volatility), capped at 100%. "Normal" uses past data only. I picked it using only 2005–2011, then checked it on 2012 onward. In those held-out years it still cut the worst drop in 20 of 25 markets. With it on, the master had a better Sharpe ratio than buy-and-hold in 14 of 25 markets (up from 8), and a smaller worst drop in 21 (up from 15). Its median worst drop went from −64% to −53%, vs −65% for holding.
 
@@ -64,14 +63,28 @@ These features need Claude and only work in the claude.ai version:
 - Trend scout
 - Paper-trading autopilot and starter plan
 
-## Data
+## Data (updates itself)
 
-Bundled data comes from open-source test datasets:
-- PyPortfolioOpt: daily prices for SPY and 20 stocks
-- backtrader, backtesting.py and ffn: ORCL, NVDA, YHOO, GOOG, MSFT, C
-- datasets/finance-vix: VIX
-- datasets/s-and-p-500 (Shiller): monthly S&P 500 since 1871
+A GitHub Action (`.github/workflows/update-data.yml` running `update_data.py`) runs every weekday after the U.S. close. It downloads split- and dividend-adjusted daily prices from Yahoo Finance (Stooq as backup) for about 80 stocks and funds, refreshes the monthly S&P 500 since 1871 (datasets/s-and-p-500), VIX and the Fama–French factors (Ken French data library), then commits `data.json`. GitHub Pages serves the new data automatically. Sears and Yahoo keep their older bundled history because they no longer trade.
 
-Coverage ends between 2014 and 2019. You can upload your own CSV for any ticker.
+Daily data starts in 1993, when SPY launched. Markets before then (decimal pricing, index funds, electronic trading) worked differently enough that I didn't mix them into the daily tests.
+
+## Quant playbook (Lab → Quant playbook)
+
+Published strategies with fixed rules, run on ETFs through today: 60/40, Harry Browne's Permanent Portfolio, Mebane Faber's 10-month trend rule, Gary Antonacci's dual momentum, risk parity and sector momentum. Common window 2006–2026:
+
+| Strategy | Per year | Sharpe | Worst drop |
+|---|---|---|---|
+| S&P 500 | 10.9% | 0.63 | −55% |
+| 60/40 | 8.1% | 0.77 | −33% |
+| Permanent Portfolio | 6.8% | 0.91 | −19% |
+| 10-month trend | 6.4% | 0.81 | −14% |
+| Dual momentum | 7.0% | 0.51 | −36% |
+| Risk parity | 6.9% | **1.05** | −17% |
+| Sector momentum | 10.7% | 0.64 | −45% |
+
+None beat the S&P 500's return in this long bull market. Several cut the worst drop by two-thirds or more.
+
+**The momentum reality check.** On hand-picked stocks, ranking by past-year return beats equal weight (+7.2 pts/yr through 2026, t 2.66). A Fama–French regression even shows +9.1%/yr of "alpha" (t 3.85). On the 9 sector funds, a list nobody chose with hindsight, the same rule earns −0.4 pts/yr (t −0.38). Most of the stock "edge" is knowing which companies would win.
 
 For research and learning only. Not investment advice.
