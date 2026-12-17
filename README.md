@@ -1,4 +1,4 @@
-# Alphaline
+# Stock Overflow
 
 **Can AI beat the market?** An ML trading research lab that runs entirely in the browser.
 
