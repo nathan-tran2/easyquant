@@ -24,6 +24,10 @@ It's a risk reducer, not a return booster. The original 25-stock run (to 2018) i
 
 **Volatility brake.** Each position is scaled by (the stock's normal volatility ÷ its current volatility), capped at 100%. "Normal" uses past data only. I picked it using only 2005–2011, then checked it on 2012 onward. In those held-out years it still cut the worst drop in 20 of 25 markets. With it on, the master had a better Sharpe ratio than buy-and-hold in 14 of 25 markets (up from 8), and a smaller worst drop in 21 (up from 15). Its median worst drop went from −64% to −53%, vs −65% for holding.
 
+**Rechecked on 2015–2026 data:** the per-stock brake still cut the worst drop in 75 of 77 markets, but it cost about 0.9 points a year of return during the long bull run. It's a real trade-off, not a free lunch.
+
+**Factor decay.** On hindsight-free fund lists (the 9 sector funds, and 8 asset classes), everything that helped from 1999 to 2014 faded from 2015 to 2026. Asset-class momentum went from +5.6 to −0.7 points a year vs an equal mix, and a momentum crash filter went from +2.9 to −1.6. Once a pattern is published and widely traded, it tends to stop paying.
+
 **What didn't help:** predicting 5 or 20 days ahead instead of 1. Median AUC stayed about 0.50.
 
 **Rank, don't predict (Lab → Momentum).** Once a month, rank the ~24 stocks by their past-12-month return, skipping the latest month, and hold the top 8 in equal amounts. Results, 2005–2018 at 5 bps per trade:
