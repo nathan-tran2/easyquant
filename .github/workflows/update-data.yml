@@ -12,7 +12,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,11 +20,17 @@ jobs:
           python-version: "3.12"
       - run: pip install yfinance pandas
       - run: python update_data.py
+      - run: python signals.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
       - name: Commit if changed
         run: |
           git config user.name "stock-overflow-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data.json
+          git add data.json attention.json ledger.json
           if git diff --cached --quiet; then echo "No change"; exit 0; fi
           git commit -m "Market data update $(date -u +%F)"
           git push
