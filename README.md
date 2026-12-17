@@ -79,6 +79,11 @@ Daily data starts in 1993, when SPY launched. Markets before then (decimal prici
 - **Attention (Wikipedia page views).** Weekly views for 50 companies since July 2015 (`attention.json`). Each month, the most-searched third (vs its own past year) vs the least-searched third, 2016–2026: −1.9 pts/yr, t = −0.38. No reliable signal. By the time a company is trending, the price has usually already moved.
 - **Congress trades (`congress.py`, monthly workflow).** 5,352 Senate stock trades from periodic transaction reports, 2012–2020 (senate-stock-watcher-data), scored as calendar-time portfolios vs SPY so overlapping trades aren't double-counted (checked against random prices: |t| ≤ 1.3). Senators' own buys at 60 days: −1.8 pts/yr, t = −0.53. Copying them 45 days later: −0.5, t = −0.14. Big buys only: no consistent sign. Stocks they sold lagged by 5.7 pts/yr, t = 1.32. Nothing significant. Recent House/Senate filings come from LuxAlgo's open dataset with links to the official PDFs.
 
+## Cash, leverage and the boost that failed
+- Money not in the market earns the T-bill rate (Fama-French RF). Borrowing above 100% pays T-bill + 1%/yr. Sharpe ratios are excess over T-bills. This added about 0.25 pts/yr to the master; it now beats holding in 26 of 79 markets (median -0.27 pts/yr).
+- A volatility-managed boost (hold up to 1.25-2x in calm stretches) beat holding in 17 of 17 broad index funds in 2005-2014 and 0 of 20 in 2015-2026. Rejected.
+- Tested offline on saved forecasts (`dump.py`, `rx.py` in the research folder): 20+ position rules and a model pooled across all 79 markets. None beat the current rule in both periods. The volatility brake alone matches the AI plus the brake.
+
 ## Quant playbook (Lab → Quant playbook)
 
 Published strategies with fixed rules, run on ETFs through today: 60/40, Harry Browne's Permanent Portfolio, Mebane Faber's 10-month trend rule, Gary Antonacci's dual momentum, risk parity and sector momentum. Common window 2006–2026:
