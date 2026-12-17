@@ -28,13 +28,24 @@ Crash shield only sells when the master predicts a drop **and** the price is bel
 
 The tools are easy. Beating the market isn't.
 
+## Starter plan (practice account)
+
+Answer three questions (when you need the money, how you'd react to a 20% drop, your goal) and it builds a starter portfolio the standard way:
+
+- **Core:** low-cost index funds (VTI, VXUS, BND, SGOV), with the stock/bond split set by your profile (Conservative, Balanced or Growth).
+- **Picks:** a few individual stocks on the side, capped at 5–12% total and 2.5–3% each, one per sector.
+- **Scan:** Claude pulls current prices and fundamentals. Each stock is scored on quality, trend, stability, value, momentum and news, and labeled Steady, Opportunity, Watch or Wait.
+- **Rebalance:** only trades a slice that has drifted past its band.
+- **Adaptive:** shifts toward bonds and cash when the S&P 500 is below its 200-day average, or when the account falls past your comfort level.
+- **Learns:** every scanned idea is graded against the S&P 500 after 7 and 30 days, bought or not. Factors that picked winners gain weight, with each weight capped between 4% and 45%.
+
 ## Not included in this hosted copy
 
 These features need Claude and only work in the claude.ai version:
 - AI analyst
 - News watch mode
 - Trend scout
-- Paper-trading autopilot
+- Paper-trading autopilot and starter plan
 
 ## Data
 
