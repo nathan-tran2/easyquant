@@ -405,6 +405,11 @@ html.vt-ok .view.on,html.vt-ok .ptab.on{animation:none}
 .rulesl{margin:0;padding-left:18px;font-size:14px;color:var(--ink2);line-height:1.5}.rulesl li{margin:4px 0}
 .drift{display:grid;grid-template-columns:110px 1fr 90px;gap:8px;align-items:center;font-size:13px;margin:5px 0}.drift .t{position:relative;height:10px;border-radius:5px;background:var(--card2)}.drift .t i{position:absolute;top:0;bottom:0;border-radius:5px;opacity:.85}.drift .t u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 </style>
+<style>
+.xshead{margin-top:18px}.xsbig{font:700 clamp(22px,2.6vw,34px)/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.03em;margin:0}.xsbig .up{color:var(--green)}.xsbig .dn{color:var(--claret)}
+.xsyr{display:grid;gap:3px}.xsr{display:grid;grid-template-columns:40px 1fr 40px;gap:8px;align-items:center;font-size:13px}.xsr .t{position:relative;height:12px}.xsr .t::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px solid var(--rule2)}.xsr .t i{position:absolute;top:1px;bottom:1px;border-radius:3px}.xsr .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.xsp{display:flex;flex-wrap:wrap;gap:8px}.xsp span{display:flex;flex-direction:column;padding:10px 12px;border-radius:12px;background:var(--card2);border:1px solid var(--line);min-width:74px}.xsp b{font:700 17px/1 "Space Grotesk",Inter,sans-serif}.xsp small{color:var(--green);font-size:12px;margin-top:4px}
+</style>
 <div class="top"><div class="wrap">
   <a class="brand" href="#overview"><svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="sog" gradientUnits="userSpaceOnUse" x1="0" y1="22" x2="0" y2="0"><stop offset="0" stop-color="#00e0a4"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><rect x="1.5" y="8" width="25" height="22.5" rx="7" fill="#0b1018" stroke="#3a4a62" stroke-width="1.6"/><path d="M8 17v10" stroke="#ff4d6d" stroke-width="1.6" stroke-linecap="round"/><rect x="6.2" y="19.5" width="3.6" height="5" rx="1" fill="#ff4d6d"/><path d="M14.5 13v11" stroke="#8a97ac" stroke-width="1.6" stroke-linecap="round"/><rect x="12.7" y="15" width="3.6" height="6.5" rx="1" fill="#8a97ac"/><path d="M21 .8v20" stroke="url(#sog)" stroke-width="1.7" stroke-linecap="round"/><rect x="18.8" y="3.5" width="4.4" height="13.5" rx="1.3" fill="url(#sog)"/></svg><span>Stock Overflow</span></a>
   <nav class="links scroll" aria-label="Views" id="tabs"><a href="#overview" data-v="overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8"/><path d="M15 7h4v4"/></svg><span>Overview</span></a><a href="#portfolio" data-v="portfolio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2"/></svg><span>Portfolio</span></a><a href="#risk" data-v="risk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Risk check</span></a><a href="#lab" data-v="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 006.2 21h11.6a2 2 0 001.7-2.5L14 9V3"/></svg><span>Lab</span></a><a href="#learn" data-v="learn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg><span>Learn</span></a></nav>
@@ -666,7 +671,7 @@ html.vt-ok .view.on,html.vt-ok .ptab.on{animation:none}
     </div>
   </div>
 </section></div>
-<div class="view" id="v-lab" data-v="lab"><section class="wrap labhead"><h2>The lab</h2><p class="lede">Everything under the hood. Pick a topic.</p><div class="seg" id="seg"><button type="button" data-p="models" class=on>Models</button><button type="button" data-p="markets">Every market</button><button type="button" data-p="master">Master AI</button><button type="button" data-p="regimes">Regimes</button><button type="button" data-p="news">News</button><button type="button" data-p="trends">Trends</button><button type="button" data-p="funds">Index funds</button><button type="button" data-p="data">Your data</button></div></section>
+<div class="view" id="v-lab" data-v="lab"><section class="wrap labhead"><h2>The lab</h2><p class="lede">Everything under the hood. Pick a topic.</p><div class="seg" id="seg"><button type="button" data-p="models" class=on>Models</button><button type="button" data-p="markets">Every market</button><button type="button" data-p="momentum">Momentum</button><button type="button" data-p="master">Master AI</button><button type="button" data-p="regimes">Regimes</button><button type="button" data-p="news">News</button><button type="button" data-p="trends">Trends</button><button type="button" data-p="funds">Index funds</button><button type="button" data-p="data">Your data</button></div></section>
 <div class="ptab on" data-p="models"><section class="wrap" id="board">
   <h2>Every model, scored</h2>
   <p class="mute small">Click a row to select a model (the Overview chart follows). Click a header to sort.</p>
@@ -695,6 +700,27 @@ html.vt-ok .view.on,html.vt-ok .ptab.on{animation:none}
     <div><h3>Baselines first</h3><p>Buy-and-hold is the bar to clear. A simple 20-day momentum rule with no ML is in the table too.</p></div>
     <div><h3>AIs know the ending</h3><p>Claude has read about these years, so its calls on old dates leak the future. That's why the stacked master is what gets backtested.</p></div>
   </div>
+</section></div>
+<div class="ptab" data-p="momentum"><section class="wrap" id="momentum">
+  <h2>Rank, don’t predict</h2>
+  <p class="lede">Instead of guessing tomorrow, rank the stocks once a month by how much they rose over the past year (skipping the latest month) and hold the leaders in equal amounts. This is cross-sectional momentum, one of the most studied patterns in finance. It’s the strongest result in this project: it won in the years it was chosen on and again in years it never saw, though the held-out half alone isn’t quite strong enough to rule out luck.</p>
+  <div class="row" style="margin-top:6px;gap:14px;flex-wrap:wrap">
+    <label class="small">Hold the top<select id="xsn"><option>4</option><option>6</option><option selected>8</option><option>10</option><option>12</option></select></label>
+    <label class="small">Ranked by<select id="xslb"><option value="12" selected>Past 12 months (skip 1)</option><option value="6">Past 6 months (skip 1)</option><option value="3">Past 3 months (skip 1)</option></select></label>
+    <label class="small">Cost per trade (bps)<input type="number" id="xsc" min="0" max="100" step="5" value="5" style="width:90px"></label>
+  </div>
+  <div class="xshead" id="xshead"></div>
+  <div class="plain" id="xscards" style="margin-top:14px"></div>
+  <div class="panel" style="margin-top:16px"><canvas id="xscv" style="height:clamp(240px,32vw,360px)" aria-label="Growth of $1: momentum portfolio, equal weight, S&P 500"></canvas><div class="legend" id="xsleg"></div></div>
+  <div class="two" style="margin-top:16px">
+    <div class="panel"><h3>Year by year vs equal weight</h3><div id="xsyr" class="xsyr"></div></div>
+    <div class="panel"><h3>Holdings at the end of the data</h3><div id="xspicks"></div><p class="small mute" id="xspn" style="margin:10px 0 0"></p></div>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Why you shouldn’t bet the house on it</h3><ul class="rulesl">
+    <li><b>Hindsight list.</b> The library authors picked these ~24 stocks years later, and most of them survived and grew. Real momentum portfolios choose from thousands of stocks, including ones that collapse.</li>
+    <li><b>Small universe.</b> Holding 8 of about 24 stocks is a blunt tool. Results swing a lot with the exact list.</li>
+    <li><b>Momentum crashes.</b> When markets rebound sharply after a crash, last year’s losers can surge and momentum can lose fast.</li>
+    <li><b>Still a backtest.</b> Each month only uses prices up to that month, and it charges trading costs, but the real future can differ.</li></ul></div>
 </section></div>
 <div class="ptab" data-p="markets"><style>
 .mk{display:grid;gap:4px;margin-top:16px}
@@ -1558,7 +1584,7 @@ const PROF={cons:{name:'Conservative',a:{us:.30,intl:.10,bond:.45,cash:.10,picks
   bal:{name:'Balanced',a:{us:.45,intl:.15,bond:.25,cash:.05,picks:.10},max:.025,n:4,dd:.15,blurb:'Mostly stocks with a real bond cushion.'},
   grow:{name:'Growth',a:{us:.55,intl:.20,bond:.10,cash:.03,picks:.12},max:.03,n:4,dd:.25,blurb:'Mostly stocks. Bigger swings, more long-run growth.'}};
 const FAC=[['quality','Quality'],['trend','Trend'],['stable','Stability'],['value','Value'],['mom','Momentum'],['news','News']];
-const W0={quality:.24,trend:.2,stable:.18,value:.14,mom:.12,news:.12};
+const W0={quality:.22,trend:.18,stable:.16,value:.12,mom:.20,news:.12};
 const PL={plan:null,learn:null,scan:null,busy:false};
 const fundOf=t=>SLV.find(s=>s.t===t);
 function planAns(){const a={};document.querySelectorAll('.pq').forEach(q=>{const b=q.querySelector('button.on');a[q.dataset.q]=b?+b.dataset.v:1});return a}
@@ -1647,6 +1673,41 @@ async function planInit(){if(!PF.db)return;await learnLoad();learnRender();
 document.querySelectorAll('.pq .seg').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sg.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));profRender();scanRender()}));
 $('pscan').addEventListener('click',planScan);$('pbuildgo').addEventListener('click',()=>planExec(false));$('prebal').addEventListener('click',()=>planExec(true));
 profRender();buildRender();
+
+/* ---------- cross-sectional momentum (rank, don't predict) ---------- */
+const XS={M:null};
+function xsMatrix(){if(XS.M)return XS.M;const cal=S.data.cal,ci=new Map(cal.map((d,i)=>[d,i])),U=Object.keys(S.data.tickers).filter(k=>k!=='SPY'&&S.data.tickers[k].d.length>300);
+  const P=U.map(k=>{const a=new Float64Array(cal.length).fill(NaN),T=S.data.tickers[k];T.d.forEach((d,i)=>{const j=ci.get(d);if(j!=null)a[j]=T.c[i]});return a});
+  const sp=new Float64Array(cal.length).fill(NaN),T=S.data.tickers.SPY;T.d.forEach((d,i)=>{const j=ci.get(d);if(j!=null)sp[j]=T.c[i]});
+  const me=[];for(let i=1;i<cal.length;i++)if(cal[i].slice(0,7)!==cal[i-1].slice(0,7))me.push(i-1);XS.M={cal,U,P,sp,me};return XS.M}
+function xsRun(N,lbm,cost,from='2005-01-01'){const{cal,U,P,sp,me}=xsMatrix(),lb=Math.round(lbm*21),sk=21;let w=new Float64Array(U.length),we=new Float64Array(U.length);
+  const ms=me.filter(i=>cal[i]>=from);const R={dates:[],m:[],e:[],s:[],hold:[]};
+  for(let q=0;q<ms.length-1;q++){const a=ms[q],b=ms[q+1];const ok=U.map((_,j)=>isFinite(P[j][a])&&isFinite(P[j][b])&&isFinite(P[j][a-sk])&&isFinite(P[j][a-lb]));const n=ok.filter(Boolean).length;if(n<N+4)continue;
+    const sc=U.map((_,j)=>ok[j]?P[j][a-sk]/P[j][a-lb]-1:-Infinity),top=sc.map((v,j)=>[v,j]).sort((x,y)=>y[0]-x[0]).slice(0,N).map(x=>x[1]);
+    const nw=new Float64Array(U.length);top.forEach(j=>nw[j]=1/N);const ne=new Float64Array(U.length);ok.forEach((o,j)=>{if(o)ne[j]=1/n});
+    let tc=0,te=0;for(let j=0;j<U.length;j++){tc+=Math.abs(nw[j]-w[j]);te+=Math.abs(ne[j]-we[j])}w=nw;we=ne;R.hold.push({d:cal[a],t:top.map(j=>U[j]),sc:top.map(j=>sc[j])});
+    for(let i=a+1;i<=b;i++){let rm=0,re=0,sw=0,se=0;for(let j=0;j<U.length;j++){const r=isFinite(P[j][i])&&isFinite(P[j][i-1])?P[j][i]/P[j][i-1]-1:0;rm+=w[j]*r;re+=we[j]*r;w[j]*=1+r;we[j]*=1+r;sw+=w[j];se+=we[j]}
+      for(let j=0;j<U.length;j++){w[j]/=sw||1;we[j]/=se||1}if(i===a+1){rm-=tc*cost;re-=te*cost}
+      R.dates.push(cal[i]);R.m.push(rm);R.e.push(re);R.s.push(isFinite(sp[i])&&isFinite(sp[i-1])?sp[i]/sp[i-1]-1:0)}}
+  const st=r=>{const n=r.length;if(!n)return{cagr:NaN,sharpe:NaN,mdd:NaN,E:[1]};let eq=1,pk=1,mdd=0;const E=[1];r.forEach(x=>{eq*=1+x;pk=Math.max(pk,eq);mdd=Math.min(mdd,eq/pk-1);E.push(eq)});const m=r.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(n-1));return{cagr:eq**(252/n)-1,sharpe:sd?m/sd*Math.sqrt(252):0,mdd,E}};
+  const tstat=(a,b)=>{const d=a.map((x,i)=>x-b[i]),n=d.length,m=d.reduce((x,y)=>x+y,0)/n,sd=Math.sqrt(d.reduce((x,y)=>x+(y-m)**2,0)/(n-1));return sd?m/(sd/Math.sqrt(n)):0};
+  const split=c=>{const k=R.dates.findIndex(d=>d>=c);return k<0?null:k};const k=split('2012-01-01');
+  R.sm=st(R.m);R.se=st(R.e);R.ss=st(R.s);R.t=tstat(R.m,R.e);
+  if(k>250&&R.m.length-k>250){R.p1={m:st(R.m.slice(0,k)),e:st(R.e.slice(0,k)),t:tstat(R.m.slice(0,k),R.e.slice(0,k))};R.p2={m:st(R.m.slice(k)),e:st(R.e.slice(k)),t:tstat(R.m.slice(k),R.e.slice(k))}}
+  const ys={};R.dates.forEach((d,i)=>{const y=d.slice(0,4);(ys[y]=ys[y]||{m:1,e:1});ys[y].m*=1+R.m[i];ys[y].e*=1+R.e[i]});R.years=Object.entries(ys).map(([y,v])=>({y,d:v.m-v.e}));return R}
+function xsRender(){if(!S.data||!$('xscv'))return;const N=+$('xsn').value,lb=+$('xslb').value,c=+$('xsc').value/1e4,R=xsRun(N,lb,c);XS.last=R;if(!R.m.length)return;
+  const ed=R.sm.cagr-R.se.cagr,won=R.years.filter(y=>y.d>0).length;
+  $('xshead').innerHTML=`<p class="xsbig">Top ${N} momentum: <span class="${ed>=0?'up':'dn'}">${ed>=0?'+':'−'}${Math.abs(ed*100).toFixed(1)} points a year</span> vs holding all of them equally</p><p class="mute" style="margin:6px 0 0">${R.dates[0].slice(0,4)}–${R.dates[R.dates.length-1].slice(0,4)} · rebalanced monthly · ${$('xsc').value} bps per trade · beat equal weight in ${won} of ${R.years.length} years · t = ${R.t.toFixed(2)}${Math.abs(R.t)>=1.96?' (statistically real)':' (could be luck)'}</p>`;
+  const card=(k,v,c,t)=>`<div class="pc"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><p>${esc(t)}</p></div>`;
+  $('xscards').innerHTML=card('Momentum portfolio',pct(R.sm.cagr,1)+'/yr','',`Sharpe ${R.sm.sharpe.toFixed(2)} · worst drop ${pct(R.sm.mdd,0)}`)+card('Equal weight (same stocks)',pct(R.se.cagr,1)+'/yr','',`Sharpe ${R.se.sharpe.toFixed(2)} · worst drop ${pct(R.se.mdd,0)}`)+card('S&P 500',pct(R.ss.cagr,1)+'/yr','',`Sharpe ${R.ss.sharpe.toFixed(2)} · worst drop ${pct(R.ss.mdd,0)}`)+
+    (R.p1?card('Fair test','2005–11 → 2012–18','',`Chosen on 2005–2011: ${pts2(R.p1.m.cagr-R.p1.e.cagr)} (t ${R.p1.t.toFixed(2)}). Held-out 2012–2018: ${pts2(R.p2.m.cagr-R.p2.e.cagr)} (t ${R.p2.t.toFixed(2)}).`):'');
+  plot($('xscv'),[{E:R.ss.E,col:css('--claret'),lw:1.6},{E:R.se.E,col:css('--gold'),lw:1.8},{E:R.sm.E,col:css('--teal'),lw:2.6,fill:true}],R.m.length,{dates:['',...R.dates]});
+  $('xsleg').innerHTML=[['--teal','Momentum top '+N],['--gold','Equal weight'],['--claret','S&P 500']].map(([c,n])=>`<span><i style="background:var(${c})"></i>${esc(n)}</span>`).join('');
+  const mx=Math.max(.05,...R.years.map(y=>Math.abs(y.d)));$('xsyr').innerHTML=R.years.map(y=>`<div class="xsr"><span>${y.y}</span><span class="t"><i style="${y.d>=0?`left:50%;width:${Math.abs(y.d)/mx*50}%`:`right:50%;width:${Math.abs(y.d)/mx*50}%`};background:var(${y.d>=0?'--green':'--claret'})"></i></span><span class="v" style="color:var(${y.d>=0?'--green':'--claret'})">${y.d>=0?'+':'−'}${Math.abs(y.d*100).toFixed(0)}</span></div>`).join('');
+  const h=R.hold[R.hold.length-1];$('xspicks').innerHTML=`<div class="xsp">${h.t.map((t,i)=>`<span><b>${esc(t)}</b><small>${h.sc[i]>=0?'+':'−'}${Math.abs(h.sc[i]*100).toFixed(0)}%</small></span>`).join('')}</div>`;
+  $('xspn').textContent=`Picked at the ${h.d} rebalance from each stock’s ${lb}-month run. The bundled data ends in 2018, so these are history, not current picks. In the practice account, the Starter plan’s Momentum factor uses the same idea with live data.`}
+['xsn','xslb','xsc'].forEach(id=>$(id).addEventListener('input',()=>xsRender()));
+document.querySelector('#seg').addEventListener('click',e=>{const b=e.target.closest('button[data-p=momentum]');if(b)setTimeout(xsRender,60)});
 
 /* render */
 function labelCells(id){const t=$(id);if(!t)return;const hs=[...t.tHead.rows[0].cells].map(c=>c.childNodes[0]?c.childNodes[0].textContent.trim():'');[...t.tBodies[0].rows].forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=c.colSpan>1?'':(hs[i]||'');i+=c.colSpan})})}
@@ -1737,7 +1798,7 @@ function afterShow(){requestAnimationFrame(()=>{redraw();if(PF.state)pfRender();
 if(document.startViewTransition&&!reduce)document.documentElement.classList.add('vt-ok');
 function vt(fn){if(document.startViewTransition&&!reduce){const r=document.documentElement;r.classList.add('vtx');const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>r.classList.remove('vtx'))}else fn()}
 function showView(v,keepScroll){if(!VIEWS.includes(v))v='overview';const cur=document.querySelector('.view.on');if(cur)document.documentElement.dataset.dir=VIEWS.indexOf(v)<VIEWS.indexOf(cur.dataset.v)?'b':'f';const go=()=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.dataset.v===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(!keepScroll)window.scrollTo({top:0,behavior:'auto'})};if(cur&&cur.dataset.v!==v)vt(go);else go();afterShow()}
-function showTab(p){vt(()=>{document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('on',el.dataset.p===p));document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))});afterShow()}
+function showTab(p){if(p==='momentum')setTimeout(()=>{if(S.data)xsRender()},80);vt(()=>{document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('on',el.dataset.p===p));document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))});afterShow()}
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h||VIEWS.includes(h)){showView(h||'overview');return}const el=document.getElementById(h);if(!el)return;const v=el.closest('.view'),pt=el.closest('.ptab');if(v)showView(v.dataset.v,true);if(pt)showTab(pt.dataset.p);setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)}
 addEventListener('hashchange',route);
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.p)});
@@ -1800,7 +1861,9 @@ function storyInit(){const box=$('steps');if(!box)return;const M=(MARKETS&&MARKE
     {n:auc,d:2,c:'AUC',h:'The predictive power of a coin.',p:`Average AUC: ${auc.toFixed(2)}. Guessing scores 0.50. Tomorrow’s direction is mostly noise, no matter how many layers you stack.`,red:1},
     {n:won,d:0,c:`of ${n} markets beaten`,h:'It won a few. None of them count.',p:`The master beat just holding in ${won} of ${n} markets, but every win is small enough to be luck. ${sigL?`It also had ${sigL} statistically real losses.`:'On the bright side: zero real losses.'}`},
     {n:M.filter(r=>r.master.mdd>r.bh.mdd).length,d:0,c:`of ${n}: smaller worst drop`,h:'The best upgrade wasn’t smarter. It was smaller.',p:`Predicting further ahead didn’t help. What did: owning less of a stock when it swings harder than usual. Checked on years the tuning never saw, that “volatility brake” cut the worst drop in most markets for almost no return.`},
-    {n:rule,d:0,c:`of ${n} markets`,h:'One line of logic beat it at defense.',p:`“Sell when the price drops below its 200-day average” had a smaller worst drop than the AI in ${rule} of ${n} markets. Building the models was the easy part.`,red:1}];
+    {n:rule,d:0,c:`of ${n} markets`,h:'One line of logic beat it at defense.',p:`“Sell when the price drops below its 200-day average” had a smaller worst drop than the AI in ${rule} of ${n} markets. Building the models was the easy part.`,red:1},
+    {n:9.1,d:1,c:'points a year: ranking beat timing',h:'The closest thing to a real edge.',p:'Instead of predicting tomorrow, rank the stocks by their past year and hold the leaders. That beat an equal-weight mix in 12 of 14 years, including years the choice never saw. Big caveat: this stock list was picked in hindsight. Details in Lab → Momentum.',xs:1}];
+  whenData(()=>{try{const r=xsRun(8,12,5/1e4),e=r.sm.cagr-r.se.cagr,k=ST.findIndex(x=>x.xs);if(k>=0){ST[k].n=+(e*100).toFixed(1);ST[k].c=`points a year: ranking beat timing`}}catch(e){}});
   box.innerHTML=ST.map((s,i)=>`<div class="sstep${i?'':' on'}" data-i="${i}"><b>${esc(s.h)}</b><p>${esc(s.p)}</p></div>`).join('');
   let cur=-1,val=14;const num=$('snum'),cap=$('scap');
   const set=i=>{if(i===cur)return;cur=i;const s=ST[i];box.querySelectorAll('.sstep').forEach((el,j)=>el.classList.toggle('on',j===i));$('sbar').style.width=((i+1)/ST.length*100)+'%';num.classList.toggle('red',!!s.red);cap.textContent=s.c;
@@ -1855,7 +1918,7 @@ function slidesInit(){const tr=$('strack'),dots=$('sdots'),wrap=$('slides');if(!
   new IntersectionObserver(es=>{es[0].isIntersecting?resume():pause()}).observe(wrap);
   if(reduce)wrap.classList.add('paused');arm()}
 
-mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatInit();motionInit();
+mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatInit();motionInit();whenData(()=>{if(document.querySelector('.ptab.on[data-p=momentum]'))xsRender()});
 (async()=>{try{$('status').textContent='Loading price history…';const r=await fetch('data.json');S.data=await r.json();
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
   const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));

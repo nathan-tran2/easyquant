@@ -27,6 +27,18 @@ Crash shield only sells when the master predicts a drop **and** the price is bel
 
 **What didn't help:** predicting 5 or 20 days ahead instead of 1. Median AUC stayed about 0.50.
 
+**Rank, don't predict (Lab → Momentum).** Once a month, rank the ~24 stocks by their past-12-month return, skipping the latest month, and hold the top 8 in equal amounts. Results, 2005–2018 at 5 bps per trade:
+
+| | Return a year | Sharpe | Worst drop |
+|---|---|---|---|
+| Momentum top 8 | 22.2% | 0.95 | −48% |
+| Equal weight, same stocks | 12.7% | 0.64 | −60% |
+| S&P 500 | 8.5% | 0.52 | −55% |
+
+It beat equal weight in 12 of 14 years (t = 2.82). Split into a choosing half and a held-out half, it gained +11.9 pts/yr in 2005–2011 (t 2.35) and +6.7 pts/yr in 2012–2018 (t 1.56). It stays positive with 4 to 12 holdings and at 4× the trading cost. **Big caveat:** the stock list was picked in hindsight by library authors, and most of the stocks survived, which flatters any strategy that buys winners.
+
+**Brake variants tried and rejected:** 60-day volatility, a VIX-based (market fear) brake, the lower of own and VIX, a square-root (gentler) brake, and a no-trade band. None beat the plain 20-day brake on the held-out years.
+
 **The humbling part:** a one-line rule ("be out when the price is below its 200-day average") had a shallower worst drop than the master in 20 of 25 markets. The master had the better Sharpe ratio in 15 of 25. Every backtest now shows this rule as a baseline row.
 
 **What the master is actually good at:** sitting out stocks that collapse, like Sears and Citigroup in 2008. Its average AUC is 0.50, a coin flip, so it isn't predicting daily moves.
