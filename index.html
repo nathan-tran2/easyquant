@@ -677,7 +677,7 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
     </div>
   </div>
 </section></div>
-<div class="view" id="v-lab" data-v="lab"><section class="wrap labhead"><h2>The lab</h2><p class="lede">Everything under the hood. Pick a topic.</p><div class="seg" id="seg"><button type="button" data-p="models" class=on>Models</button><button type="button" data-p="markets">Every market</button><button type="button" data-p="momentum">Momentum</button><button type="button" data-p="playbook">Quant playbook</button><button type="button" data-p="master">Master AI</button><button type="button" data-p="regimes">Regimes</button><button type="button" data-p="news">News</button><button type="button" data-p="trends">Trends</button><button type="button" data-p="funds">Index funds</button><button type="button" data-p="data">Your data</button></div></section>
+<div class="view" id="v-lab" data-v="lab"><section class="wrap labhead"><h2>The lab</h2><p class="lede">Everything under the hood. Pick a topic.</p><div class="seg" id="seg"><button type="button" data-p="models" class=on>Models</button><button type="button" data-p="markets">Every market</button><button type="button" data-p="momentum">Momentum</button><button type="button" data-p="signals">Signal lab</button><button type="button" data-p="playbook">Quant playbook</button><button type="button" data-p="master">Master AI</button><button type="button" data-p="regimes">Regimes</button><button type="button" data-p="news">News</button><button type="button" data-p="trends">Trends</button><button type="button" data-p="funds">Index funds</button><button type="button" data-p="data">Your data</button></div></section>
 <div class="ptab on" data-p="models"><section class="wrap" id="board">
   <h2>Every model, scored</h2>
   <p class="mute small">Click a row to select a model (the Overview chart follows). Click a header to sort.</p>
@@ -740,6 +740,16 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
     <div class="panel"><h3>Which famous factors still pay?</h3><p class="small mute" style="margin:0 0 10px">Fama–French factors from Ken French’s data library. Each is a long-short bet, like cheap minus expensive stocks. Yearly average, full history vs the last 10 years.</p><div id="qpff"></div></div>
     <div class="panel"><h3>Is our momentum just the known momentum factor?</h3><div id="qpreg"></div></div>
   </div>
+</section></div>
+<div class="ptab" data-p="signals"><section class="wrap" id="signals">
+  <h2>Signal lab</h2>
+  <p class="lede">Can AI, crowds or culture call the market? Each signal gets the same fair test: a backtest when the history can’t leak the future, and a dated, graded forecast when it can.</p>
+  <div class="panel" style="margin-top:8px"><h3>AI forecasting ledger</h3>
+    <p class="small mute" style="margin:0 0 12px">Every weekday after the close, each forecaster gives the chance that each stock closes higher in 1, 5 and 20 trading days. Forecasts are dated and never edited (GitHub history proves the dates), then graded against real closes. You can’t fairly backtest an AI, because it learned from data that includes what happened later. Forward tests are the only honest kind.</p>
+    <div class="row" style="gap:10px;flex-wrap:wrap"><div class="seg sm" id="slh"><button type="button" data-h="1">1 day</button><button type="button" data-h="5" class="on">5 days</button><button type="button" data-h="20">20 days</button></div><button class="btn blue sm" id="slask" type="button">Ask Claude with today’s news</button></div>
+    <div id="slboard" style="margin-top:14px"></div><p class="small mute" id="slnote" style="margin:10px 0 0"></p>
+  </div>
+  <div class="panel" style="margin-top:16px"><h3>Attention: does a burst of Wikipedia views predict returns?</h3><div id="slatt"><p class="small mute">Page-view history arrives with the next data update.</p></div></div>
 </section></div>
 <div class="ptab" data-p="markets"><style>
 .mk{display:grid;gap:4px;margin-top:16px}
@@ -1436,6 +1446,7 @@ const G={cagr:['CAGR','Compound annual growth rate: the steady yearly return tha
  overfit:['Overfitting','A model memorizes the past, noise included, and then fails on new data.'],
  volbrake:['Volatility brake','Owns less of a stock when it’s swinging harder than its own long-run normal. Position size = normal volatility ÷ current volatility, capped at 100%. Tested on 79 markets through 2026, it cut the worst drop in nearly all of them. The price: about 1 point a year of return in long bull runs, since it trims during scary-but-recovering stretches.'],
 dsr:['Deflated Sharpe ratio','A Sharpe ratio corrected for how many strategies were tried. If you test 14 models, the best one looks good partly by luck. The deflated Sharpe asks how likely this one’s Sharpe beats the best you’d expect from 14 lucky coin-flippers (Bailey and López de Prado’s method).'],
+brier:['Brier score','How far a forecaster’s probabilities were from what happened, averaged. 0 is perfect. Always saying 50% scores 0.25, so anything under 0.25 beat a coin flip.'],
 walk:['Walk-forward testing','Train on the past, test on the next stretch, slide forward and repeat. The model never sees the future it’s graded on.'],
  beta:['Beta','How much a stock tends to move when the whole market moves. 1.5 means about 1.5% for every 1% market move.'],
  regime:['Regime','The market’s mood (calm, normal, stressed), found here by clustering volatility and returns.'],
@@ -1794,6 +1805,45 @@ function ols(X,Y){const p=X[0].length,A=Array.from({length:p},()=>new Array(p).f
   const I=inv.map(r=>r.slice(p));return{beta:I.map(r=>r.reduce((s,x,j)=>s+x*c[j],0)),inv:I}}
 $('qpt').addEventListener('click',e=>{const b=e.target.closest('[data-qp]')||e.target.closest('tr[data-id]');if(!b)return;QP.sel=b.dataset.qp||b.dataset.id;document.querySelectorAll('#qpt tr').forEach(r=>r.classList.toggle('sel',r.dataset.id===QP.sel));qpChart()});
 
+/* ---------- signal lab: AI forecasting ledger + attention ---------- */
+const SL={h:5,ledger:null,mine:[],att:null};
+async function slLoad(){try{const r=await fetch('ledger.json',{cache:'no-store'});if(r.ok)SL.ledger=await r.json()}catch(e){}
+  try{const r=await fetch('attention.json',{cache:'no-store'});if(r.ok)SL.att=await r.json()}catch(e){}
+  try{if(PF.db){const q=await PF.db.collection('portfolio/learn/ledger').limit(1000).get();SL.mine=q.docs.map(d=>({...d.data()}))}}catch(e){}
+  slRender();attRender()}
+function slBaseDate(made){const t=new Date(made),et=new Date(t.toLocaleString('en-US',{timeZone:'America/New_York'}));let d=et.toISOString().slice(0,10);if(et.getHours()<16)d=new Date(+et-864e5).toISOString().slice(0,10);return d}
+function slGrade(p){const T=S.data&&S.data.tickers[p.tk];if(!T)return null;let i=-1;for(let k=T.d.length-1;k>=0;k--)if(T.d[k]<=p.asof){i=k;break}if(i<0||i+p.h>=T.d.length)return null;return T.c[i+p.h]>T.c[i]?1:0}
+function slRender(){const box=$('slboard');if(!box)return;const all=[...((SL.ledger&&SL.ledger.preds)||[]),...SL.mine].filter(p=>p.h===SL.h);
+  if(!all.length){box.innerHTML='<p class="small mute">The first forecasts are recorded after tonight’s close. Grades start appearing 1, 5 and 20 trading days later.</p>';$('slnote').textContent='';return}
+  const by={};all.forEach(p=>{const g=slGrade(p);const b=by[p.src]=by[p.src]||{n:0,graded:0,hits:0,dir:0,brier:0,coin:0};b.n++;if(g==null)return;b.graded++;b.brier+=(p.p-g)**2;b.coin+=.25;if(p.p!==.5){b.dir++;if((p.p>.5?1:0)===g)b.hits++}});
+  const rows=Object.entries(by).sort((a,b)=>(a[1].graded?a[1].brier/a[1].graded:1)-(b[1].graded?b[1].brier/b[1].graded:1));
+  box.innerHTML=`<div class="scroll"><table class="ptable"><thead><tr><th>Forecaster</th><th>Forecasts</th><th>Graded</th><th>Hit rate</th><th>Brier score<button class="q" type="button" data-g="brier">?</button></th><th>vs coin flip</th></tr></thead><tbody>${rows.map(([s,b])=>{const br=b.graded?b.brier/b.graded:NaN,hr=b.dir?b.hits/b.dir:NaN;return`<tr><td><b>${esc(s)}</b></td><td>${b.n}</td><td>${b.graded}</td><td>${isFinite(hr)?pct(hr,0):'–'}</td><td>${isFinite(br)?br.toFixed(3):'–'}</td><td class="${br<.25?'pos':br>.25?'neg':''}">${isFinite(br)?(br<.25?'better':'worse')+` by ${Math.abs(.25-br).toFixed(3)}`:'pending'}</td></tr>`}).join('')}</tbody></table></div>`;
+  const first=all.map(p=>p.asof).sort()[0];$('slnote').textContent=`${all.length} forecasts at this horizon since ${first}. Lower Brier is better; a coin flip scores 0.250. A few dozen graded forecasts can still be luck, so give it months.`}
+async function slAsk(){if(!S.sample||!PF.db){pfMsg('');$('slnote').textContent='Asking Claude needs the claude.ai version of this page.';return}const today=new Date().toISOString().slice(0,10);if(SL.mine.some(p=>p.made.slice(0,10)===today)){$('slnote').textContent='Claude already made today’s forecast. Come back tomorrow.';return}
+  const W=['SPY','QQQ','AAPL','MSFT','NVDA','AMZN','GOOG','FB','TSLA','JPM','WMT','COST','NFLX','NKE','ADDYY','WFC','PYPL','RBLX'];$('slask').disabled=true;$('slask').textContent='Asking… (about a minute)';
+  try{const r=await askJSON(`You are one forecaster in a public, graded forecasting ledger. Now: ${new Date().toISOString()}. Use current news and prices from reliable sources. For each U.S. ticker (FB means Meta Platforms, ADDYY is adidas's U.S. ADR): ${W.join(', ')}, give the probability that its close will be HIGHER than its most recent close after 1, 5 and 20 trading days. Be calibrated: 0.5 means no view. Return ONLY JSON {"forecasts":{"SPY":{"1":0.5,"5":0.5,"20":0.5}}} covering every ticker.`,true);
+    const made=new Date().toISOString(),asof=slBaseDate(made),out=[];for(const[tk,v]of Object.entries((r&&r.forecasts)||{})){if(!W.includes(tk))continue;for(const h of[1,5,20]){const p=Math.max(0,Math.min(1,+v[h]||+v[String(h)]||.5));out.push({asof,made,src:'Claude + live news',tk,h,p})}}
+    if(!out.length)throw new Error('Claude didn’t return usable forecasts. Try again.');for(const p of out)await PF.db.collection('portfolio/learn/ledger').add(p);SL.mine.push(...out);slRender();$('slnote').textContent=`Saved ${out.length} forecasts, graded from the ${asof} close.`}
+  catch(e){$('slnote').textContent=errMsg(e)}finally{$('slask').disabled=false;$('slask').textContent='Ask Claude with today’s news'}}
+function attRender(){const box=$('slatt');if(!box)return;if(!SL.att||!SL.att.weeks){return}const R=attTest();if(!R){box.innerHTML='<p class="small mute">Not enough overlapping history yet.</p>';return}
+  const card=(k,v,t)=>`<div class="pc"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><p>${esc(t)}</p></div>`;
+  box.innerHTML=`<p class="small mute" style="margin:0 0 12px">Each month, rank ${R.n} companies by an attention spike: Wikipedia views over the last 4 weeks vs their usual level over the past year. Hold the most-searched third and compare it with the least-searched third. Wikipedia history starts in mid-2015, so the test runs ${R.from}–${R.to}.</p><div class="plain">${card('Most-searched third',pct(R.hi.cagr,1)+'/yr',`Sharpe ${R.hi.sharpe.toFixed(2)}`)+card('Least-searched third',pct(R.lo.cagr,1)+'/yr',`Sharpe ${R.lo.sharpe.toFixed(2)}`)+card('Equal weight, all',pct(R.ew.cagr,1)+'/yr',`Sharpe ${R.ew.sharpe.toFixed(2)}`)+card('Spread (most − least)',pts2(R.hi.cagr-R.lo.cagr),`t = ${R.t.toFixed(2)}${Math.abs(R.t)>=1.96?' (statistically real)':' (could be luck)'}`)}</div>
+   <p class="small" style="margin:12px 0 0;color:var(--ink2)"><b>Verdict:</b> ${Math.abs(R.t)>=1.96?(R.hi.cagr>R.lo.cagr?'buzz predicted higher returns here, beyond what luck explains.':'buzz predicted lower returns here, beyond what luck explains.'):'no reliable signal. A burst of public attention didn’t predict next month’s return. By the time a company is trending, the price has usually already moved.'} The stock list itself was picked in 2026, so all three lines look rosier than a real-time list would.</p>
+   <canvas id="slattcv" style="height:240px;margin-top:14px" aria-label="Growth of $1: most vs least searched"></canvas><div class="legend"><span><i style="background:var(--green)"></i>Most-searched</span><span><i style="background:var(--claret)"></i>Least-searched</span><span><i style="background:var(--gold)"></i>Equal weight</span></div>`;
+  plot($('slattcv'),[{E:R.ew.E,col:css('--gold'),lw:1.6},{E:R.lo.E,col:css('--claret'),lw:1.8},{E:R.hi.E,col:css('--green'),lw:2.4}],R.hi.E.length-1,{dates:['',...R.dates]})}
+function attTest(){const W=SL.att.weeks,tks=Object.keys(W).filter(k=>S.data.tickers[k]);if(tks.length<9)return null;
+  const wk=k=>{const o=W[k],d0=new Date(o.w0+'T00:00:00Z');return o.v.map((v,i)=>[new Date(+d0+i*7*864e5).toISOString().slice(0,10),v])};const A={};tks.forEach(k=>A[k]=wk(k));
+  const spike=(k,date)=>{const a=A[k];let j=-1;for(let i=a.length-1;i>=0;i--)if(a[i][0]<=date){j=i;break}if(j<56)return NaN;const rec=(a[j][1]+a[j-1][1]+a[j-2][1]+a[j-3][1])/4;let s=0;for(let i=j-55;i<=j-4;i++)s+=a[i][1];const base=s/52;return base>0?rec/base:NaN};
+  const{cal,me}=xsMatrix('all');const px=k=>{const T=S.data.tickers[k];const m=new Map(T.d.map((d,i)=>[d,T.c[i]]));return m};const P={};tks.forEach(k=>P[k]=px(k));
+  const ms=me.filter(i=>cal[i]>='2016-09-01');const rh=[],rl=[],re=[],dates=[];
+  for(let q=0;q<ms.length-1;q++){const a=cal[ms[q]],b=cal[ms[q+1]];const ok=tks.filter(k=>P[k].has(a)&&P[k].has(b)&&isFinite(spike(k,a)));if(ok.length<9)continue;const sc=ok.map(k=>[k,spike(k,a)]).sort((x,y)=>y[1]-x[1]),n3=Math.floor(ok.length/3);
+    const ret=k=>P[k].get(b)/P[k].get(a)-1,avg=L=>L.reduce((s,[k])=>s+ret(k),0)/L.length;rh.push(avg(sc.slice(0,n3)));rl.push(avg(sc.slice(-n3)));re.push(avg(sc));dates.push(b)}
+  if(rh.length<12)return null;const st=r=>{let eq=1,E=[1];r.forEach(x=>{eq*=1+x;E.push(eq)});const n=r.length,m=r.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(r.reduce((a,b)=>a+(b-m)**2,0)/(n-1));return{cagr:eq**(12/n)-1,sharpe:sd?m/sd*Math.sqrt(12):0,E}};
+  const d=rh.map((x,i)=>x-rl[i]),n=d.length,m=d.reduce((a,b)=>a+b,0)/n,sd=Math.sqrt(d.reduce((a,b)=>a+(b-m)**2,0)/(n-1));
+  return{n:tks.length,hi:st(rh),lo:st(rl),ew:st(re),t:sd?m/(sd/Math.sqrt(n)):0,dates,from:dates[0].slice(0,4),to:dates[dates.length-1].slice(0,4)}}
+document.querySelector('#slh')&&$('slh').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;SL.h=+b.dataset.h;$('slh').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));slRender()});
+$('slask').addEventListener('click',slAsk);
+
 /* render */
 function labelCells(id){const t=$(id);if(!t)return;const hs=[...t.tHead.rows[0].cells].map(c=>c.childNodes[0]?c.childNodes[0].textContent.trim():'');[...t.tBodies[0].rows].forEach(r=>{let i=0;[...r.cells].forEach(c=>{c.dataset.l=c.colSpan>1?'':(hs[i]||'');i+=c.colSpan})})}
 function pfRender(){const st=PF.state;if(!st)return;const rows=Object.values(PF.hold).sort((a,b)=>b.shares*b.last-a.shares*a.last);
@@ -1883,7 +1933,7 @@ function afterShow(){requestAnimationFrame(()=>{redraw();if(PF.state)pfRender();
 if(document.startViewTransition&&!reduce)document.documentElement.classList.add('vt-ok');
 function vt(fn){if(document.startViewTransition&&!reduce){const r=document.documentElement;r.classList.add('vtx');const t=document.startViewTransition(fn);t.ready.catch(()=>{});t.updateCallbackDone.catch(()=>{});t.finished.catch(()=>{}).finally(()=>r.classList.remove('vtx'))}else fn()}
 function showView(v,keepScroll){if(!VIEWS.includes(v))v='overview';const cur=document.querySelector('.view.on');if(cur)document.documentElement.dataset.dir=VIEWS.indexOf(v)<VIEWS.indexOf(cur.dataset.v)?'b':'f';const go=()=>{document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on',el.dataset.v===v));document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(!keepScroll)window.scrollTo({top:0,behavior:'auto'})};if(cur&&cur.dataset.v!==v)vt(go);else go();afterShow()}
-function showTab(p){if(p==='momentum')setTimeout(()=>{if(S.data)xsRender()},80);if(p==='playbook')setTimeout(()=>{if(S.data)qpRender()},80);vt(()=>{document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('on',el.dataset.p===p));document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))});afterShow()}
+function showTab(p){if(p==='momentum')setTimeout(()=>{if(S.data)xsRender()},80);if(p==='playbook')setTimeout(()=>{if(S.data)qpRender()},80);if(p==='signals')setTimeout(()=>{if(S.data)slLoad()},80);vt(()=>{document.querySelectorAll('.ptab').forEach(el=>el.classList.toggle('on',el.dataset.p===p));document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.p===p))});afterShow()}
 function route(){const h=decodeURIComponent(location.hash.slice(1));if(!h||VIEWS.includes(h)){showView(h||'overview');return}const el=document.getElementById(h);if(!el)return;const v=el.closest('.view'),pt=el.closest('.ptab');if(v)showView(v.dataset.v,true);if(pt)showTab(pt.dataset.p);setTimeout(()=>el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'}),60)}
 addEventListener('hashchange',route);
 $('seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)showTab(b.dataset.p)});
@@ -2004,7 +2054,7 @@ function slidesInit(){const tr=$('strack'),dots=$('sdots'),wrap=$('slides');if(!
   new IntersectionObserver(es=>{es[0].isIntersecting?resume():pause()}).observe(wrap);
   if(reduce)wrap.classList.add('paused');arm()}
 
-mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatInit();motionInit();whenData(()=>{if(document.querySelector('.ptab.on[data-p=momentum]'))xsRender();if(document.querySelector('.ptab.on[data-p=playbook]'))qpRender()});
+mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatInit();motionInit();whenData(()=>{if(document.querySelector('.ptab.on[data-p=momentum]'))xsRender();if(document.querySelector('.ptab.on[data-p=playbook]'))qpRender();if(document.querySelector('.ptab.on[data-p=signals]'))slLoad()});
 (async()=>{try{$('status').textContent='Loading price history…';const r=await fetch('data.json');S.data=await r.json();
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
   const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));

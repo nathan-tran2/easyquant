@@ -73,6 +73,11 @@ A GitHub Action (`.github/workflows/update-data.yml` running `update_data.py`) r
 
 Daily data starts in 1993, when SPY launched. Markets before then (decimal pricing, index funds, electronic trading) worked differently enough that I didn't mix them into the daily tests.
 
+## Signal lab (Lab → Signal lab)
+
+- **AI forecasting ledger.** Every weekday after the close, `signals.py` records each forecaster's probability that each of 22 tickers closes higher in 1, 5 and 20 trading days, in `ledger.json`. Git history proves when each forecast was made, and the site grades them (hit rate and Brier score vs a coin flip). Baseline forecasters run every day. Claude joins if an `ANTHROPIC_API_KEY` repository secret is added, and another model if `OPENAI_API_KEY` plus an `OPENAI_MODEL` variable are added. The claude.ai version also has an "Ask Claude with today's news" button that saves Claude's web-informed forecast to your account. AI forecasts can only be tested forward: a model trained on later data would leak the future into any backtest.
+- **Attention (Wikipedia page views).** Weekly views for 50 companies since July 2015 (`attention.json`). Each month, the most-searched third (vs its own past year) vs the least-searched third, 2016–2026: −1.9 pts/yr, t = −0.38. No reliable signal. By the time a company is trending, the price has usually already moved.
+
 ## Quant playbook (Lab → Quant playbook)
 
 Published strategies with fixed rules, run on ETFs through today: 60/40, Harry Browne's Permanent Portfolio, Mebane Faber's 10-month trend rule, Gary Antonacci's dual momentum, risk parity and sector momentum. Common window 2006–2026:
