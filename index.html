@@ -1246,7 +1246,8 @@ function evDetail(){const i=S.evSel,ev=evScore(EVENTS[i]),ser=S.data.tickers[ev.
   for(let t=a;t<b;t++){const x=t<e?P.base:mA[t],bw=Math.max(1,(w2-L-10)/N);g2.fillStyle=t<e?css('--line'):css('--teal');g2.globalAlpha=.75;g2.fillRect(X(t-a),h2-4-(h2-22)*x,bw,(h2-22)*x)}g2.globalAlpha=1}
 
 /* ---------- Claude (sample) ---------- */
-async function initAI(){try{const cu=window.claude&&window.claude.use;S.sample=cu?await cu('sample'):null}catch(e){S.sample=null}
+async function cap(name){for(let i=0;i<60&&!(window.claude&&typeof window.claude.use==='function');i++)await new Promise(r=>setTimeout(r,250));if(!(window.claude&&typeof window.claude.use==='function'))return null;try{return await window.claude.use(name)}catch(e){return null}}
+async function initAI(){S.sample=await cap('sample');
   if(S.sample){try{S.lim=await S.sample.limits()||{}}catch(e){S.lim={}}}
   const off=!S.sample;['aiask','wnow','wgo','hlgo','sgo','erescore'].forEach(id=>$(id).disabled=off);
   const m=off?'Claude isn’t available in this view. You can still copy the prompt into any AI and paste its answer back.':'';$('aimsg').textContent=m;if(off){$('wst').textContent='Claude isn’t available in this view.';$('smsg').textContent='Claude isn’t available in this view.'}}
@@ -1470,8 +1471,8 @@ function pfSettings(){return{core:clamp(+$('pcore').value/100,0,.95),maxPos:clam
 function pfUniverse(){return[...new Set(['SPY',...$('puni').value.split(',').map(s=>s.trim().toUpperCase().replace(/[^A-Z0-9.\-]/g,'')).filter(Boolean)])].slice(0,9)}
 function pfShow(has){$('pnew').hidden=has;$('pbody').hidden=!has;$('prefresh').hidden=!has}
 function tween(el,to,fmt){if(!el)return;const from=parseFloat(el.dataset.v);el.dataset.v=to;if(reduce||!isFinite(from)||from===to){el.textContent=fmt(to);return}const t0=performance.now(),d=600;const st=t=>{const k=Math.min(1,(t-t0)/d),e=1-(1-k)**3;el.textContent=fmt(from+(to-from)*e);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
-async function pfInit(){let db=null;try{const cu=window.claude&&window.claude.use;db=cu?await cu('db'):null}catch(e){db=null}
-  if(!db){pfShow(false);$('pstart').disabled=true;pfMsg('The practice account saves to your claude.ai account, so it only works in the claude.ai version of this page.');return}
+async function pfInit(){$('pstart').disabled=true;pfMsg('Connecting to your saved data…');const db=await cap('db');$('pstart').disabled=!db;
+  if(!db){pfShow(false);$('pstart').disabled=true;pfMsg(location.hostname.endsWith('github.io')?'The practice account saves to your claude.ai account, so it only works in the claude.ai version of this page.':'Couldn’t connect to your saved data. Make sure you’re signed in to claude.ai, then reload the page.');return}
   PF.db=db;pfMsg('Loading your practice account…');const to=setTimeout(()=>pfMsg('Can’t reach saved data yet. It will load when the connection returns.'),10000);
   try{const s=await db.doc('portfolio/state').get();clearTimeout(to);
     if(!s.exists){if(s.metadata&&s.metadata.fromCache){pfMsg('Couldn’t confirm whether an account exists yet. Try again in a moment.');return}pfShow(false);pfMsg('');planInit();return}
