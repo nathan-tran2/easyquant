@@ -18,9 +18,14 @@
 |---|---|---|---|---|
 | Sit in cash | 4 of 25 | 0 | 3 | −5.2 pts/yr |
 | Stay invested | 6 of 25 | 0 | 3 | −1.5 pts/yr |
-| **Crash shield (default)** | 7 of 25 | 0 | **0** | −0.1 pts/yr (mean +0.2) |
+| Crash shield | 7 of 25 | 0 | 0 | −0.1 pts/yr (mean +0.2) |
+| **Crash shield + volatility brake (default)** | **11 of 25** | 0 | **0** | −0.3 pts/yr (mean +0.5) |
 
 Crash shield only sells when the master predicts a drop **and** the price is below its 200-day average. I tried three versions of the shield on these same markets and kept the best one, so treat its numbers as slightly optimistic.
+
+**Volatility brake.** Each position is scaled by (the stock's normal volatility ÷ its current volatility), capped at 100%. "Normal" uses past data only. I picked it using only 2005–2011, then checked it on 2012 onward. In those held-out years it still cut the worst drop in 20 of 25 markets. With it on, the master had a better Sharpe ratio than buy-and-hold in 14 of 25 markets (up from 8), and a smaller worst drop in 21 (up from 15). Its median worst drop went from −64% to −53%, vs −65% for holding.
+
+**What didn't help:** predicting 5 or 20 days ahead instead of 1. Median AUC stayed about 0.50.
 
 **The humbling part:** a one-line rule ("be out when the price is below its 200-day average") had a shallower worst drop than the master in 20 of 25 markets. The master had the better Sharpe ratio in 15 of 25. Every backtest now shows this rule as a baseline row.
 
