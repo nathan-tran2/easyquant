@@ -186,7 +186,30 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("ff error", e)
 
-    out = {"cal": cal, "tickers": tick, "vix": vixo, "spm": spm, "ff": ff,
+    macro = old.get("macro")
+    try:  # FRED: yield-curve slope (10y minus 3m Treasury) and BAA corporate minus 10y Treasury, daily, forward-filled
+        def fred(sid):
+            raw = urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=60).read().decode()
+            out = {}
+            for r in list(csv.reader(io.StringIO(raw)))[1:]:
+                if len(r) > 1 and r[1] not in (".", ""):
+                    out[r[0]] = float(r[1])
+            return out
+        term, cred = fred("T10Y3M"), fred("BAA10Y")
+        start = max(min(term), min(cred), cal[0])
+        a0 = next(i for i, d in enumerate(cal) if d >= start)
+        last = lambda ser, d: ser[max(k for k in ser if k <= d)] if any(k <= d for k in ser) else None
+        T, C, lt, lc = [], [], last(term, cal[a0]), last(cred, cal[a0])
+        for i in range(a0, len(cal)):
+            lt = term.get(cal[i], lt); lc = cred.get(cal[i], lc)
+            T.append(lt); C.append(lc)
+        if len(T) > 2000:
+            macro = {"s": a0, "term": T, "cred": C}
+        print("fred ok", cal[a0], len(T))
+    except Exception as e:  # noqa: BLE001
+        print("fred error", e)
+
+    out = {"cal": cal, "tickers": tick, "vix": vixo, "spm": spm, "ff": ff, "macro": macro,
            "meta": {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "last_date": cal[-1],
                     "fresh": fresh, "failed": failed,
                     "sources": {k: s["src"] for k, s in series.items()}}}
