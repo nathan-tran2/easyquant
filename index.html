@@ -552,7 +552,7 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}.scrim.on{opacity:1;pointer-events:auto}
 @media(max-width:700px){.ticket{top:auto!important;left:0;width:100%;max-height:90vh;border-radius:22px 22px 0 0!important;transform:translateY(105%);padding-bottom:calc(22px + env(safe-area-inset-bottom))!important}}
 .ptable td.sym{white-space:normal}
-#slcong .ptable td,#slcong .ptable th{white-space:normal;vertical-align:top}.gy td,.gy th{white-space:normal;vertical-align:top}.gy td:first-child{width:30%}@media(max-width:600px){.gy{font-size:13px}.gy td,.gy th{padding:9px 5px}}#slcong .ptable td:first-child{width:40%}#slcong .ptable .fam{display:block}
+#slcong .ptable td,#slcong .ptable th{white-space:normal;vertical-align:top}#riskfc .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}#riskfc .big{font:700 28px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:4px 0}#riskfc .big.neg{color:var(--neg,#ff5c7a)}#riskfc .big.pos{color:var(--pos,#3ee6a0)}.gy td,.gy th{white-space:normal;vertical-align:top}.gy td:first-child{width:30%}@media(max-width:600px){.gy{font-size:13px}.gy td,.gy th{padding:9px 5px}}#slcong .ptable td:first-child{width:40%}#slcong .ptable .fam{display:block}
 @media(max-width:600px){#slcong .ptable{font-size:13px}#slcong .ptable td,#slcong .ptable th{padding:10px 5px}#slcong .ptable td:first-child{width:34%}}
 </style>
 <style>
@@ -643,6 +643,13 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
 </div>
 <div class="view" id="v-risk" data-v="risk"><section class="wrap" id="risk">
   <h2>Risk check: is it worth it?</h2>
+  <div class="panel" id="riskfc" style="margin:18px 0 22px"><h3>Risk forecast: how rough could the next month get?</h3>
+    <p class="small mute" style="margin:0 0 12px">Up or down days are a coin flip. How wild the next month gets is not. This forecast uses recent volatility, the VIX, trend and the last month’s move.</p>
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><label class="small" for="rfk">Market</label><select id="rfk" style="max-width:220px"></select></div>
+    <div id="rfout" style="margin-top:14px"></div>
+    <h4 style="margin:18px 0 6px">Highest risk right now</h4><div id="rflist"></div>
+    <p class="small" style="margin:14px 0 0;color:var(--ink2)"><b>Does it work?</b> Fit on 2005–2014 and graded on 2015–2026, years it never saw. Volatility forecast: R² 0.73, vs. 0.65 from just using today’s volatility. Chance of a 10% drop within a month: AUC 0.75 across all markets, and within single markets it beat chance in 69 of 71 (median AUC 0.60). The riskiest fifth of days had a 10% drop 2.3× as often as average. The live numbers use a model refit on all data through Nov 2026, with each market’s drop chance scaled to its own 10-year history. It’s a risk gauge, not a sell signal: on the site’s backtests, cutting exposure when risk is high reduced losses but cost return after 2015.</p>
+  </div>
   <p class="lede">The math sorts any stock or trade into one of four boxes: good, maybe, OK or no.</p>
   <div class="two" style="margin-top:20px">
     <div class="panel">
@@ -1096,6 +1103,29 @@ function evEquity(ser,e,m,a,b,P,atOpen){const{c,o}=ser,E=[1];let eq=1,prev=P.bas
 const RNAMES={1:['Normal'],2:['Calm','Stressed'],3:['Calm','Normal','Stressed'],4:['Calm','Normal','Choppy','Stressed'],5:['Calm','Quiet','Normal','Choppy','Stressed']};
 const RCOL=k=>{const all=[css('--teal'),'#5aa7a0',css('--gold'),'#d0703c',css('--claret')];return{1:[all[0]],2:[all[0],all[4]],3:[all[0],all[2],all[4]],4:[all[0],all[1],all[3],all[4]],5:all}[k]||all};
 
+
+/* ---------- risk forecast (pooled linear / logistic model, see riskfc.py) ---------- */
+const RISKM={"vol": {"b": -0.2592, "w": [0.1707, 0.09957, 0.63321, 0.01746, 0.18725, -0.68061]}, "drop": {"b": 0.94969, "w": [0.50158, 0.31928, 1.07396, -0.17199, -0.04857, -0.96402]}, "base": 0.1077, "n": 362021, "through": "2026-11-17"};
+function rfNow(k){const T=S.data.tickers[k];if(!T)return null;const c=T.c,d=T.d;let t=c.length-1;while(t>0&&!(c[t]>0))t--;if(t<520)return null;
+  const r=i=>c[i]/c[i-1]-1,sd=(t,w)=>{let m=0;for(let i=t-w+1;i<=t;i++)m+=r(i);m/=w;let s=0;for(let i=t-w+1;i<=t;i++)s+=(r(i)-m)**2;return Math.sqrt(s/(w-1))*Math.sqrt(252)};
+  const X=t=>{let m200=0;for(let i=t-199;i<=t;i++)m200+=c[i];m200/=200;const vx=S.vixMap.get(d[t]);return[Math.log(sd(t,10)),Math.log(sd(t,20)),Math.log(sd(t,60)),vx?Math.log(vx):2.94,c[t]/m200-1,c[t]/c[t-20]-1]};
+  const dot=(m,x)=>m.b+m.w.reduce((s,w,i)=>s+w*x[i],0),P=x=>1/(1+Math.exp(-dot(RISKM.drop,x)));
+  const x=X(t),p=P(x);
+  // calibrate to this market: its own 10-year rate of 10% drops, scaled by how today's model reading compares with its 10-year average reading
+  let hit=0,m=0,ps=0,np=0,all=0,n=0;const s0=Math.max(260,t-2519);
+  for(let i=s0;i+20<=t;i++){let lo=Infinity;for(let j=i+1;j<=i+20;j++)lo=Math.min(lo,c[j]);if(c[i]>0&&isFinite(lo)){m++;if(lo/c[i]-1<-.1)hit++}}
+  for(let i=s0;i<=t;i+=5){const q=P(X(i));if(isFinite(q)){ps+=q;np++}}
+  for(let i=s0;i<=t;i++){const q=r(i);if(isFinite(q)){all+=q*q;n++}}
+  const own=m?hit/m:RISKM.base,rel=np?p/(ps/np):1;
+  return{k,date:d[t],vol:Math.exp(dot(RISKM.vol,x)),norm:Math.sqrt(all/n*252),p:Math.min(.95,Math.max(own,.002)*rel),rel,own}}
+function rfRender(){const k=$('rfk').value,R=rfNow(k),box=$('rfout');if(!R){box.innerHTML='<p class="small mute">Not enough history.</p>';return}
+  const lvl=Math.max(R.rel,R.vol/R.norm),tag=lvl>=1.6?['High','neg']:lvl>=1.1?['Above normal','']:lvl>=.7?['Normal','']:['Calm','pos'];
+  box.innerHTML=`<div class="grid3"><div class="stat"><div class="small mute">Expected volatility, next month</div><div class="big">${(R.vol*100).toFixed(0)}%</div><div class="small mute">its 10-year normal: ${(R.norm*100).toFixed(0)}%</div></div>
+   <div class="stat"><div class="small mute">Chance of a 10% drop within a month</div><div class="big">${R.p<.01?'<1':(R.p*100).toFixed(0)}%</div><div class="small mute">its usual over 10 years: ${R.own<.01?'<1':(R.own*100).toFixed(0)}%</div></div>
+   <div class="stat"><div class="small mute">Risk level</div><div class="big ${tag[1]}">${tag[0]}</div><div class="small mute">as of ${esc(R.date)}</div></div></div>`}
+function rfList(){const lastD=S.data.meta&&S.data.meta.last_date||'',cut=lastD?new Date(new Date(lastD)-30*864e5).toISOString().slice(0,10):'';const L=Object.keys(S.data.tickers).map(rfNow).filter(R=>R&&R.date>=cut).sort((a,b)=>b.p-a.p);
+  $('rflist').innerHTML=`<div class="scroll"><table class="ptable"><thead><tr><th>Market</th><th>10% drop chance</th><th>Expected vol</th></tr></thead><tbody>${L.slice(0,8).map(R=>`<tr><td><b>${esc(R.k)}</b></td><td>${(R.p*100).toFixed(0)}%</td><td>${(R.vol*100).toFixed(0)}%</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:6px 0 0">Calmest right now: ${L.slice(-4).reverse().map(R=>esc(R.k)+' '+(R.p<.01?'<1':(R.p*100).toFixed(0))+'%').join(', ')}.</p>`}
+function rfInit(){const s=$('rfk');if(!s||!S.data)return;s.innerHTML=Object.keys(S.data.tickers).sort().map(k=>`<option${k==='SPY'?' selected':''}>${k}</option>`).join('');s.onchange=rfRender;try{rfRender();rfList()}catch(e){console.error(e)}}
 /* ---------- backtest ---------- */
 /* T-bill rate (Fama-French RF, monthly) spread over ~21 trading days; cash earns it, borrowing pays it + 1%/yr */
 let RFM=null;function rfDay(d){if(!d||!S.data||!S.data.ff)return 0;if(!RFM){RFM={};S.data.ff.d.forEach((m,i)=>RFM[m]=S.data.ff.rf[i]/100);RFM._last=S.data.ff.rf[S.data.ff.rf.length-1]/100}const v=RFM[d.slice(0,7)];return(v??RFM._last)/21}
@@ -2081,7 +2111,7 @@ mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatIn
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
   const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));S.macroMap=new Map();if(S.data.macro){const M=S.data.macro;M.term.forEach((x,i)=>{if(x!=null&&M.cred[i]!=null)S.macroMap.set(S.data.cal[M.s+i],[x,M.cred[i]])})}
   let fo='';for(let y=1871;y<=2016;y+=5)fo+=`<option${y===1986?' selected':''}>${y}</option>`;$('fy').innerHTML=fo;fundsRender();newsRender();
-  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
+  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();rfInit();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
 }
 
 </script>
