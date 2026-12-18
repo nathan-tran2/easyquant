@@ -462,6 +462,7 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
         <label class="chk"><input type="checkbox" id="g_trend" checked> Trend</label>
         <label class="chk"><input type="checkbox" id="g_mkt" checked> Market (vs S&amp;P 500)</label>
         <label class="chk"><input type="checkbox" id="g_fear" checked> Fear (VIX)</label>
+        <label class="chk"><input type="checkbox" id="g_macro"> Macro (rates)</label>
         <label class="chk"><input type="checkbox" id="vb" checked> Volatility brake<button class="q" type="button" data-g="volbrake">?</button></label>
         <label class="chk"><input type="checkbox" id="nov"> Apply adaptive news overlay</label>
       </div>
@@ -948,14 +949,16 @@ const FEATS=[['r1','Return today','mom'],['r2','Return yesterday','mom'],['r3','
  ['v10','10-day volatility','vol'],['v20','20-day volatility','vol'],['v60','60-day volatility','vol'],['vr','Volatility ratio 10/60','vol'],
  ['m20','Gap to 20-day average','trend'],['m50','Gap to 50-day average','trend'],['m200','Gap to 200-day average','trend'],['hi','Distance from 52-week high','trend'],
  ['s20','S&P 500 20-day return','mkt'],['st','S&P 500 vs its 200-day average','mkt'],['beta','Beta to S&P 500 (60d)','mkt'],['rs','Strength vs S&P 500 (60d)','mkt'],
- ['vix','VIX level (log)','fear'],['vx5','VIX 5-day change','fear']];
-const GROUPS={mom:'Momentum',rev:'Mean reversion',vol:'Volatility',trend:'Trend',mkt:'Market',fear:'Fear (VIX)'};
+ ['vix','VIX level (log)','fear'],['vx5','VIX 5-day change','fear'],
+ ['tm','Yield curve: 10y minus 3m Treasury','macro'],['dtm','Yield curve 3-month change','macro'],['cr','Credit spread: BAA minus 10y Treasury','macro'],['dcr','Credit spread 3-month change','macro']];
+const GROUPS={mom:'Momentum',rev:'Mean reversion',vol:'Volatility',trend:'Trend',mkt:'Market',fear:'Fear (VIX)',macro:'Macro (rates)'};
 const FI=Object.fromEntries(FEATS.map((f,i)=>[f[0],i]));
 $('feats').innerHTML=FEATS.map(f=>`<li>${f[1]} <span class="mute small">· ${GROUPS[f[2]]}</span></li>`).join('');
 
 function buildFeatures(ser){
   const{d,c}=ser,n=c.length,ret=new Float64Array(n);for(let i=1;i<n;i++)ret[i]=c[i]/c[i-1]-1;
   const sp=S.spyMap,vm=S.vixMap,sc=d.map(x=>sp.has(x)?sp.get(x):NaN),vx=d.map(x=>vm.has(x)?vm.get(x):NaN);
+  const mm=S.macroMap||new Map(),tmA=d.map(x=>mm.has(x)?mm.get(x)[0]:NaN),crA=d.map(x=>mm.has(x)?mm.get(x)[1]:NaN);
   const sr=sc.map((v,i)=>i?v/sc[i-1]-1:NaN);
   const sd=(a,b)=>{let m=0;for(let k=a;k<=b;k++)m+=ret[k];m/=b-a+1;let s=0;for(let k=a;k<=b;k++)s+=(ret[k]-m)**2;return Math.sqrt(s/(b-a))};
   const ma=(arr,t,w)=>{let s=0;for(let k=t-w+1;k<=t;k++)s+=arr[k];return s/w};
@@ -971,7 +974,8 @@ function buildFeatures(ser){
       v10,v20,v60,v10/(v60||1e-9),
       c[t]/m20-1,c[t]/ma(c,t,50)-1,c[t]/ma(c,t,200)-1,c[t]/hi-1,
       sc[t]/sc[t-20]-1,sc[t]/ma(sc,t,200)-1,vy?cov/vy:NaN,(c[t]/c[t-60]-1)-(sc[t]/sc[t-60]-1),
-      Math.log(vx[t]),Math.log(vx[t]/vx[t-5])];
+      Math.log(vx[t]),Math.log(vx[t]/vx[t-5]),
+      tmA[t-1],tmA[t-1]-tmA[t-64],crA[t-1],crA[t-1]-crA[t-64]];  // macro: lagged a day (FRED posts next morning)
     rows.push({t,a});
   }
   return{ret,rows};
@@ -1099,7 +1103,7 @@ async function run(){
   const btn=$('run');btn.disabled=true;$('prog').classList.add('on');$('progbar').style.width='0%';const o=opts(),ser=getSeries();
   const{ret,rows:all}=buildFeatures(ser);const n=ser.c.length;
   const cover=g=>{const ix=FEATS.map((f,i)=>f[2]===g?i:-1).filter(i=>i>=0);return all.filter(r=>ix.every(i=>isFinite(r.a[i]))).length/all.length};
-  const dropped=[];const groups=o.groups.filter(g=>{if((g==='mkt'||g==='fear')&&cover(g)<.97){dropped.push(GROUPS[g]);return false}return true});
+  const dropped=[];const groups=o.groups.filter(g=>{if((g==='mkt'||g==='fear'||g==='macro')&&cover(g)<.97){dropped.push(GROUPS[g]);return false}return true});
   if(!groups.length){$('status').textContent='Pick at least one factor group with data for this ticker.';btn.disabled=false;return}
   const idx=FEATS.map((f,i)=>groups.includes(f[2])?i:-1).filter(i=>i>=0);
   const rows=all.filter(r=>r.t+o.hz<n&&idx.every(i=>isFinite(r.a[i]))).map(r=>({t:r.t,a:r.a,f:idx.map(i=>r.a[i]),y:ser.c[r.t+o.hz]/ser.c[r.t]-1,nx:ret[r.t+1],rf:rfDay(ser.d[r.t+1]||ser.d[r.t])}));
@@ -2073,7 +2077,7 @@ function slidesInit(){const tr=$('strack'),dots=$('sdots'),wrap=$('slides');if(!
 mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatInit();motionInit();whenData(()=>{if(document.querySelector('.ptab.on[data-p=momentum]'))xsRender();if(document.querySelector('.ptab.on[data-p=playbook]'))qpRender();if(document.querySelector('.ptab.on[data-p=signals]'))slLoad()});
 (async()=>{try{$('status').textContent='Loading price history…';const r=await fetch('data.json');S.data=await r.json();
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
-  const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));
+  const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));S.macroMap=new Map();if(S.data.macro){const M=S.data.macro;M.term.forEach((x,i)=>{if(x!=null&&M.cred[i]!=null)S.macroMap.set(S.data.cal[M.s+i],[x,M.cred[i]])})}
   let fo='';for(let y=1871;y<=2016;y+=5)fo+=`<option${y===1986?' selected':''}>${y}</option>`;$('fy').innerHTML=fo;fundsRender();newsRender();
   try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
 }
