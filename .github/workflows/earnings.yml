@@ -1,0 +1,23 @@
+name: Earnings dates (SEC)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  earnings:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python earnings.py
+      - name: Commit earnings.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase
+          git add earnings.json
+          git commit -m "Earnings dates $(date -u +%F)" || echo "no changes"
+          git push
