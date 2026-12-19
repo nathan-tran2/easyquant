@@ -552,7 +552,7 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}.scrim.on{opacity:1;pointer-events:auto}
 @media(max-width:700px){.ticket{top:auto!important;left:0;width:100%;max-height:90vh;border-radius:22px 22px 0 0!important;transform:translateY(105%);padding-bottom:calc(22px + env(safe-area-inset-bottom))!important}}
 .ptable td.sym{white-space:normal}
-#slcong .ptable td,#slcong .ptable th{white-space:normal;vertical-align:top}#riskfc .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}#riskfc .big{font:700 28px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:4px 0}#riskfc .big.neg{color:var(--neg,#ff5c7a)}#riskfc .big.pos{color:var(--pos,#3ee6a0)}.gy td,.gy th{white-space:normal;vertical-align:top}.gy td:first-child{width:30%}@media(max-width:600px){.gy{font-size:13px}.gy td,.gy th{padding:9px 5px}}#slcong .ptable td:first-child{width:40%}#slcong .ptable .fam{display:block}
+#slcong .ptable td,#slcong .ptable th{white-space:normal;vertical-align:top}#riskfc .stat,#stress .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}#riskfc .big,#stress .big{font:700 28px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:4px 0}#riskfc .big.neg{color:var(--neg,#ff5c7a)}#riskfc .big.pos{color:var(--pos,#3ee6a0)}.gy td,.gy th{white-space:normal;vertical-align:top}.gy td:first-child{width:30%}@media(max-width:600px){.gy{font-size:13px}.gy td,.gy th{padding:9px 5px}}#slcong .ptable td:first-child{width:40%}#slcong .ptable .fam{display:block}
 @media(max-width:600px){#slcong .ptable{font-size:13px}#slcong .ptable td,#slcong .ptable th{padding:10px 5px}#slcong .ptable td:first-child{width:34%}}
 </style>
 <style>
@@ -650,11 +650,12 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
     <h4 style="margin:18px 0 6px">Highest risk right now</h4><div id="rflist"></div>
     <p class="small" style="margin:14px 0 0;color:var(--ink2)"><b>Does it work?</b> Fit on 2005–2014 and graded on 2015–2026, years it never saw. Volatility forecast: R² 0.73, vs. 0.65 from just using today’s volatility and 0.70 from HAR, the standard textbook model (about 11% less error than HAR, 90% range 3–17%). Chance of a 10% drop within a month: AUC 0.75 across all markets, and within single markets it beat chance in 69 of 71 (median AUC 0.60). The riskiest fifth of days had a 10% drop 2.3× as often as average. The live numbers use a model refit on all data through Nov 2026, with each market’s drop chance scaled to its own 10-year history. It’s a risk gauge, not a sell signal: on the site’s backtests, cutting exposure when risk is high reduced losses but cost return after 2015.</p>
   </div>
-  <div class="panel" id="stress" style="margin:0 0 22px"><h3>Stress test: how would a mix have done in real crashes?</h3>
+  <div class="panel" id="stress" style="margin:0 0 22px"><h3>Stress test and X-ray: how would a mix have done in real crashes?</h3>
     <p class="small mute" style="margin:0 0 12px">Type tickers and weights, or pick a preset. Weights are reset to target every month.</p>
     <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><input id="stw" type="text" value="SPY 60, IEF 40" aria-label="Tickers and weights" style="flex:1;min-width:220px">
       <button class="btn ghost" data-st="SPY 100">S&amp;P 500</button><button class="btn ghost" data-st="SPY 60, IEF 40">60/40</button><button class="btn ghost" data-st="QQQ 100">Nasdaq 100</button><button class="btn ghost" data-st="SPY 25, TLT 25, GLD 25, SHY 25">Permanent</button></div>
     <div id="stout" style="margin-top:14px"></div>
+    <div id="xrout"></div>
   </div>
   <p class="lede">The math sorts any stock or trade into one of four boxes: good, maybe, OK or no.</p>
   <div class="two" style="margin-top:20px">
@@ -1142,10 +1143,26 @@ function stPath(w,from){const ks=Object.keys(w),T=ks.map(k=>S.data.tickers[k]),i
 function stEval(w,a,b){const P=stPath(w,a);if(!P||P[0][0]>a)return null;let pk=1,lo=1,ld=a;for(const[d,v]of P){if(d>b)break;pk=Math.max(pk,v);if(v/pk<lo){lo=v/pk;ld=d}}
   let back=null;const pk0=Math.max(...P.filter(([d])=>d<=ld).map(x=>x[1]));for(const[d,v]of P)if(d>ld&&v>=pk0){back=d;break}
   const mo=back?Math.round((new Date(back)-new Date(ld))/2.63e9):null;return{drop:lo-1,low:ld,back,mo}}
-function stRender(){const w=stParse($('stw').value),box=$('stout');if(!w){box.innerHTML='<p class="small mute">Type something like “SPY 60, IEF 40”. Tickers must be in the site’s data.</p>';return}
+function stRender(){const w=stParse($('stw').value),box=$('stout');try{xrRender(w||{})}catch(e){console.error(e)}if(!w){box.innerHTML='<p class="small mute">Type something like “SPY 60, IEF 40”. Tickers must be in the site’s data.</p>';return}
   const rows=CRASHES.map(([n,a,b])=>({n,a,b,m:stEval(w,a,b),s:stEval({SPY:1},a,b)}));
   box.innerHTML=`<div class="scroll"><table class="ptable gy"><thead><tr><th>Crash</th><th>Your mix</th><th>Back to even</th><th>S&amp;P 500</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.n)}</b><span class="fam">${esc(r.a)} to ${esc(r.b)}</span></td><td class="${r.m&&r.s?(r.m.drop<r.s.drop-.01?'neg':r.m.drop>r.s.drop+.01?'pos':''):''}">${r.m?(r.m.drop*100).toFixed(0)+'%':'no data yet'}</td><td>${r.m?(r.m.back?(r.m.mo<1?'under a month':r.m.mo+(r.m.mo===1?' month':' months')):'not yet'):'–'}</td><td>${r.s?(r.s.drop*100).toFixed(0)+'%':'–'}</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:6px 0 0">Worst drop from the mix’s high, prices with dividends. “Back to even” counts from the bottom until the mix regained its earlier high. Mix: ${Object.entries(w).map(([k,v])=>esc(k)+' '+Math.round(v*100)+'%').join(', ')}.</p>`}
 function stInit(){const i=$('stw');if(!i)return;i.oninput=()=>{clearTimeout(i._t);i._t=setTimeout(stRender,300)};document.querySelectorAll('#stress [data-st]').forEach(b=>b.onclick=()=>{i.value=b.dataset.st;stRender()});try{stRender()}catch(e){console.error(e)}}
+
+/* ---------- portfolio X-ray: last year's risk of the same mix ---------- */
+function xrRender(w){const box=$('xrout');if(!box)return;const ks=Object.keys(w);if(!ks.length){box.innerHTML='';return}
+  const maps=ks.map(k=>{const t=S.data.tickers[k],m=new Map();t.d.forEach((d,i)=>{if(t.c[i]>0)m.set(d,t.c[i])});return m});
+  const all=S.data.tickers[ks[0]].d.filter(d=>maps.every(m=>m.has(d))).slice(-253);if(all.length<120){box.innerHTML='<p class="small mute">Not enough shared history for an X-ray.</p>';return}
+  const R=ks.map((k,j)=>all.slice(1).map((d,i)=>maps[j].get(d)/maps[j].get(all[i])-1)),T=R[0].length,mu=R.map(r=>r.reduce((a,b)=>a+b,0)/T);
+  const C=ks.map((_,a)=>ks.map((_,b)=>R[a].reduce((s,x,i)=>s+(x-mu[a])*(R[b][i]-mu[b]),0)/(T-1)*252));
+  const wv=ks.map(k=>w[k]),Cw=C.map(r=>r.reduce((s,v,b)=>s+v*wv[b],0)),var_=wv.reduce((s,x,i)=>s+x*Cw[i],0),vol=Math.sqrt(var_);
+  const rc=wv.map((x,i)=>x*Cw[i]/var_),sd=ks.map((_,i)=>Math.sqrt(C[i][i]));let cs=0,cn=0;for(let a=0;a<ks.length;a++)for(let b=a+1;b<ks.length;b++){cs+=C[a][b]/(sd[a]*sd[b]);cn++}
+  const top=ks.map((k,i)=>[k,wv[i],rc[i],sd[i]]).sort((a,b)=>b[2]-a[2]),eff=1/wv.reduce((s,x)=>s+x*x,0);
+  const big=[...top].sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]))[0];const warn=cn&&cs/cn>.8?'These holdings move almost in lockstep, so they diversify each other very little.':big[2]-big[1]>.2?`${esc(big[0])} drives ${Math.round(big[2]*100)}% of this mix’s swings, though it’s only ${Math.round(big[1]*100)}% of the money.`:'No single holding dominates the risk.';
+  box.innerHTML=`<h4 style="margin:18px 0 6px">X-ray: where the risk comes from (last 12 months)</h4><div class="grid3"><div class="stat"><div class="small mute">Expected swing, per year</div><div class="big">${(vol*100).toFixed(0)}%</div><div class="small mute">S&amp;P 500 alone: ${(()=>{const t=S.data.tickers.SPY;const c=t.c.filter(x=>x>0).slice(-253);let s=0,m=0;const r=c.slice(1).map((x,i)=>x/c[i]-1);m=r.reduce((a,b)=>a+b,0)/r.length;r.forEach(x=>s+=(x-m)**2);return(Math.sqrt(s/(r.length-1)*252)*100).toFixed(0)})()}%</div></div>
+   <div class="stat"><div class="small mute">Average correlation between holdings</div><div class="big">${cn?(cs/cn).toFixed(2):'–'}</div><div class="small mute">1 = move together, 0 = unrelated</div></div>
+   <div class="stat"><div class="small mute">Effective number of holdings</div><div class="big">${eff.toFixed(1)}</div><div class="small mute">by weight, out of ${ks.length}</div></div></div>
+   <div class="scroll" style="margin-top:12px"><table class="ptable gy"><thead><tr><th>Holding</th><th>Share of money</th><th>Share of risk</th><th>Its own swing</th></tr></thead><tbody>${top.map(([k,x,r,s])=>`<tr><td><b>${esc(k)}</b></td><td>${Math.round(x*100)}%</td><td class="${r>x+.1?'neg':''}">${Math.round(r*100)}%</td><td>${(s*100).toFixed(0)}%</td></tr>`).join('')}</tbody></table></div>
+   <p class="small" style="margin:8px 0 0;color:var(--ink2)">${warn}</p>`}
 /* ---------- backtest ---------- */
 /* T-bill rate (Fama-French RF, monthly) spread over ~21 trading days; cash earns it, borrowing pays it + 1%/yr */
 let RFM=null;function rfDay(d){if(!d||!S.data||!S.data.ff)return 0;if(!RFM){RFM={};S.data.ff.d.forEach((m,i)=>RFM[m]=S.data.ff.rf[i]/100);RFM._last=S.data.ff.rf[S.data.ff.rf.length-1]/100}const v=RFM[d.slice(0,7)];return(v??RFM._last)/21}
