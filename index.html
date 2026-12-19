@@ -648,7 +648,13 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
     <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><label class="small" for="rfk">Market</label><select id="rfk" style="max-width:220px"></select></div>
     <div id="rfout" style="margin-top:14px"></div>
     <h4 style="margin:18px 0 6px">Highest risk right now</h4><div id="rflist"></div>
-    <p class="small" style="margin:14px 0 0;color:var(--ink2)"><b>Does it work?</b> Fit on 2005–2014 and graded on 2015–2026, years it never saw. Volatility forecast: R² 0.73, vs. 0.65 from just using today’s volatility. Chance of a 10% drop within a month: AUC 0.75 across all markets, and within single markets it beat chance in 69 of 71 (median AUC 0.60). The riskiest fifth of days had a 10% drop 2.3× as often as average. The live numbers use a model refit on all data through Nov 2026, with each market’s drop chance scaled to its own 10-year history. It’s a risk gauge, not a sell signal: on the site’s backtests, cutting exposure when risk is high reduced losses but cost return after 2015.</p>
+    <p class="small" style="margin:14px 0 0;color:var(--ink2)"><b>Does it work?</b> Fit on 2005–2014 and graded on 2015–2026, years it never saw. Volatility forecast: R² 0.73, vs. 0.65 from just using today’s volatility and 0.70 from HAR, the standard textbook model (about 11% less error than HAR, 90% range 3–17%). Chance of a 10% drop within a month: AUC 0.75 across all markets, and within single markets it beat chance in 69 of 71 (median AUC 0.60). The riskiest fifth of days had a 10% drop 2.3× as often as average. The live numbers use a model refit on all data through Nov 2026, with each market’s drop chance scaled to its own 10-year history. It’s a risk gauge, not a sell signal: on the site’s backtests, cutting exposure when risk is high reduced losses but cost return after 2015.</p>
+  </div>
+  <div class="panel" id="stress" style="margin:0 0 22px"><h3>Stress test: how would a mix have done in real crashes?</h3>
+    <p class="small mute" style="margin:0 0 12px">Type tickers and weights, or pick a preset. Weights are reset to target every month.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><input id="stw" type="text" value="SPY 60, IEF 40" aria-label="Tickers and weights" style="flex:1;min-width:220px">
+      <button class="btn ghost" data-st="SPY 100">S&amp;P 500</button><button class="btn ghost" data-st="SPY 60, IEF 40">60/40</button><button class="btn ghost" data-st="QQQ 100">Nasdaq 100</button><button class="btn ghost" data-st="SPY 25, TLT 25, GLD 25, SHY 25">Permanent</button></div>
+    <div id="stout" style="margin-top:14px"></div>
   </div>
   <p class="lede">The math sorts any stock or trade into one of four boxes: good, maybe, OK or no.</p>
   <div class="two" style="margin-top:20px">
@@ -1126,6 +1132,20 @@ function rfRender(){const k=$('rfk').value,R=rfNow(k),box=$('rfout');if(!R){box.
 function rfList(){const lastD=S.data.meta&&S.data.meta.last_date||'',cut=lastD?new Date(new Date(lastD)-30*864e5).toISOString().slice(0,10):'';const L=Object.keys(S.data.tickers).map(rfNow).filter(R=>R&&R.date>=cut).sort((a,b)=>b.p-a.p);
   $('rflist').innerHTML=`<div class="scroll"><table class="ptable"><thead><tr><th>Market</th><th>10% drop chance</th><th>Expected vol</th></tr></thead><tbody>${L.slice(0,8).map(R=>`<tr><td><b>${esc(R.k)}</b></td><td>${(R.p*100).toFixed(0)}%</td><td>${(R.vol*100).toFixed(0)}%</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:6px 0 0">Calmest right now: ${L.slice(-4).reverse().map(R=>esc(R.k)+' '+(R.p<.01?'<1':(R.p*100).toFixed(0))+'%').join(', ')}.</p>`}
 function rfInit(){const s=$('rfk');if(!s||!S.data)return;s.innerHTML=Object.keys(S.data.tickers).sort().map(k=>`<option${k==='SPY'?' selected':''}>${k}</option>`).join('');s.onchange=rfRender;try{rfRender();rfList()}catch(e){console.error(e)}}
+
+/* ---------- stress test: a fixed mix through real crashes, rebalanced monthly ---------- */
+const CRASHES=[['2008 financial crisis','2007-10-09','2009-03-09'],['2011 debt-ceiling scare','2011-04-29','2011-10-03'],['2018 Q4 selloff','2018-09-20','2018-12-24'],['COVID crash','2020-02-19','2020-03-23'],['2022 rate shock','2022-01-03','2022-10-12']];
+function stParse(s){const o={};let tot=0;String(s).toUpperCase().split(/[,;\n]+/).forEach(x=>{const m=x.trim().match(/^([A-Z.]+)\s*[: ]\s*([\d.]+)%?$/);if(m&&S.data.tickers[m[1]]){o[m[1]]=(o[m[1]]||0)+ +m[2];tot+=+m[2]}});if(!tot)return null;for(const k in o)o[k]/=tot;return o}
+function stPath(w,from){const ks=Object.keys(w),T=ks.map(k=>S.data.tickers[k]),idx=ks.map(()=>new Map());T.forEach((t,j)=>t.d.forEach((d,i)=>{if(t.c[i]>0)idx[j].set(d,t.c[i])}));
+  const days=T[0].d.filter(d=>d>=from&&idx.every(m=>m.has(d)));if(days.length<2)return null;let v=1,cur=ks.map(k=>w[k]);const out=[[days[0],1]];
+  for(let i=1;i<days.length;i++){if(days[i].slice(0,7)!==days[i-1].slice(0,7))cur=ks.map(k=>w[k]*v);let nv=0;cur=cur.map((x,j)=>{const y=x*idx[j].get(days[i])/idx[j].get(days[i-1]);nv+=y;return y});v=nv;out.push([days[i],v])}return out}
+function stEval(w,a,b){const P=stPath(w,a);if(!P||P[0][0]>a)return null;let pk=1,lo=1,ld=a;for(const[d,v]of P){if(d>b)break;pk=Math.max(pk,v);if(v/pk<lo){lo=v/pk;ld=d}}
+  let back=null;const pk0=Math.max(...P.filter(([d])=>d<=ld).map(x=>x[1]));for(const[d,v]of P)if(d>ld&&v>=pk0){back=d;break}
+  const mo=back?Math.round((new Date(back)-new Date(ld))/2.63e9):null;return{drop:lo-1,low:ld,back,mo}}
+function stRender(){const w=stParse($('stw').value),box=$('stout');if(!w){box.innerHTML='<p class="small mute">Type something like “SPY 60, IEF 40”. Tickers must be in the site’s data.</p>';return}
+  const rows=CRASHES.map(([n,a,b])=>({n,a,b,m:stEval(w,a,b),s:stEval({SPY:1},a,b)}));
+  box.innerHTML=`<div class="scroll"><table class="ptable gy"><thead><tr><th>Crash</th><th>Your mix</th><th>Back to even</th><th>S&amp;P 500</th></tr></thead><tbody>${rows.map(r=>`<tr><td><b>${esc(r.n)}</b><span class="fam">${esc(r.a)} to ${esc(r.b)}</span></td><td class="${r.m&&r.s?(r.m.drop<r.s.drop-.01?'neg':r.m.drop>r.s.drop+.01?'pos':''):''}">${r.m?(r.m.drop*100).toFixed(0)+'%':'no data yet'}</td><td>${r.m?(r.m.back?(r.m.mo<1?'under a month':r.m.mo+(r.m.mo===1?' month':' months')):'not yet'):'–'}</td><td>${r.s?(r.s.drop*100).toFixed(0)+'%':'–'}</td></tr>`).join('')}</tbody></table></div><p class="small mute" style="margin:6px 0 0">Worst drop from the mix’s high, prices with dividends. “Back to even” counts from the bottom until the mix regained its earlier high. Mix: ${Object.entries(w).map(([k,v])=>esc(k)+' '+Math.round(v*100)+'%').join(', ')}.</p>`}
+function stInit(){const i=$('stw');if(!i)return;i.oninput=()=>{clearTimeout(i._t);i._t=setTimeout(stRender,300)};document.querySelectorAll('#stress [data-st]').forEach(b=>b.onclick=()=>{i.value=b.dataset.st;stRender()});try{stRender()}catch(e){console.error(e)}}
 /* ---------- backtest ---------- */
 /* T-bill rate (Fama-French RF, monthly) spread over ~21 trading days; cash earns it, borrowing pays it + 1%/yr */
 let RFM=null;function rfDay(d){if(!d||!S.data||!S.data.ff)return 0;if(!RFM){RFM={};S.data.ff.d.forEach((m,i)=>RFM[m]=S.data.ff.rf[i]/100);RFM._last=S.data.ff.rf[S.data.ff.rf.length-1]/100}const v=RFM[d.slice(0,7)];return(v??RFM._last)/21}
@@ -2126,7 +2146,7 @@ mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatIn
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
   const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));S.macroMap=new Map();if(S.data.macro){const M=S.data.macro;M.term.forEach((x,i)=>{if(x!=null&&M.cred[i]!=null)S.macroMap.set(S.data.cal[M.s+i],[x,M.cred[i]])})}
   let fo='';for(let y=1871;y<=2016;y+=5)fo+=`<option${y===1986?' selected':''}>${y}</option>`;$('fy').innerHTML=fo;fundsRender();newsRender();
-  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();rfInit();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
+  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();rfInit();stInit();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
 }
 
 </script>
