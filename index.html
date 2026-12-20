@@ -429,6 +429,8 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
   <h1><span class="ln"><span>14 models vs.</span></span><br><span class="ln"><span class="gt">doing nothing.</span></span></h1>
   <p id="headline">Loading price history…</p>
   <p class="lede" id="dek">Pick a stock. Twelve models and a master model learn from the past, then trade years they’ve never seen.</p>
+  <nav class="starthere" aria-label="Start here"><span class="small mute">New to investing? Start here:</span>
+    <a href="#risk" data-go="mist">1. The mistakes that cost the most</a><a href="#risk" data-go="stress">2. Stress-test your mix</a><a href="#risk" data-go="riskfc">3. How risky is it right now?</a><a href="#portfolio" data-go="">4. Practice with fake money</a></nav>
   <div class="h3d"><canvas id="hbg" aria-hidden="true"></canvas><div class="hint3d" id="hint3d"></div></div>
   <form class="quick" id="ctl">
     <label>Stock or fund<select id="tk"></select></label>
@@ -552,7 +554,7 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:55}.scrim.on{opacity:1;pointer-events:auto}
 @media(max-width:700px){.ticket{top:auto!important;left:0;width:100%;max-height:90vh;border-radius:22px 22px 0 0!important;transform:translateY(105%);padding-bottom:calc(22px + env(safe-area-inset-bottom))!important}}
 .ptable td.sym{white-space:normal}
-#slcong .ptable td,#slcong .ptable th{white-space:normal;vertical-align:top}#riskfc .stat,#stress .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}#riskfc .big,#stress .big{font:700 28px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:4px 0}#riskfc .big.neg{color:var(--neg,#ff5c7a)}#riskfc .big.pos{color:var(--pos,#3ee6a0)}.gy td,.gy th{white-space:normal;vertical-align:top}.gy td:first-child{width:30%}@media(max-width:600px){.gy{font-size:13px}.gy td,.gy th{padding:9px 5px}}#slcong .ptable td:first-child{width:40%}#slcong .ptable .fam{display:block}
+#slcong .ptable td,#slcong .ptable th{white-space:normal;vertical-align:top}#riskfc .stat,#stress .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}#riskfc .big,#stress .big{font:700 28px/1.15 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:4px 0}#riskfc .big.neg{color:var(--neg,#ff5c7a)}#riskfc .big.pos{color:var(--pos,#3ee6a0)}.starthere{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0 4px}.starthere a{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;background:var(--bg2)}.starthere a:hover{border-color:var(--teal)}.gy td,.gy th{white-space:normal;vertical-align:top}.gy td:first-child{width:30%}@media(max-width:600px){.gy{font-size:13px}.gy td,.gy th{padding:9px 5px}}#slcong .ptable td:first-child{width:40%}#slcong .ptable .fam{display:block}
 @media(max-width:600px){#slcong .ptable{font-size:13px}#slcong .ptable td,#slcong .ptable th{padding:10px 5px}#slcong .ptable td:first-child{width:34%}}
 </style>
 <style>
@@ -2189,7 +2191,7 @@ mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatIn
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
   const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));S.macroMap=new Map();if(S.data.macro){const M=S.data.macro;M.term.forEach((x,i)=>{if(x!=null&&M.cred[i]!=null)S.macroMap.set(S.data.cal[M.s+i],[x,M.cred[i]])})}
   let fo='';for(let y=1871;y<=2016;y+=5)fo+=`<option${y===1986?' selected':''}>${y}</option>`;$('fy').innerHTML=fo;fundsRender();newsRender();
-  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();rfInit();stInit();miInit();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
+  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();rfInit();stInit();miInit();document.querySelectorAll('.starthere [data-go]').forEach(x=>x.addEventListener('click',()=>{const id=x.dataset.go;if(id)setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})},350)}));window.__t={S,stEval,stParse,stRender,rfNow,miRender,minvarW,MV8,$};$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
 }
 
 </script>
