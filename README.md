@@ -79,6 +79,17 @@ Daily data starts in 1993, when SPY launched. Markets before then (decimal prici
 - **Attention (Wikipedia page views).** Weekly views for 50 companies since July 2015 (`attention.json`). Each month, the most-searched third (vs its own past year) vs the least-searched third, 2016–2026: −1.9 pts/yr, t = −0.38. No reliable signal. By the time a company is trending, the price has usually already moved.
 - **Congress trades (`congress.py`, monthly workflow).** 5,352 Senate stock trades from periodic transaction reports, 2012–2020 (senate-stock-watcher-data), scored as calendar-time portfolios vs SPY so overlapping trades aren't double-counted (checked against random prices: |t| ≤ 1.3). Senators' own buys at 60 days: −1.8 pts/yr, t = −0.53. Copying them 45 days later: −0.5, t = −0.14. Big buys only: no consistent sign. Stocks they sold lagged by 5.7 pts/yr, t = 1.32. Nothing significant. Recent House/Senate filings come from LuxAlgo's open dataset with links to the official PDFs.
 
+## Risk tools (what actually works)
+- **Risk forecast** (Risk check): next-month volatility and the chance of a 10% drop for any market, from a pooled linear/logistic model on recent volatility, the VIX, trend and the last month's move. Fit on 2005-2014 and graded on 2015-2026: volatility R² 0.73 (just using today's volatility: 0.65; HAR, the textbook model: 0.70, about 11% less error, 90% CI 3-17%); 10%-drop AUC 0.75 pooled, 0.60 median within single markets (better than chance in 69 of 71). It's a risk gauge, not a timing signal: sizing positions by it did no better than the plain volatility brake.
+- **Stress test**: any mix of tickers and weights (monthly rebalance) through 2008, 2011, Q4 2018, COVID and 2022: worst drop and months back to even, next to the S&P 500.
+- **Portfolio X-ray**: last-12-month expected swing, average correlation, effective number of holdings, and each holding's share of money vs. share of risk.
+- **The mistakes that cost beginners the most**: staying invested vs. missing the 5/10/20 best days vs. selling after a 10/20/30% drop and buying back only past the old high (SPY from 2000: $80,015 vs. $34,735 vs. $34,196).
+- **Fair baseline**: the scoreboard compares the master to holding the same average exposure with the rest in T-bills. After 2015 that plain mix earned 0.7 pts/yr more; the timing only made the worst drop about 4 points smaller.
+- **Frozen live test**: the rules were frozen on Dec 18, 2026. The scoreboard tracks results only on days after that, the one test nothing here could have been tuned on.
+- **Minimum-variance mix** (Quant playbook): 8 asset classes, Ledoit-Wolf covariance, long-only, max 35% each. Better risk-adjusted return than equal weight in both periods, lower return.
+- **Idea graveyard** (Signal lab): every idea tested, with its 2005-2014 and 2015-2026 results.
+- Accessibility: WCAG 2 AA checks (axe-core) pass in every view at desktop and phone widths; visible keyboard focus everywhere.
+
 ## Cash, leverage and the boost that failed
 - Money not in the market earns the T-bill rate (Fama-French RF). Borrowing above 100% pays T-bill + 1%/yr. Sharpe ratios are excess over T-bills. This added about 0.25 pts/yr to the master; it now beats holding in 26 of 79 markets (median -0.27 pts/yr).
 - A volatility-managed boost (hold up to 1.25-2x in calm stretches) beat holding in 17 of 17 broad index funds in 2005-2014 and 0 of 20 in 2015-2026. Rejected.
