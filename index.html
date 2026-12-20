@@ -657,6 +657,11 @@ b.pos{color:var(--green)}b.neg{color:var(--claret)}
     <div id="stout" style="margin-top:14px"></div>
     <div id="xrout"></div>
   </div>
+  <div class="panel" id="mist" style="margin:0 0 22px"><h3>The mistakes that cost beginners the most</h3>
+    <p class="small mute" style="margin:0 0 12px">No model on this site beat simply holding. These habits lose far more than any model could win. Real prices with dividends; money in cash earns the T-bill rate.</p>
+    <div class="row" style="gap:10px;align-items:center;flex-wrap:wrap"><label class="small" for="mik">Market</label><select id="mik" style="max-width:160px"></select><label class="small" for="miy">Start</label><select id="miy" style="max-width:120px"><option>2000</option><option selected>2005</option><option>2010</option><option>2015</option><option>2020</option></select></div>
+    <div id="miout" style="margin-top:14px"></div>
+  </div>
   <p class="lede">The math sorts any stock or trade into one of four boxes: good, maybe, OK or no.</p>
   <div class="two" style="margin-top:20px">
     <div class="panel">
@@ -1171,6 +1176,19 @@ function liveRender(){const R=S.res,el=$('sblive');if(!R||!el)return;const rows=
   if(f<0||f>=N){el.innerHTML=`<b>Live test:</b> the rules were frozen on Dec 18, 2026. No new trading days yet; every day after that is a real out-of-sample result.`;return}
   const days=N-f,a=sel.E[N]/sel.E[f]-1,b=bh.E[N]/bh.E[f]-1;
   el.innerHTML=`<b>Live since the rules were frozen (Dec 18, 2026):</b> ${esc(sel.name)} ${(a*100>=0?'+':'')+(a*100).toFixed(1)}% vs. buy-and-hold ${(b*100>=0?'+':'')+(b*100).toFixed(1)}% over ${days} trading day${days===1?'':'s'}. Too short to mean anything yet; it’s the only test the model can’t have been tuned on.`}
+
+/* ---------- the cost of common mistakes: missing the best days, panic selling ---------- */
+function miRender(){const k=$('mik').value,y=$('miy').value,T=S.data.tickers[k],box=$('miout');if(!T)return;
+  const d=[],c=[];T.d.forEach((x,i)=>{if(x>=y+'-01-01'&&T.c[i]>0){d.push(x);c.push(T.c[i])}});if(c.length<300){box.innerHTML='<p class="small mute">Not enough history from that year.</p>';return}
+  const r=c.slice(1).map((x,i)=>x/c[i]-1),rf=d.slice(1).map(x=>rfDay(x)),hold=r.reduce((v,x)=>v*(1+x),1);
+  const best=r.map((x,i)=>[x,i]).sort((a,b)=>b[0]-a[0]),miss=n=>{const s=new Set(best.slice(0,n).map(x=>x[1]));return r.reduce((v,x,i)=>v*(1+(s.has(i)?rf[i]:x)),1)};
+  const panic=X=>{let v=1,pk=c[0],inm=true,spk=0,n=0;for(let i=1;i<c.length;i++){v*=1+(inm?r[i-1]:rf[i-1]);if(inm){pk=Math.max(pk,c[i]);if(c[i]/pk-1<=-X){inm=false;spk=pk;n++}}else if(c[i]>=spk){inm=true;pk=c[i]}}return[v,n]};
+  const $$=v=>'$'+Math.round(1e4*v).toLocaleString(),yrs=(r.length/252).toFixed(0);
+  const rows=[['Stayed invested the whole time',hold,''],['Missed the 5 best days',miss(5),'sat in cash on those days'],['Missed the 10 best days',miss(10),''],['Missed the 20 best days',miss(20),''],
+    ...[.1,.2,.3].map(X=>{const[v,n]=panic(X);return[`Sold after a ${X*100}% drop`,v,`bought back only once it passed the old high; sold ${n} time${n===1?'':'s'}`]})];
+  box.innerHTML=`<div class="scroll"><table class="ptable gy"><thead><tr><th>$10,000 in ${esc(k)} from ${esc(y)}, ${yrs} years</th><th>Ended with</th><th>vs. staying invested</th></tr></thead><tbody>${rows.map(([n,v,s],i)=>`<tr><td><b>${esc(n)}</b>${s?`<span class="fam">${esc(s)}</span>`:''}</td><td>${$$(v)}</td><td class="${i&&v<hold?'neg':''}">${i?((v/hold-1)*100).toFixed(0)+'%':'–'}</td></tr>`).join('')}</tbody></table></div>
+   <p class="small" style="margin:8px 0 0;color:var(--ink2)">The best days usually come right after the worst ones, often in the same week, so people who sell in a panic tend to miss them. Nobody can reliably dodge the bad days and keep the good ones; the site’s 14 models couldn’t either.</p>`}
+function miInit(){const s=$('mik');if(!s||!S.data)return;s.innerHTML=Object.keys(S.data.tickers).sort().map(k=>`<option${k==='SPY'?' selected':''}>${k}</option>`).join('');s.onchange=miRender;$('miy').onchange=miRender;try{miRender()}catch(e){console.error(e)}}
 /* ---------- backtest ---------- */
 /* T-bill rate (Fama-French RF, monthly) spread over ~21 trading days; cash earns it, borrowing pays it + 1%/yr */
 let RFM=null;function rfDay(d){if(!d||!S.data||!S.data.ff)return 0;if(!RFM){RFM={};S.data.ff.d.forEach((m,i)=>RFM[m]=S.data.ff.rf[i]/100);RFM._last=S.data.ff.rf[S.data.ff.rf.length-1]/100}const v=RFM[d.slice(0,7)];return(v??RFM._last)/21}
@@ -2171,7 +2189,7 @@ mkRender();initAI();pfInit();tapeInit();hero3d();slidesInit();storyInit();heatIn
   const T={};for(const k in S.data.tickers)T[k]=expand(S.data.tickers[k]);S.data.tickers=T;
   const v=S.data.vix;S.vixMap=new Map();v.c.forEach((x,i)=>{if(x!=null)S.vixMap.set(S.data.cal[v.s+i],x)});S.spyMap=new Map(T.SPY.d.map((d,i)=>[d,T.SPY.c[i]]));S.macroMap=new Map();if(S.data.macro){const M=S.data.macro;M.term.forEach((x,i)=>{if(x!=null&&M.cred[i]!=null)S.macroMap.set(S.data.cal[M.s+i],[x,M.cred[i]])})}
   let fo='';for(let y=1871;y<=2016;y+=5)fo+=`<option${y===1986?' selected':''}>${y}</option>`;$('fy').innerHTML=fo;fundsRender();newsRender();
-  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();rfInit();stInit();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
+  try{const m=S.data.meta;if(m&&m.last_date)$('datanote').insertAdjacentHTML('afterbegin',`<b>Prices through ${esc(m.last_date)}.</b> `)}catch(e){}fillTickers();rfInit();stInit();miInit();$('tk').value='SPY';fillYears();$('ty').value='2005';await run()}catch(err){console.error(err);$('headline').textContent='Couldn’t load the bundled data';$('status').textContent=String(err.message||err)}})();
 }
 
 </script>
