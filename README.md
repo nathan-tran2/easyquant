@@ -81,6 +81,7 @@ Daily data starts in 1993, when SPY launched. Markets before then (decimal prici
 
 ## Risk tools (what actually works)
 - **Risk forecast** (Risk check): next-month volatility and the chance of a 10% drop for any market, from a pooled linear/logistic model on recent volatility, the VIX, trend and the last month's move. Fit on 2005-2014 and graded on 2015-2026: volatility R² 0.73 (just using today's volatility: 0.65; HAR, the textbook model: 0.70, about 11% less error, 90% CI 3-17%); 10%-drop AUC 0.75 pooled, 0.60 median within single markets (better than chance in 69 of 71). It's a risk gauge, not a timing signal: sizing positions by it did no better than the plain volatility brake.
+- **Grow your money**: start amount, monthly add, years and mix; replays every start month (U.S. market since 1963 from Fama-French, SPY since 1993) and shows the worst, typical and best result, the drop you'd have sat through, and what an extra 1% fee costs.
 - **Stress test**: any mix of tickers and weights (monthly rebalance) through 2008, 2011, Q4 2018, COVID and 2022: worst drop and months back to even, next to the S&P 500. One click loads your starter plan or practice account; for years before a fund existed, a similar older fund stands in (VXUS→EFA, SGOV→SHY, BND→AGG) and the page says so.
 - **Portfolio X-ray**: last-12-month expected swing, average correlation, effective number of holdings, and each holding's share of money vs. share of risk.
 - **The mistakes that cost beginners the most**: staying invested vs. missing the 5/10/20 best days vs. selling after a 10/20/30% drop and buying back only past the old high (SPY from 2000: $80,015 vs. $34,735 vs. $34,196).
@@ -114,3 +115,6 @@ None beat the S&P 500's return in this long bull market. Several cut the worst d
 **The momentum reality check.** On hand-picked stocks, ranking by past-year return beats equal weight (+7.2 pts/yr through 2026, t 2.66). A Fama–French regression even shows +9.1%/yr of "alpha" (t 3.85). On the 9 sector funds, a list nobody chose with hindsight, the same rule earns −0.4 pts/yr (t −0.38). Most of the stock "edge" is knowing which companies would win.
 
 For research and learning only. Not investment advice.
+
+## Earnings data (optional, needs your own key)
+`fmp_earnings.py` pulls EPS estimate vs. actual history from Financial Modeling Prep. Add your key as the repository secret `FMP_API_KEY`, then run the "Earnings history (FMP)" workflow by hand. It writes `fmp_earnings.json`; nothing on the site uses it until a test passes on both 2005–2014 and 2015–2026.

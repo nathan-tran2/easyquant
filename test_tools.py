@@ -11,6 +11,10 @@ CHECKS="""(()=>{const {S,stEval,stParse,stRender,rfNow,miRender,minvarW,MV8,$}=w
  ok('stress SPY 2008 ~ -55%',s&&Math.abs(s.drop+.55)<.02,s&&s.drop);ok('stress 60/40 2008 ~ -33%',m&&Math.abs(m.drop+.33)<.03,m&&m.drop);ok('stress permanent 2008 shallower than 60/40',pp&&pp.drop>m.drop,pp&&pp.drop);
  ok('stress parse normalizes weights',JSON.stringify(stParse('spy 3, ief 1'))==JSON.stringify({SPY:.75,IEF:.25}),stParse('spy 3, ief 1'));
  const vx=stEval({VXUS:1},'2007-10-09','2009-03-09');ok('stress uses a stand-in fund before VXUS existed',vx&&vx.drop<-.4,vx&&vx.drop);
+try{const T=window.__t,gR=[['2000-01',.01],['2000-02',.01],['2000-03',.01],['2000-04',.01]];ok('grow: zero years gives no windows',T.grCalc(gR,100,10,0,0).length===0);ok('grow: constant 1%/mo math',Math.abs(T.grCalc([['2000-01',.01]],100,10,1/12,0)[0].end-(100*1.01+10))<1e-9,T.grCalc([['2000-01',.01]],100,10,1/12,0)[0].end);
+ ok('grow: fee lowers result',T.grCalc(gR.concat(gR.concat(gR)),1000,0,1,.01)[0].end<T.grCalc(gR.concat(gR.concat(gR)),1000,0,1,0)[0].end);
+ const gf=T.grMonthly('ffus'),gs=T.grMonthly('spy');ok('grow: US market history from 1963',gf.length>700&&gf[0][0]==='1963-07',gf.length);ok('grow: SPY monthly from 1993',gs.length>390&&gs[0][0]<'1993-03',gs.length&&gs[0][0]);
+ const g10=T.grCalc(gs,1000,100,10,.0003);ok('grow: SPY 10y windows sane',g10.length>250&&g10.every(w=>w.end>5000&&w.end<60000&&w.dd<=0&&w.dd>-.7),g10.length);}catch(e){ok('grow block ran',false,String(e.stack).split(String.fromCharCode(10)).join(' ~ ').slice(0,400))}
  ok('stress parse rejects unknown tickers',stParse('ZZZZ 50')===null,stParse('ZZZZ 50'));
  // min-variance: weights sum to 1, respect the 35% cap, no negatives
  const i=S.data.tickers.SPY.c.length-1;
