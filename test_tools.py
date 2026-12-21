@@ -10,6 +10,7 @@ CHECKS="""(()=>{const {S,stEval,stParse,stRender,rfNow,miRender,minvarW,MV8,$}=w
  const s=stEval({SPY:1},'2007-10-09','2009-03-09'),m=stEval({SPY:.6,IEF:.4},'2007-10-09','2009-03-09'),pp=stEval({SPY:.25,TLT:.25,GLD:.25,SHY:.25},'2007-10-09','2009-03-09');
  ok('stress SPY 2008 ~ -55%',s&&Math.abs(s.drop+.55)<.02,s&&s.drop);ok('stress 60/40 2008 ~ -33%',m&&Math.abs(m.drop+.33)<.03,m&&m.drop);ok('stress permanent 2008 shallower than 60/40',pp&&pp.drop>m.drop,pp&&pp.drop);
  ok('stress parse normalizes weights',JSON.stringify(stParse('spy 3, ief 1'))==JSON.stringify({SPY:.75,IEF:.25}),stParse('spy 3, ief 1'));
+ const vx=stEval({VXUS:1},'2007-10-09','2009-03-09');ok('stress uses a stand-in fund before VXUS existed',vx&&vx.drop<-.4,vx&&vx.drop);
  ok('stress parse rejects unknown tickers',stParse('ZZZZ 50')===null,stParse('ZZZZ 50'));
  // min-variance: weights sum to 1, respect the 35% cap, no negatives
  const i=S.data.tickers.SPY.c.length-1;
