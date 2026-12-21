@@ -1,0 +1,25 @@
+name: Earnings history (FMP)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fmp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python fmp_earnings.py
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+      - name: Commit fmp_earnings.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase
+          git add fmp_earnings.json
+          git commit -m "Earnings history (FMP) $(date -u +%F)" || echo "no changes"
+          git push
