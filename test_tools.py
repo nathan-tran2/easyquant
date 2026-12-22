@@ -17,6 +17,7 @@ const grQ0=W=>{const s=W.map(w=>w.end).sort((a,b)=>a-b);return s[s.length>>1]};t
  const g10=T.grCalc(gs,1000,100,10,.0003);ok('grow: SPY 10y windows sane',g10.length>250&&g10.every(w=>w.end>5000&&w.end<60000&&w.dd<=0&&w.dd>-.7),g10.length); const Wg=T.grCalc(gs,1000,100,10,.0003),w0=Wg[0],need=(50000-w0.grow)/w0.ann,chk=T.grCalc(gs.slice(0,120),1000,need,10,.0003)[0].end;ok('grow: goal math hits the goal exactly',Math.abs(chk-50000)<.01,chk);
  const I=T.grInfl();ok('grow: CPI loaded',I&&Math.abs(I['1980-03'])<.03&&I._last>-.01&&I._last<.02,I&&I._last);
  const Wr=T.grCalc(gs,1000,100,10,.0003,I);ok('grow: after inflation is lower',I&&grQ0(Wr)<grQ0(Wg),[grQ0(Wr),grQ0(Wg)]);
+ const pl=T.miPause(10,'later'),pc=T.miPause(10,'cash');ok('pause: leaving cash in savings costs more than catching up',pl.length>400&&grQ0(pc.map(v=>({end:v})))<grQ0(pl.map(v=>({end:v})))&&grQ0(pc.map(v=>({end:v})))<0,[grQ0(pl.map(v=>({end:v}))),grQ0(pc.map(v=>({end:v})))]);
 }catch(e){ok('grow block ran',false,String(e.stack).split(String.fromCharCode(10)).join(' ~ ').slice(0,400))}
  ok('stress parse rejects unknown tickers',stParse('ZZZZ 50')===null,stParse('ZZZZ 50'));
  // min-variance: weights sum to 1, respect the 35% cap, no negatives
@@ -33,7 +34,7 @@ const grQ0=W=>{const s=W.map(w=>w.end).sort((a,b)=>a-b);return s[s.length>>1]};t
  ok('x-ray risk shares sum ~100%',Math.abs(shares.reduce((x,y)=>x+y,0)-100)<=2,shares);
  $('mik').value='SPY';$('miy').value='2000';miRender();const first=document.querySelector('#miout tbody tr td:nth-child(2)').textContent.replace(/[$,]/g,'');
  ok('mistakes: SPY from 2000 hold ~$80k',Math.abs(+first-80015)<800,first);
- const rows=[...document.querySelectorAll('#miout tbody tr td:nth-child(2)')].map(td=>+td.textContent.replace(/[$,]/g,''));ok('every mistake ends below staying invested',rows.slice(1).every(v=>v<rows[0]),rows);
+ const rows=[...document.querySelectorAll('#miout > .scroll:first-child tbody tr td:nth-child(2)')].map(td=>+td.textContent.replace(/[$,]/g,''));ok('every mistake ends below staying invested',rows.slice(1).every(v=>v<rows[0]),rows);
  // live line and fair baseline exist
  ok('live holdout line shown',/frozen on Dec 18, 2026|Live since the rules were frozen/.test($('sblive').textContent),$('sblive').textContent.slice(0,60));
  ok('fair baseline row on scoreboard',S.res.table.some(r=>r.id==='bhexp'),S.res.table.map(r=>r.id).slice(0,5));
