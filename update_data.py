@@ -209,7 +209,17 @@ def main():
     except Exception as e:  # noqa: BLE001
         print("fred error", e)
 
-    out = {"cal": cal, "tickers": tick, "vix": vixo, "spm": spm, "ff": ff, "macro": macro,
+    cpi = old.get("cpi")
+    try:  # FRED CPIAUCSL: monthly consumer prices (seasonally adjusted), for "after inflation" views
+        raw = urllib.request.urlopen("https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL", timeout=60).read().decode()
+        rows = [(r[0][:7], float(r[1])) for r in list(csv.reader(io.StringIO(raw)))[1:] if len(r) > 1 and r[1] not in (".", "")]
+        if len(rows) > 600:
+            cpi = {"d": [m for m, _ in rows], "v": [round(v, 3) for _, v in rows]}
+        print("cpi ok", rows[0][0], rows[-1][0])
+    except Exception as e:  # noqa: BLE001
+        print("cpi error", e)
+
+    out = {"cal": cal, "tickers": tick, "vix": vixo, "spm": spm, "ff": ff, "macro": macro, "cpi": cpi,
            "meta": {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes"), "last_date": cal[-1],
                     "fresh": fresh, "failed": failed,
                     "sources": {k: s["src"] for k, s in series.items()}}}
